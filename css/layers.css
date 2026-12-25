@@ -1,0 +1,303 @@
+/* ==========================================================================
+   GenGaia: css/layers.css
+   The four circles of the logo, on the right of the intro on the home page.
+   Choose a circle, or the point where all four touch, to read what it means. Its script is js/layers.js.
+   ========================================================================== */
+
+/* 12 The four circles of the logo ------------------------------------------------ */
+/* The logo as a diagram you can read: point at a circle or its name, or choose it, to see what it means.
+   The point where all four circles touch is a fifth choice: it shows the logo in full color.
+   Every selector starts with .layers. Without JavaScript the reader gets five plain blocks. */
+.layers {
+  /* --- knobs you can turn --- */
+  --layers-max: 440px;                      /* the largest the figure may get */
+  --layers-tall: max(200px, 42vh);          /* and never taller than this, so that the meaning under it stays in view */
+  --layers-keys-min: 6.5rem;                /* the narrowest the column of names may get.
+                                               Widen it if a translated name is longer than "Shared point". */
+  --layers-key-h: 44px;                     /* height of a name button: big enough for a thumb */
+  --layers-key-lift: 6px;                   /* gap between a name button and its hairline */
+  --layers-key-pad: 8px;                    /* air between a name and the left side of its focus ring */
+  --layers-key-gap: 10px;                   /* clear space between a name button and the figure */
+  --layers-hair: 1px;                       /* the hairlines */
+  --layers-hair-on: 2px;                    /* the hairline of the chosen name */
+  --layers-ring: 1.5px;                     /* outline of a circle that is not chosen */
+  --layers-ring-on: 3px;                    /* outline of the innermost circle when chosen (cream needs one) */
+  --layers-dot: 11px;                       /* the dot where a hairline meets its circle */
+  --layers-dot-on: 13px;                    /* the same dot when its circle is chosen */
+  --layers-spot: 48px;                      /* the round target over the shared point: big enough for a thumb */
+  --layers-ink: 420ms cubic-bezier(.2, .7, .2, 1);  /* how the color arrives in a circle. Keep it under 600ms. */
+
+  box-sizing: border-box;
+  color: var(--teal);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: 1.55;
+}
+.layers *,
+.layers *::before,
+.layers *::after { box-sizing: border-box; }
+
+/* ---------- 12.1 The words ---------- */
+
+/* These rules start with two class names (".layers .layers__name") on purpose. That makes
+   them a little stronger than a site-wide rule such as ".view p" or "button:hover", so the
+   section looks the same wherever it is placed. */
+.layers .layers__name {
+  margin: 0;
+  max-width: none;
+  font-family: var(--font-head);
+  font-size: var(--fs-large);
+  font-weight: 700;
+  line-height: 1.1;                         /* the same metrics as .title on the rest of the site */
+  letter-spacing: -0.012em;
+}
+.layers .layers__hint   { margin: 0; max-width: none; font-size: var(--fs-small); line-height: 1.45; text-wrap: balance; }
+/* what the circle holds: one bold line under its name */
+.layers .layers__themes { margin: 6px 0 0; max-width: none; font-size: var(--fs-small); font-weight: 600; line-height: 1.45; text-wrap: balance; }
+.layers .layers__text   { margin: 12px 0 0; max-width: 26em; font-size: var(--fs-small); line-height: 1.55; text-wrap: pretty; }
+
+/* ---------- 12.2 The circles, large and small ---------- */
+
+/* A circle holds its color all the time; fill-opacity decides whether it is printed. */
+.layers__ring {
+  fill-opacity: 0;
+  stroke: var(--teal);
+  stroke-width: var(--layers-ring);
+  vector-effect: non-scaling-stroke;        /* the outline keeps its weight at every size */
+}
+.layers__ring--planet    { fill: var(--orange); }
+.layers__ring--world     { fill: var(--yellow); }
+.layers__ring--community { fill: var(--green); }
+.layers__ring--self      { fill: var(--cream); }
+/* chosen: pure color and no outline, exactly as the circle is printed in the logo ... */
+.layers__ring.is-chosen  { fill-opacity: 1; stroke-width: 0; }
+/* ... except cream, which cannot be seen on white. The innermost circle keeps a firm teal outline. */
+.layers__ring--self.is-chosen { stroke-width: var(--layers-ring-on); }
+/* The shared point is chosen: every circle shows its color, as in the logo. Cream lies on green here, so it
+   needs no outline. The colors arrive from the inside out, as if they grew from the point. */
+.layers[data-layer="point"] .layers__figure .layers__ring { fill-opacity: 1; stroke-width: 0; }
+.layers[data-layer="point"] .layers__figure .layers__ring--community { transition-delay: 60ms; }
+.layers[data-layer="point"] .layers__figure .layers__ring--world     { transition-delay: 120ms; }
+.layers[data-layer="point"] .layers__figure .layers__ring--planet    { transition-delay: 180ms; }
+
+/* ---------- 12.3 Without JavaScript: five stacked blocks ---------- */
+
+.layers__stage  { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: clamp(40px, 6vw, 72px); }
+.layers__top    { display: contents; }   /* it only holds the unseen heading and the hint */
+.layers__hint,
+.layers__diagram { display: none; }         /* both are only useful when the buttons work */
+
+.layers__panels { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 64px; max-width: 544px; }
+.layers__mini   { display: block; width: 96px; height: 96px; margin: 0 0 20px; overflow: visible; }
+.layers__mini .layers__ring { --layers-ring: 1.25px; --layers-ring-on: 2px; }
+.layers__panel[data-layer="point"] .layers__ring--self.is-chosen { stroke-width: 0; }
+.layers__dot { fill: var(--teal); }         /* the shared point itself, in the last small drawing */
+
+/* From tablet width up, the text keeps the left edge and its small drawing sits to the right:
+   the same arrangement as the live diagram. */
+@media (min-width: 700px) {
+  .layers:not(.is-live) .layers__panels { max-width: none; row-gap: 72px; }
+  .layers:not(.is-live) .layers__panel {
+    display: grid;
+    grid-template-columns: minmax(0, 480px) 144px;
+    column-gap: clamp(40px, 8vw, 112px);
+    align-items: start;
+  }
+  .layers:not(.is-live) .layers__panel > * { grid-column: 1; }
+  .layers:not(.is-live) .layers__mini { grid-column: 2; grid-row: 1 / span 4; width: 144px; height: 144px; margin: 4px 0 0; }
+  .layers:not(.is-live) .layers__text { font-size: var(--fs-body); }
+}
+
+/* ---------- 12.4 Live: one text at a time ---------- */
+
+.layers.is-live .layers__stage { row-gap: 20px; }
+.layers.is-live .layers__hint { display: block; }
+.layers.is-live .layers__mini { display: none; }
+
+/* All five texts sit in the same grid cell, so the cell is always as tall as the
+   longest one and nothing below it jumps when the text changes. A text that is not
+   chosen is invisible to the eye and to screen readers alike. The text changes at
+   once, like turning a page: only the ink in the figure eases, so the words are
+   never seen half-faded. */
+.layers.is-live .layers__panels { row-gap: 0; max-width: none; margin-top: 14px; }
+.layers.is-live .layers__panel  { grid-area: 1 / 1; visibility: hidden; }
+.layers.is-live .layers__panel.is-chosen { visibility: visible; }
+.layers__panel:focus-visible { outline: 3px solid var(--teal); outline-offset: 10px; }
+
+/* ---------- 12.5 Live: the diagram ---------- */
+
+/* The diagram is a "container", so that part 12.7 can measure its width. */
+.layers.is-live .layers__diagram { display: block; container-type: inline-size; }
+
+/* The plate: the column of names on the left, the square figure on the right. */
+.layers__plate {
+  /* The side of the square figure: never wider than the room left beside the names,
+     never taller than about half of the window, so the meaning under it stays in view.
+     This line measures from the window (less 16px for a scrollbar) and is only for old
+     browsers; part 12.7 replaces it. */
+  --layers-size: min(var(--layers-max), var(--layers-tall), 100vw - 2 * var(--pad) - var(--layers-keys-min) - 16px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--layers-size);
+  padding-top: calc(var(--layers-key-h) + var(--layers-key-lift));   /* room for the top name */
+}
+.layers__figure {
+  grid-column: 2; grid-row: 1;
+  display: block;
+  width: var(--layers-size); height: var(--layers-size);
+  overflow: visible;                        /* lets the outline of the largest circle show in full */
+  -webkit-tap-highlight-color: transparent; /* no gray flash over a tapped circle */
+}
+.layers__figure .layers__ring {
+  pointer-events: all;                      /* the whole circle can be clicked, printed or not */
+  cursor: pointer;
+  transition: fill-opacity var(--layers-ink), stroke-width 240ms ease;   /* the outline goes as the color comes: the circle is never gone */
+}
+
+/* The names. Four rows, each a quarter of the figure, so the top edge of a row is
+   level with the top of one circle. The largest circle is the tallest, so Earth
+   takes the top row and Individual the bottom one. The fifth row has no height: its top edge is
+   level with the foot of the figure, where all four circles touch. */
+.layers__keys {
+  grid-column: 1; grid-row: 1;
+  display: grid;
+  grid-template-rows: repeat(4, 1fr) 0;
+  height: var(--layers-size);
+}
+.layers__key--planet    { grid-row: 1; }
+.layers__key--world     { grid-row: 2; }
+.layers__key--community { grid-row: 3; }
+.layers__key--self      { grid-row: 4; }
+.layers__key--point     { grid-row: 5; }
+
+.layers .layers__key {
+  /* where the hairline of this button starts and ends, measured from the button's left edge */
+  --layers-line-from: var(--layers-key-pad);
+  --layers-line-to: calc(100% + var(--layers-key-gap) + var(--layers-size) / 2);
+  position: relative; z-index: 1;
+  align-self: start;
+  display: flex; align-items: flex-end;
+  /* The button reaches a little further left than its name and stops short of the figure,
+     so the focus ring has air on the left and never touches a circle. */
+  width: calc(100% + var(--layers-key-pad) - var(--layers-key-gap));
+  height: var(--layers-key-h);
+  /* negative margins: upward, so the button sits just above the top edge of its row;
+     to the left, so the name itself still starts on the edge of the column */
+  margin: calc(-1 * (var(--layers-key-h) + var(--layers-key-lift))) 0 0 calc(-1 * var(--layers-key-pad));
+  padding: 0 0 2px var(--layers-key-pad);
+  /* a plain label, not a filled button: switch off whatever a site-wide button rule may add */
+  min-width: 0; min-height: 0; max-width: none;
+  border: 0; border-radius: 0; background: none; box-shadow: none;
+  text-transform: none; letter-spacing: normal; white-space: nowrap;   /* a name stays on one line, with any font */
+  transition: none;
+  color: var(--teal);
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  font-weight: 400;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.layers .layers__key.is-chosen { font-weight: 600; }
+/* keyboard focus: the bottom edge of the ring lands exactly on the hairline */
+.layers__key:focus-visible { outline: 3px solid var(--teal); outline-offset: calc(var(--layers-key-lift) - 3px); }
+
+/* The hairline. It starts under the name and ends at the top of the circle,
+   which is half a figure to the right of the column of names. */
+.layers__key::after {
+  content: "";
+  position: absolute; left: var(--layers-line-from); top: calc(100% + var(--layers-key-lift));
+  width: calc(var(--layers-line-to) - var(--layers-line-from));
+  border-top: var(--layers-hair) solid var(--teal);
+  pointer-events: none;                     /* a click on the line goes to the circle under it */
+}
+.layers__key.is-chosen::after {
+  top: calc(100% + var(--layers-key-lift) - (var(--layers-hair-on) - var(--layers-hair)));
+  border-top-width: var(--layers-hair-on);
+}
+
+/* The dot where the hairline meets the circle. While a circle is only an outline its
+   dot holds its color, like a drop of ink waiting. Once the circle is chosen the
+   color is in the circle, and the dot turns solid teal. A dot can be clicked too:
+   it is part of its button, so it chooses the same circle. */
+.layers__key::before {
+  content: "";
+  position: absolute; z-index: 1;
+  left: calc(var(--layers-line-to) - var(--layers-dot) / 2);
+  top: calc(100% + var(--layers-key-lift) + var(--layers-hair) / 2 - var(--layers-dot) / 2);
+  width: var(--layers-dot); height: var(--layers-dot);
+  border: 1.5px solid var(--teal);
+  border-radius: 50%;
+}
+.layers__key--planet::before    { background: var(--orange); }
+.layers__key--world::before     { background: var(--yellow); }
+.layers__key--community::before { background: var(--green); }
+.layers__key--self::before      { background: var(--cream); }
+.layers__key.is-chosen::before  { background: var(--teal); --layers-dot: var(--layers-dot-on); }
+
+/* The fifth line leads to the shared point. Its dot is white, because the point belongs to all four circles. */
+.layers__key--point::before { background: var(--white); }
+.layers__key--point.is-chosen::before { background: var(--teal); box-shadow: 0 0 0 4px var(--white), 0 0 0 5.5px var(--teal); }
+/* The dot is small, so an unseen round target lies over it. It is part of the button: a click on it chooses the
+   shared point. It reaches further down than up, so that most of the innermost circle stays free. */
+.layers__spot {
+  position: absolute; z-index: 2;
+  left: calc(var(--layers-line-to) - var(--layers-spot) / 2);
+  top: calc(100% + var(--layers-key-lift) - var(--layers-spot) * 0.4);
+  width: var(--layers-spot); height: var(--layers-spot);
+  border-radius: 50%;
+}
+
+/* ---------- 12.6 Wider screens ---------- */
+
+/* Tablet and up, while the circles stand under the words: a wider column for the names.
+   (From 1024px the circles stand beside the words, in five narrow columns: see css/home.css.) */
+@media (min-width: 700px) and (max-width: 1023.98px) {
+  .layers { --layers-keys-min: 7.75rem; }
+  .layers.is-live .layers__stage { max-width: 600px; }
+}
+
+/* A phone lying down: there is no room for the meaning under the circles, so it stands beside them.
+   Its name is level with the top name of the drawing. */
+@media (min-width: 640px) and (max-width: 1023.98px) and (max-height: 499.98px) {
+  .layers.is-live .layers__stage { grid-template-columns: 324px minmax(0, 1fr); column-gap: clamp(28px, 5vw, 56px); max-width: none; }
+  .layers.is-live .layers__hint { grid-column: 1 / -1; }
+}
+/* A short window on a laptop: less air between the parts, and a drawing just small enough for what stands around it
+   (the hint, the name and the longest text: 432px, or 381px where the hint is one line). So the meaning under the
+   circles stays in the first screen. */
+@media (min-width: 1024px) and (max-height: 759.98px) {
+  .layers { --layers-tall: max(180px, min(42vh, 100vh - 432px)); }
+  .layers.is-live .layers__stage { row-gap: 12px; }
+  .layers.is-live .layers__panels { margin-top: 8px; }
+}
+@media (min-width: 1240px) and (max-height: 759.98px) {
+  .layers { --layers-tall: max(180px, min(42vh, 100vh - 381px)); }
+}
+
+/* ---------- 12.7 The size of the figure, measured from the diagram itself ---------- */
+
+/* 100cqw means "the full width of .layers__diagram". Every browser since 2023 knows this unit. */
+@supports (width: 1cqw) {
+  .layers__plate { --layers-size: min(var(--layers-max), var(--layers-tall), 100cqw - var(--layers-keys-min)); }
+}
+
+/* ---------- 12.8 Reduced motion: every change is instant ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .layers__figure .layers__ring { transition: none; }
+}
+
+/* ---------- 12.9 High-contrast mode ---------- */
+
+/* Windows can repaint every background in the reader's own colors. The color dots of the names keep theirs. */
+@media (forced-colors: active) {
+  .layers__key::before { forced-color-adjust: none; }
+  /* The outlines and the dot of the chosen name take the reader's own text color: teal cannot be seen on black. */
+  .layers__ring { stroke: CanvasText; }
+  .layers__key.is-chosen::before { background: CanvasText; border-color: Canvas; }
+  .layers__key--point.is-chosen::before { box-shadow: 0 0 0 4px Canvas, 0 0 0 5.5px CanvasText; }
+  /* Inside a circle that is filled the outlines stay dark: white cannot be seen on yellow. */
+  .layers__ring.is-chosen ~ .layers__ring { stroke: var(--teal); }
+}

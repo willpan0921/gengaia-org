@@ -1,0 +1,122 @@
+/* ==========================================================================
+   GenGaia: css/pages.css
+   The other pages (Field Notes, Gaia, Courses, Live classes, Side quests, Contact),
+   the calendar on Live classes, and the footer.
+   The calendar is built by js/calendar.js: the classes .day and .has-session come from there.
+
+   The home page uses a few of these rules too: the head of a section (.head), .entries and
+   .entry (the rows of About and of "What we do") and the ruled rows (.entries--ruled).
+   The look of the small links in the footer is in css/base.css (part 4), with the header's.
+   ========================================================================== */
+
+/* 8 Sections and views ------------------------------------------------------ */
+/* The head of a section on home: its heading on the left line, and one sentence in the reading column
+   (column 6, where the text of the rows under it starts too). Both stand on one baseline. */
+.head { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: clamp(14px, 2vw, 24px); }
+@media (min-width: 900px) {
+  .head { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: baseline; }
+  .head > :first-child { grid-column: 1 / span 5; }
+  .head > .statement { grid-column: 6 / -1; max-width: 19em; }
+  /* A heading that is too long for five columns takes the whole row. Its sentence stands under it, on column 6. */
+  .head--stack { row-gap: clamp(20px, 2.2vw, 32px); }
+  .head--stack > :first-child { grid-column: 1 / -1; }
+}
+
+/* One section of a view: a heading, and its text under it on the same left line. */
+.entries { display: grid; grid-template-columns: minmax(0, 1fr); }
+.entry { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
+/* Rows: a small heading with a sentence or two. For short answers, where a large heading would shout. */
+.entries--rows { row-gap: 36px; }
+.entries--rows .entry { row-gap: 4px; }
+.entry__body { max-width: var(--measure); }
+.entry__body > p:only-child { text-wrap: balance; }   /* a paragraph that stands alone: no short last line */
+.entry__body > * + * { margin-top: 0.85em; }
+.entry__body > .link { margin-top: 0.6em; }
+
+/* Ruled rows: each row hangs from a hairline that starts at a small dot (a point and a line, like the
+   names of the four circles). The heading stands on the left line, the text in the reading column.
+   Used on home for About and for "What we do". */
+.entries--ruled { row-gap: clamp(48px, 5.5vw, 80px); }
+.entries--ruled > .entry { row-gap: 18px; padding-top: clamp(24px, 2.6vw, 36px); border-top: 1px solid var(--line); }
+.entries--ruled > .entry::before {
+  content: ""; position: absolute; left: 0; top: -4px; width: 7px; height: 7px; border-radius: 50%; background: var(--teal);
+}
+@media (min-width: 900px) {
+  .entries--ruled > .entry { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+  .entries--ruled > .entry > .entry__title { grid-column: 1 / span 5; }
+  .entries--ruled > .entry > .entry__body { grid-column: 6 / -1; }
+}
+
+/* An inner address of the home page stops a little below the window edge, so the heading has air above it and its focus ring is whole. */
+#about, #mission, #circles, #story, #impact, #layers { scroll-margin-top: 24px; }
+
+.lead { margin-top: clamp(24px, 3vw, 40px); }
+.view .lead + .entries { margin-top: clamp(56px, 7.4vw, 104px); }
+
+/* A view with a figure in its right columns. Views whose pages are still to be filled (Field Notes, Gaia,
+   Courses, Side quests) show the four circles as empty outlines. Contact is open, and shows them filled. */
+.view--fig { position: relative; overflow-x: clip; }
+/* Safari 15 and older do not know overflow: clip, and the large circles would make the page scroll sideways.
+   There, hide the overflow instead. */
+@supports not (overflow: clip) {
+  .view--fig { overflow: hidden; }
+}
+.rings { --tail: min(76vw, 420px); width: var(--tail); margin: 64px calc(var(--tail) * -0.18) 0 auto; }   /* small screens: a tailpiece after the text */
+.soon__note { max-width: var(--measure); margin-top: clamp(40px, 5vw, 64px); }
+.soon__note > .link { margin-top: 0.6em; }
+@media (min-width: 1024px) {
+  .view--fig { min-height: calc(var(--view-top) + var(--fig) + var(--section)); }
+  .view--fig .wrap > * { max-width: calc(6.6 * var(--fs-display)); }
+  .view--fig .wrap > :is(.entries, .soon__note) { max-width: var(--measure); }
+  .rings {
+    position: absolute; top: var(--view-top); width: var(--fig); margin: 0;
+    /* clear of the headline, and a fifth of it past the right edge */
+    left: max(calc(var(--edge) + 7.2 * var(--fs-display)), calc(100% - 0.8 * var(--fig)));
+  }
+}
+
+/* Contact */
+.contact__mail { margin-top: clamp(32px, 4.4vw, 64px); }
+.contact__mail + .entries { margin-top: clamp(56px, 7.4vw, 104px); }
+.contact__mail .entry__body > .btn { margin-top: 20px; }   /* the same step as between the Join button and its note */
+
+/* 9 Calendar (Live classes) -------------------------------------------------- */
+/* Month, controls and grid are one block on the left line. */
+#calendar { row-gap: 24px; }
+#live .entries { row-gap: 40px; }   /* the sessions under the grid belong to it */
+#live .entry:not(#calendar) { row-gap: 4px; }
+.calendar__nav { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.calendar__body { max-width: none; }
+.calendar__table {
+  width: 100%; max-width: 504px; table-layout: fixed;
+  font: 400 var(--fs-small)/24px var(--font-body);
+  font-variant-numeric: tabular-nums;
+}
+.calendar__table th, .calendar__table td { padding: 4px 0; text-align: left; vertical-align: middle; }
+.calendar__table th { padding-bottom: 12px; font-weight: 600; vertical-align: baseline; }   /* gives the table a first baseline: the weekday names stand on the baseline of the month */
+.calendar__table th span, .day {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border: 1.5px solid transparent; border-radius: 50%;
+}
+.calendar__table td[aria-current="date"] .day { border-color: var(--teal); }                 /* today: an outline */
+.calendar__table td.has-session .day { background: var(--teal); border-color: var(--teal); color: var(--cream); font-weight: 600; }   /* a day with a session: filled */
+.calendar__table td[aria-current="date"].has-session .day { outline: 1.5px solid var(--teal); outline-offset: 2px; }   /* today, with a session: filled, with a ring */
+.calendar__sessions li + li { margin-top: 0.85em; }
+.calendar__sessions strong { display: block; font-weight: 600; }
+#cal-listing > p { margin-top: 0.85em; }   /* the note stands apart from the last session */
+
+/* 10 Footer ------------------------------------------------------------------- */
+/* The same plate, now standing on the bottom edge of the page. */
+.site-footer__row { display: flex; flex-direction: column; align-items: flex-start; row-gap: 40px; }
+.site-footer .plate { order: 2; }
+.site-footer__links { order: 1; display: flex; flex-wrap: wrap; column-gap: 28px; }
+.site-footer__links li:first-child { flex: 0 0 100%; }
+.site-footer__links [href^="mailto:"] { white-space: normal; overflow-wrap: anywhere; }   /* very large text on a small phone: the address takes a second line */
+
+@media (min-width: 1024px) {
+  /* As in the header: the plate on the left line, the small links as one group at the right, on the baseline of the wordmark. */
+  .site-footer__row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  .site-footer .plate { order: 0; }
+  .site-footer__links { grid-column: 5 / -1; justify-content: flex-end; padding-top: calc(var(--plate-h) * 0.66 - 27.6px); }
+  .site-footer__links li:first-child { flex: 0 1 auto; }
+}

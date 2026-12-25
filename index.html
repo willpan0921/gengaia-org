@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GenGaia — Making Peace with Ourselves and Our Planet</title>
+<meta name="description" content="GenGaia is a youth organization that uses philosophy to understand the world, and to work for peace among people and peace with the planet.">
+<meta name="theme-color" content="#143F47">
+
+<!-- ==========================================================================
+     Where things are
+
+     index.html        the words of the site: the header, the seven pages (called views), the footer.
+                       Written elsewhere: only the live classes (at the top of js/calendar.js).
+     css/base.css      colors, type, the grid, the header, buttons, the night sky behind the globe, the circle drawings
+     css/home.css      the home page: the intro, the curve under the globe, About, what we do, what we believe, join
+     css/pages.css     the other pages, the calendar, the footer
+     css/globe.css     the Gaia globe
+     css/layers.css    the four circles of the logo and the point they share, on the right of the intro
+     css/motion.css    the few things that move, and high-contrast mode
+     js/site.js        moving between pages, the phone menu, the Copy button
+     js/calendar.js    Live classes: the calendar. Add classes at the top of that file.
+     js/layers.js      the four circles of the logo and the point they share, on the right of the intro
+     js/globe.js       the Gaia globe
+     brand/            the logo
+     ========================================================================== -->
+
+<!-- Favicon: the four-circle mark on a teal square, drawn inline so there is no extra file. -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23143F47'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23EC6A45'/%3E%3Ccircle cx='32' cy='37.5' r='16.5' fill='%23F2C14E'/%3E%3Ccircle cx='32' cy='43' r='11' fill='%234E9C8E'/%3E%3Ccircle cx='32' cy='48.5' r='5.5' fill='%23FFF6E3'/%3E%3C/svg%3E">
+
+<!-- Before first paint: say that JavaScript is here, and pick the view from the hash so only that view paints. -->
+<script>
+  (function () {
+    var root = document.documentElement;
+    var views = ['home', 'field-notes', 'gaia', 'courses', 'live', 'side-quests', 'contact'];
+    var id = '';
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { /* a broken hash means home */ }
+    /* Every other address (#about, #join, #network ...) is a place on home. */
+    var view = views.indexOf(id) > -1 ? id : 'home';
+    root.className += ' js';
+    root.setAttribute('data-view', view);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@700&display=swap" rel="stylesheet">
+
+<!-- Styles: six files. Later files build on earlier ones, so keep this order. -->
+<!-- Browsers keep copies of the style files and of the script files below. When you publish a change to one of
+     them, add ?v=2 after its name here (css/base.css?v=2, next time ?v=3), so that no reader gets the new page
+     with an old copy of a file. -->
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/globe.css">
+<link rel="stylesheet" href="css/layers.css">
+<link rel="stylesheet" href="css/motion.css">
+
+<!-- Scripts: four files that do not call each other. "defer" runs them in this order, once the page has been read. -->
+<!-- blocking="render" asks the browser to draw nothing until these files have run, so the page is not seen
+     half set up (without it a browser can show the page once before the calendar and the current tab are in place).
+     A browser that does not know blocking="render" draws as it did before.
+     If js/site.js cannot be loaded, the page falls back to what a reader without JavaScript gets:
+     all seven pages, one under the other. -->
+<script defer src="js/site.js" blocking="render" onerror="document.documentElement.classList.remove('js')"></script>
+<script defer src="js/calendar.js" blocking="render"></script>
+<script defer src="js/layers.js" blocking="render"></script>
+<script defer src="js/globe.js" blocking="render"></script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ======================= Header (shared by every view) ======================= -->
+<header class="site-header">
+  <div class="wrap site-header__row">
+    <a class="plate" href="#home"><img src="brand/gengaia-logo-on-teal.png" width="3237" height="1140" alt="GenGaia"></a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-open="Menu" data-close="Close">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#field-notes">Field Notes</a></li>
+        <li><a href="#gaia">Gaia</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#live">Live classes</a></li>
+        <li><a href="#side-quests">Side quests</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================================ Home ================================ -->
+  <!-- The home page is the About page. Order: the intro with the four circles, the globe, About, what we do, what we believe, join. -->
+  <section class="view" id="home" data-title="GenGaia — Making Peace with Ourselves and Our Planet">
+
+    <!-- 1 The intro: the words on the left, the four circles of the logo on the right.
+         Choose a circle or its name (with the mouse, a tap or the keyboard) to read what it means.
+         The point where all four circles touch can be chosen too.
+         In the code the four circles keep their first names: self, community, world, planet.
+         On the page they are called Individual, Community, Civilization, Earth. The shared point is "point" in the code. -->
+    <section class="hero" aria-labelledby="home-title">
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          <h1 class="display" id="home-title" tabindex="-1"><span class="hero__line">Making Peace</span> <span class="hero__line">with Ourselves</span> <span class="hero__line">and Our Planet.</span></h1>
+          <p class="hero__sentence">GenGaia is a youth organization that uses philosophy to understand the world, and to work for peace among people and peace with the planet.</p>
+          <a class="btn" id="cta" href="#join">Write with us</a>
+        </div>
+
+        <section class="layers layers--hero" id="layers" data-layer="self" aria-labelledby="layers-title">
+          <div class="layers__stage">
+
+            <div class="layers__top">
+              <h2 class="visually-hidden" id="layers-title">The four circles of our logo</h2>
+              <!-- shown only when the diagram is live -->
+              <p class="layers__hint">Choose a circle, or the point they share, to see what it means.</p>
+            </div>
+
+            <!-- The diagram. Hidden until js/layers.js runs. -->
+            <div class="layers__diagram">
+              <div class="layers__plate">
+
+                <!-- In the HTML the names run from the inside out, and the shared point comes last. On screen the CSS
+                     puts each name on the row of its own circle, so Earth is at the top, Individual near the bottom,
+                     and the shared point on the last line, under Individual.
+                     js/layers.js changes role="group" to role="tablist"; the label is read out with either. -->
+                <div class="layers__keys" role="group" aria-label="The four circles and the point they share">
+                  <button type="button" class="layers__key layers__key--self"      id="layers-key-self"      data-layer="self">Individual</button>
+                  <button type="button" class="layers__key layers__key--community" id="layers-key-community" data-layer="community">Community</button>
+                  <button type="button" class="layers__key layers__key--world"     id="layers-key-world"     data-layer="world">Civilization</button>
+                  <button type="button" class="layers__key layers__key--planet"    id="layers-key-planet"    data-layer="planet">Earth</button>
+                  <!-- layers__spot: an unseen round target over the point itself, so a click there is a click on this button. -->
+                  <button type="button" class="layers__key layers__key--point"     id="layers-key-point"     data-layer="point">Shared point<span class="layers__spot"></span></button>
+                </div>
+
+                <!-- Geometry from the logo: radii 4 : 3 : 2 : 1, one shared bottom point (400, 800).
+                     Paint order: orange, yellow, green, cream. No text in here. -->
+                <svg class="layers__figure" viewBox="0 0 800 800" aria-hidden="true" focusable="false">
+                  <circle class="layers__ring layers__ring--planet"    data-layer="planet"    cx="400" cy="400" r="400"/>
+                  <circle class="layers__ring layers__ring--world"     data-layer="world"     cx="400" cy="500" r="300"/>
+                  <circle class="layers__ring layers__ring--community" data-layer="community" cx="400" cy="600" r="200"/>
+                  <circle class="layers__ring layers__ring--self"      data-layer="self"      cx="400" cy="700" r="100"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- The four meanings, from the inside out, then the point they share.
+                 Each small drawing is only seen without JavaScript. -->
+            <div class="layers__panels">
+
+              <div class="layers__panel" id="layers-self" data-layer="self">
+                <svg class="layers__mini" viewBox="0 0 800 800" aria-hidden="true" focusable="false">
+                  <circle class="layers__ring layers__ring--planet"    cx="400" cy="400" r="400"/>
+                  <circle class="layers__ring layers__ring--world"     cx="400" cy="500" r="300"/>
+                  <circle class="layers__ring layers__ring--community" cx="400" cy="600" r="200"/>
+                  <circle class="layers__ring layers__ring--self is-chosen" cx="400" cy="700" r="100"/>
+                </svg>
+                <h3 class="layers__name">Individual</h3>
+                <p class="layers__themes">Ethics, identity, consciousness, and&nbsp;philosophy.</p>
+                <p class="layers__text">The smallest circle is one person: you. Philosophy and learning start here, with questions about how we think, who we are, and what we owe&nbsp;each&nbsp;other.</p>
+              </div>
+
+              <div class="layers__panel" id="layers-community" data-layer="community">
+                <svg class="layers__mini" viewBox="0 0 800 800" aria-hidden="true" focusable="false">
+                  <circle class="layers__ring layers__ring--planet"    cx="400" cy="400" r="400"/>
+                  <circle class="layers__ring layers__ring--world"     cx="400" cy="500" r="300"/>
+                  <circle class="layers__ring layers__ring--community is-chosen" cx="400" cy="600" r="200"/>
+                  <circle class="layers__ring layers__ring--self"      cx="400" cy="700" r="100"/>
+                </svg>
+                <h3 class="layers__name">Community</h3>
+                <p class="layers__themes">Human&nbsp;relationships, cooperation, and&nbsp;justice.</p>
+                <p class="layers__text">Each of us lives among other people. This circle is about belonging: people working together, treating each other fairly, and looking after one another.</p>
+              </div>
+
+              <div class="layers__panel" id="layers-world" data-layer="world">
+                <svg class="layers__mini" viewBox="0 0 800 800" aria-hidden="true" focusable="false">
+                  <circle class="layers__ring layers__ring--planet"    cx="400" cy="400" r="400"/>
+                  <circle class="layers__ring layers__ring--world is-chosen" cx="400" cy="500" r="300"/>
+                  <circle class="layers__ring layers__ring--community" cx="400" cy="600" r="200"/>
+                  <circle class="layers__ring layers__ring--self"      cx="400" cy="700" r="100"/>
+                </svg>
+                <h3 class="layers__name">Civilization</h3>
+                <p class="layers__themes">War, peace, technology, and collective&nbsp;progress.</p>
+                <p class="layers__text">Every community shares the world with others. Here we ask why wars begin, how peace and friendship can cross borders, and what technology should do for everyone.</p>
+              </div>
+
+              <div class="layers__panel" id="layers-planet" data-layer="planet">
+                <svg class="layers__mini" viewBox="0 0 800 800" aria-hidden="true" focusable="false">
+                  <circle class="layers__ring layers__ring--planet is-chosen" cx="400" cy="400" r="400"/>
+                  <circle class="layers__ring layers__ring--world"     cx="400" cy="500" r="300"/>
+                  <circle class="layers__ring layers__ring--community" cx="400" cy="600" r="200"/>
+                  <circle class="layers__ring layers__ring--self"      cx="400" cy="700" r="100"/>
+                </svg>
+                <h3 class="layers__name">Earth</h3>
+                <p class="layers__themes">Ecology, environmental&nbsp;responsibility, and our&nbsp;shared&nbsp;future.</p>
+                <p class="layers__text">The largest circle holds all the others. It asks us to care for the living Earth, to build technology that serves life, and to protect the future we share.</p>
+              </div>
+
+              <div class="layers__panel" id="layers-point" data-layer="point">
+                <svg class="layers__mini" viewBox="0 0 800 800" aria-hidden="true" focusable="false">
+                  <circle class="layers__ring layers__ring--planet is-chosen"    cx="400" cy="400" r="400"/>
+                  <circle class="layers__ring layers__ring--world is-chosen"     cx="400" cy="500" r="300"/>
+                  <circle class="layers__ring layers__ring--community is-chosen" cx="400" cy="600" r="200"/>
+                  <circle class="layers__ring layers__ring--self is-chosen"      cx="400" cy="700" r="100"/>
+                  <circle class="layers__dot" cx="400" cy="800" r="44"/>
+                </svg>
+                <h3 class="layers__name">The shared point</h3>
+                <p class="layers__themes">A shared foundation.</p>
+                <p class="layers__text">All four circles touch here. They are nested, not separate: each one is part of something larger, and all of them stand on the same&nbsp;ground.</p>
+              </div>
+
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- The two lines that frame the circles. -->
+      <div class="wrap hero__coda">
+        <p class="hero__within"><span>The individual within the collective.</span> <span>Humanity within nature.</span> <span>The present within the future.</span></p>
+        <p class="hero__zoom"><span>Zoom in, and every individual matters.</span> <span>Zoom out, and everything is connected.</span></p>
+      </div>
+    </section>
+
+    <!-- The night sky: the ground of part 2, the globe. At its foot lies the curve of the Earth. -->
+    <div class="sky">
+
+    <!-- 2 The Earth: the Gaia globe, right below the intro. The people GenGaia has reached, on the Earth.
+         What the reader sees: a see-through Earth that turns slowly inside a dial, one dot for each person,
+         and fine threads of light between the dots. A thread stands for no fact about two people: it only
+         says that everyone here is part of one net. The dial (the rim of small marks, the word GAIA in Greek
+         capitals, the wide ring with three small bodies) is an ornament, drawn by js/globe.js into the same
+         canvas as the Earth; screen readers do not hear it.
+         The list at the bottom is the single source of truth. js/globe.js reads every dot, both numbers
+         and the words of the card from it, so names stay in HTML where they can be translated and read aloud.
+         The list is not shown while the globe runs (screen readers still read it). Without JavaScript it is
+         what the reader gets.
+         To add a person, find the place in the list and add one <li> to the small list under it, with data-lat and
+         data-lon (latitude and longitude, as on a map; south and west have a minus sign) and data-type (connection,
+         student or partner), and inside it <span class="gaia-name">the name</span>.
+         For a new place, copy a whole place first (from <li><button to </li></ul></li>) and change what is in it:
+         a person who does not stand under a place is not shown. A person with no name to show gets
+         <span class="gaia-name gaia-name--none">One person</span>. What a person is (an official role) goes in
+         <span class="gaia-note">...</span>.
+         Privacy: official delegates may have their full name and role. Everyone else is shown with a first name and,
+         at most, the first letter of the last name, and nothing else about them. A place is a country or region.
+         Positions are rough on purpose: no dot sits on the town a person is from. -->
+    <section class="network" id="network" aria-labelledby="network-title">
+      <div class="wrap">
+        <div class="gaia">
+
+          <h2 class="gaia-title" id="network-title">GenGaia, so far</h2>
+
+          <!-- The two numbers. js/globe.js counts them from the list; the numbers written here are what a reader without JavaScript sees. -->
+          <p class="gaia-counts">
+            <span class="gaia-count"><b data-count="places">20</b> countries and regions</span>
+            <span class="gaia-count"><b data-count="people">31</b> people reached</span>
+          </p>
+
+          <p class="gaia-text">In the old Greek stories, Gaia is the Earth: one living thing that holds everything else.</p>
+
+          <!-- Shown only when js/globe.js runs. The stage is the square of the dial, the frame is the square of the
+               Earth in its middle, and the globe is the round plate that takes the mouse, the finger and the keyboard.
+               The canvas is larger than the globe: threads rise above the Earth, and the dial is drawn around it. -->
+          <div class="gaia-stage">
+            <div class="gaia-frame">
+              <div class="gaia-globe" tabindex="0" role="group"
+                   aria-label="The globe. Use the left and right arrow keys to turn it. The buttons Previous place and Next place go through the places one by one.">
+                <canvas class="gaia-canvas" aria-hidden="true"></canvas>
+              </div>
+              <p class="gaia-label" aria-hidden="true"><span class="gaia-label-text"></span></p>
+              <p class="gaia-status visually-hidden" role="status"></p>   <!-- says the card of a chosen place to screen readers -->
+              <button class="gaia-spin" type="button" data-pause="Pause" data-play="Play">Pause</button>
+            </div>
+          </div>
+
+          <!-- The three kinds of dot. data-one is the word for one person of that kind and data-about
+               says what that kind is: both are shown on the card of a place. -->
+          <ul class="gaia-legend">
+            <li data-type="connection" data-one="Connection" data-about="A connection is someone we have met and stay connected with.">Connections</li>
+            <li data-type="student" data-one="Student" data-about="A student is a young person who is part of GenGaia.">Students</li>
+            <li data-type="partner" data-one="Partner" data-about="A partner is an organization that works with us.">Partners</li>
+          </ul>
+
+          <p class="gaia-hint">Drag the globe. Point at a dot, or choose it, to see who is there.</p>
+
+          <p class="gaia-step">
+            <button class="gaia-prev" type="button">Previous place</button>
+            <button class="gaia-next" type="button">Next place</button>
+          </p>
+
+          <!-- The card: what the chosen place is. Filled by js/globe.js from the list below. -->
+          <div class="gaia-card" hidden>
+            <h3 class="gaia-card-place"></h3>
+            <p class="gaia-card-count" data-one="{n} person" data-many="{n} people"></p>
+            <ul class="gaia-card-people"></ul>
+            <p class="gaia-card-about"></p>
+            <button class="gaia-card-close" type="button">Close</button>
+          </div>
+
+          <!-- The fine thread from the card to the chosen dot. js/globe.js draws it; it says nothing. -->
+          <svg class="gaia-lead" aria-hidden="true" focusable="false"><path class="gaia-lead-path" pathLength="1" d=""/><circle class="gaia-lead-knot" r="3.5"/></svg>
+
+          <ul class="gaia-places" data-unnamed="One person">
+            <li><button type="button" class="gaia-place" disabled>Australia</button><ul>
+              <li data-lat="-27" data-lon="134" data-type="connection"><span class="gaia-name gaia-name--none">One person</span><span class="gaia-note">Representative of the Australian delegation</span></li></ul></li>
+            <li><button type="button" class="gaia-place" disabled>Azerbaijan</button><ul>
+              <li data-lat="40" data-lon="48" data-type="connection"><span class="gaia-name gaia-name--none">One person</span></li></ul></li>
+            <li><button type="button" class="gaia-place" disabled>Belgium</button><ul>
+              <li data-lat="50" data-lon="5.5" data-type="connection"><span class="gaia-name gaia-name--none">One person</span></li></ul></li>
+            <li><button type="button" class="gaia-place" disabled>Brazil</button><ul>
+              <li data-lat="-13" data-lon="-50" data-type="connection"><span class="gaia-name gaia-name--none">One person</span><span class="gaia-note">Delegate from Brazil</span></li></ul></li>
+            <li><button type="button" class="gaia-place" disabled>Canada</button><ul>
+              <li data-lat="50" data-lon="-120" data-type="student"><span class="gaia-name">Ethan L.</span></li>
+              <li data-lat="47" data-lon="-82" data-type="student"><span class="gaia-name">Hannah W.</span></li></ul></li>
+            <li><button type="button" class="gaia-place" disabled>China</button><ul>
+              <li data-lat="35" data-lon="105" data-type="student"><span class="gaia-name">Bright Y.</span></li>
+              <li data-lat="31" data-lon="113" data-type="student"><span class="gaia-name">Boyu Z.</span></li>
+              <li data-lat="25" data-lon="112" data-type="student"><span class="gaia-name">Alex Z.</span></li></ul></li>
+            <li><button type="button" class="gaia-place" disabled>Dominica</button><ul>
+              <li data-lat="15.4" data-lon="-61.3" data-type="connection"><span class="gaia-name">Kelver Darroux</span><span class="gaia-note">Delegate from Dominica</span></li></ul></li>
+            <li><button type="button" class="gaia-place" disabled>DR Congo</button><ul>
+              <li data-lat="-3" data-lon="23" data-type="connection"><span class="gaia-name gaia-name--none">One person</span></li></ul></li>
+            <li><button type="button" class="gaia-place" disabled>Egypt</button><ul>
+              <li data-lat="27" data-lon="30" data-type="connection"><span class="gaia-name gaia-name--none">One person</span></li></ul></li>
+            <li><button type="button" class="gaia-place" disabled>Germany</button><ul>
+              <li data-lat="51" data-lon="10" data-type="connection"><span class="gaia-name">Nick</span></li></ul></li>
+            <li><button type="button" class="gaia-place" disabled>Hong Kong</button><ul>
+              <li data-lat="23" data-lon="115" data-type="student"><span class="gaia-name">Tyla T.</span></li>
+              <li data-lat="21" data-lon="113" data-type="student"><span class="gaia-name">Andy W.</span></li></ul></li>
+            <li><button type="button" class="gaia-place" disabled>India</button><ul>
+              <li data-lat="23" data-lon="78" data-type="student"><span class="gaia-name">Navya K.</span></li></ul></li>
+            <li><button type="button" class="gaia-place" disabled>Indonesia</button><ul>
+              <li data-lat="-3" data-lon="113" data-type="connection"><span class="gaia-name gaia-name--none">One person</span></li></ul></li>
+            <li><button type="button" class="gaia-place" disabled>Mongolia</button><ul>
+              <li data-lat="47" data-lon="104" data-type="connection"><span class="gaia-name gaia-name--none">One person</span></li></ul></li>
+            <li><button type="button" class="gaia-place" disabled>Namibia</button><ul>
+              <li data-lat="-21" data-lon="19" data-type="connection"><span class="gaia-name">Rosie</span></li></ul></li>
+            <li><button type="button" class="gaia-place" disabled>Netherlands</button><ul>
+              <li data-lat="53" data-lon="6" data-type="connection"><span class="gaia-name">Julia Middelhoff</span><span class="gaia-note">Ambassador for Youth Education and Work</span></li></ul></li>
+            <li><button type="button" class="gaia-place" disabled>Russia</button><ul>
+              <li data-lat="56" data-lon="40" data-type="connection"><span class="gaia-name gaia-name--none">One person</span></li></ul></li>
+            <li><button type="button" class="gaia-place" disabled>Taiwan</button><ul>
+              <li data-lat="24.4" data-lon="121.1" data-type="student"><span class="gaia-name">Hao-Ran H.</span></li>
+              <li data-lat="23" data-lon="120.5" data-type="student"><span class="gaia-name">Austin Y.</span></li></ul></li>
+            <li><button type="button" class="gaia-place" disabled>Thailand</button><ul>
+              <li data-lat="15" data-lon="101" data-type="connection"><span class="gaia-name gaia-name--none">One person</span></li></ul></li>
+            <li><button type="button" class="gaia-place" disabled>United States</button><ul>
+              <li data-lat="40" data-lon="-121" data-type="student"><span class="gaia-name">Thomas L.</span></li>
+              <li data-lat="35" data-lon="-119" data-type="student"><span class="gaia-name">Aetos C.</span></li>
+              <li data-lat="33" data-lon="-116" data-type="student"><span class="gaia-name">Ethan Y.</span></li>
+              <li data-lat="41" data-lon="-93" data-type="student"><span class="gaia-name">Ethan L.</span></li>
+              <li data-lat="34" data-lon="-87" data-type="student"><span class="gaia-name">Sarah Z.</span></li>
+              <li data-lat="38" data-lon="-80" data-type="student"><span class="gaia-name">Jerry W.</span></li>
+              <li data-lat="42" data-lon="-73" data-type="student"><span class="gaia-name">Kaylee Z.</span></li></ul></li>
+          </ul>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- The curve of the Earth, where the sky ends. The colors are those of the circles, from the outside in:
+         orange, yellow, green, and then the white of the page. Only the white reaches down to the foot of the drawing,
+         so that no colored line can show there. Only for the eye. -->
+    <svg class="limb" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path class="limb__planet"    d="M0 168 Q720 -128 1440 168Z"/>
+      <path class="limb__world"     d="M0 168 Q720 -104 1440 168Z"/>
+      <path class="limb__community" d="M0 168 Q720 -84 1440 168Z"/>
+      <path class="limb__ground"    d="M0 168 Q720 -68 1440 168 V200 H0Z"/>
+    </svg>
+
+    </div>   <!-- the end of the sky -->
+
+    <!-- 3 About: what we are, our mission, the four circles, our founding story, our impact, what comes next.
+         Each part hangs from a hairline that starts at a small dot (entries--ruled, in css/pages.css). -->
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <div class="head">
+          <h2 class="display" id="about-title" tabindex="-1">About</h2>
+          <!-- GenGaia's own one-line description, word for word. It appears only here. -->
+          <p class="statement">Teaching humanistic systems in the future society via a philosophical lens — tech, environment, peace.</p>
+        </div>
+
+        <div class="entries entries--ruled">
+          <div class="entry">
+            <h3 class="title entry__title">What we are</h3>
+            <div class="entry__body">
+              <p>GenGaia is a youth organization. We work for two kinds of peace: peace among people, and peace with the planet.</p>
+              <p>We use philosophy to look at the world: what is happening in it now, and the society we will live&nbsp;in. Our three subjects are technology, the environment, and&nbsp;peace.</p>
+            </div>
+          </div>
+          <div class="entry" id="mission">
+            <h3 class="title entry__title">Our mission</h3>
+            <div class="entry__body">
+              <p>You have to understand the world before you can change it. Philosophy and the humanities help with that. They matter more than ever for young people now, with politics, technology, and climate change all&nbsp;around&nbsp;us.</p>
+              <p>But in secondary school, philosophy is often left out. We&nbsp;want&nbsp;to&nbsp;change&nbsp;that.</p>
+              <p>So we bring philosophy to the challenges the whole world shares: war, technology, and the environment. Our aim is to help build a generation of citizens of the globe.</p>
+            </div>
+          </div>
+          <div class="entry" id="circles">
+            <h3 class="title entry__title">Our four circles</h3>
+            <div class="entry__body">
+              <p>The circles in our logo are four levels of existence, from one person to the whole planet. They show how everything that exists is connected, across different scales.</p>
+              <p>The circles are nested, not separate: each one exists inside a larger system. All four touch at one point, a&nbsp;shared foundation.</p>
+              <p>Together they hold philosophy, peace, the environment, technology, and humanity, without favoring one cause. They stand for what GenGaia wants to understand: humanity’s relationship with itself, with its planet, and with its&nbsp;future.</p>
+              <p>The logo is a picture of the part and the&nbsp;whole.</p>
+            </div>
+          </div>
+          <div class="entry" id="story">
+            <h3 class="title entry__title">Our founding story</h3>
+            <div class="entry__body">
+              <p>William Pan started GenGaia.</p>
+              <p>Part of our network began at an international youth forum. We met people from different places there, and we&nbsp;stayed&nbsp;connected.</p>
+              <p>They are among the people shown on our globe.</p>
+            </div>
+          </div>
+          <div class="entry" id="impact">
+            <h3 class="title entry__title">Our impact</h3>
+            <div class="entry__body">
+              <p>GenGaia is still young. So far we have reached <span data-count="people">31</span> people in <span data-count="places">20</span> countries and regions. Our globe shows where&nbsp;they&nbsp;are.</p>
+              <p>To protect privacy, students are shown with a first name and one initial, and the dots are not in exact positions.</p>
+              <p class="js-none">The list of places and people is on this page, under “GenGaia, so far”.</p>
+            </div>
+          </div>
+          <div class="entry">
+            <h3 class="title entry__title">What comes next</h3>
+            <div class="entry__body">
+              <p>GenGaia hopes to become an international nonprofit. You&nbsp;can take part today: write one article, any&nbsp;length.</p>
+              <a class="link" href="#join">Write with us</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 What we do: ruled rows. Each row is one link to its view, with an arrow at its end
+         (the arrow is drawn in css/home.css). -->
+    <section class="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="head head--stack">
+          <h2 class="display" id="work-title">What we do</h2>
+          <p class="statement">We write and we teach.</p>
+        </div>
+        <ul class="entries entries--ruled">
+          <li class="entry">
+            <h3 class="title entry__title"><a href="#field-notes">Field Notes</a></h3>
+            <p class="entry__body">A column of poems and thoughts from our founder, where other people can write too.</p>
+          </li>
+          <li class="entry">
+            <h3 class="title entry__title"><a href="#gaia">Gaia</a></h3>
+            <p class="entry__body">A philosophy journal for research by young people, coming soon.</p>
+          </li>
+          <li class="entry">
+            <h3 class="title entry__title"><a href="#courses">Courses</a></h3>
+            <p class="entry__body">Online courses in a portal, made for learning at your own pace.</p>
+          </li>
+          <li class="entry">
+            <h3 class="title entry__title"><a href="#live">Live classes</a></h3>
+            <p class="entry__body">Sessions at set times, with a calendar of the ones we are going to offer.</p>
+          </li>
+          <li class="entry">
+            <h3 class="title entry__title"><a href="#side-quests">Side quests</a></h3>
+            <p class="entry__body">Coming soon, and that is all we can say for now.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5 What we believe: the one full teal section. The belief, and the founder's line in three beats. -->
+    <section class="belief on-dark" aria-labelledby="belief-title">
+      <div class="wrap belief__grid">
+        <h2 class="visually-hidden" id="belief-title">What we believe</h2>
+        <p class="statement belief__text">Peace is something you learn. It begins when one person takes time to think about what is true, what is fair, and how we should treat each other. Then it grows outward: to the people around us, to people in other countries, and to the planet <span class="whole">we all live on.</span></p>
+        <figure class="quote">
+          <!-- An olive branch: the old Greek sign of peace. Drawn once on the page, and only here. Only for the eye. -->
+          <svg class="olive" viewBox="0 0 232 60" aria-hidden="true" focusable="false">
+            <path class="olive__stem" d="M2,40Q96,34 206,16M25.8,38.3q-0.6,6 -3,12M99,31.1q-0.6,6 -3,12"/>
+            <g class="olive__leaves">
+              <path transform="translate(19 38.8) rotate(-46.2)" d="M0,0C7.8,-4.6 17.7,-4.4 26,0C17.7,3.5 7.8,3.7 0,0Z"/>
+              <path transform="translate(32.5 37.8) rotate(35.3)" d="M0,0C7.5,4.5 17,4.2 25,0C17,-3.4 7.5,-3.6 0,0Z"/>
+              <path transform="translate(53.9 35.9) rotate(-44.4)" d="M0,0C8.7,-4.8 19.7,-4.6 29,0C19.7,3.7 8.7,3.9 0,0Z"/>
+              <path transform="translate(67.8 34.5) rotate(32.2)" d="M0,0C8.4,4.7 19,4.5 28,0C19,-3.6 8.4,-3.8 0,0Z"/>
+              <path transform="translate(91.9 31.9) rotate(-43.5)" d="M0,0C9,-4.8 20.4,-4.6 30,0C20.4,3.7 9,3.9 0,0Z"/>
+              <path transform="translate(106.1 30.3) rotate(29.1)" d="M0,0C8.4,4.6 19,4.4 28,0C19,-3.5 8.4,-3.7 0,0Z"/>
+              <path transform="translate(131 27.1) rotate(-42.5)" d="M0,0C8.4,-4.5 19,-4.2 28,0C19,3.4 8.4,3.6 0,0Z"/>
+              <path transform="translate(145.7 25.1) rotate(26.1)" d="M0,0C7.8,4.2 17.7,4 26,0C17.7,-3.2 7.8,-3.4 0,0Z"/>
+              <path transform="translate(171.2 21.5) rotate(-40.5)" d="M0,0C7.2,-4 16.3,-3.8 24,0C16.3,3 7.2,3.2 0,0Z"/>
+              <path transform="translate(184.2 19.5) rotate(22.2)" d="M0,0C6.6,3.7 15,3.5 22,0C15,-2.8 6.6,-3 0,0Z"/>
+              <path transform="translate(206 16) rotate(-13.3)" d="M0,0C7.2,-3.7 16.3,-3.5 24,0C16.3,2.8 7.2,3 0,0Z"/>
+            </g>
+            <ellipse class="olive__fruit" cx="22.4" cy="53.9" rx="3.2" ry="4"/>
+            <ellipse class="olive__fruit" cx="95.6" cy="46.7" rx="3.2" ry="4"/>
+          </svg>
+          <blockquote><p><span class="beat">“Live grounded,</span> <span class="beat">live balanced,</span> <span class="beat">live on.”</span></p></blockquote>
+          <figcaption>— William Pan, founder of GenGaia</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 6 Join: the last screen of the home page. -->
+    <section class="join" id="join" aria-labelledby="join-title">
+      <div class="wrap">
+        <div class="head head--stack">
+          <h2 class="display" id="join-title">Write with us</h2>
+          <p class="statement"><span class="line">Write one article, any length.</span> <span class="line">You do not need to apply.</span></p>
+          <div class="join__actions">
+            <a class="btn" href="mailto:gengaia.org@gmail.com?subject=My%20article%20for%20GenGaia">Email your article</a>
+            <p class="join__address">Or copy the address: <span class="whole">gengaia.org@gmail.com</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ============================== Field Notes ============================== -->
+  <section class="view view--fig" id="field-notes" data-title="Field Notes — GenGaia" aria-labelledby="field-notes-title">
+    <div class="wrap">
+      <h1 class="display" id="field-notes-title" tabindex="-1">Field Notes</h1>
+      <p class="statement lead">A column of poems and thoughts.</p>
+
+      <div class="entries entries--rows">
+        <div class="entry">
+          <h2 class="label entry__title">Who writes it</h2>
+          <div class="entry__body"><p>Our founder, William Pan, writes it. Other people can write for it too.</p></div>
+        </div>
+        <div class="entry">
+          <h2 class="label entry__title">Who it is for</h2>
+          <div class="entry__body"><p>Everyone who takes part in the GenGaia program.</p></div>
+        </div>
+        <div class="entry">
+          <h2 class="label entry__title">What is here now</h2>
+          <div class="entry__body"><p>Nothing yet. The first notes will appear on this page.</p></div>
+        </div>
+        <div class="entry">
+          <h2 class="label entry__title">Write for it</h2>
+          <div class="entry__body">
+            <p>Do you have a poem or a thought to share? <span class="whole">We would like to read it.</span></p>
+            <a class="link" href="mailto:gengaia.org@gmail.com?subject=For%20Field%20Notes">Email your poem or thought</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Not filled in yet: the four circles as empty outlines. -->
+    <svg class="fig rings" viewBox="0 0 800 800" aria-hidden="true" focusable="false">
+      <circle class="ring" cx="400" cy="400" r="400"/>
+      <circle class="ring" cx="400" cy="500" r="300"/>
+      <circle class="ring" cx="400" cy="600" r="200"/>
+      <circle class="ring" cx="400" cy="700" r="100"/>
+    </svg>
+  </section>
+
+  <!-- ================================= Gaia ================================= -->
+  <section class="view view--fig" id="gaia" data-title="Gaia — GenGaia" aria-labelledby="gaia-title">
+    <div class="wrap">
+      <h1 class="display" id="gaia-title" tabindex="-1">Gaia</h1>
+      <p class="statement lead">A philosophy journal for research by young people.</p>
+
+      <div class="entries entries--rows">
+        <div class="entry">
+          <h2 class="label entry__title">Coming soon</h2>
+          <div class="entry__body"><p>The journal is not open yet.</p></div>
+        </div>
+        <div class="entry">
+          <h2 class="label entry__title">Send your research</h2>
+          <div class="entry__body">
+            <p>Have you studied a question closely? We would like to read what you found.</p>
+            <a class="link" href="mailto:gengaia.org@gmail.com?subject=Research%20for%20Gaia">Email your research</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Not filled in yet: the four circles as empty outlines. -->
+    <svg class="fig rings" viewBox="0 0 800 800" aria-hidden="true" focusable="false">
+      <circle class="ring" cx="400" cy="400" r="400"/>
+      <circle class="ring" cx="400" cy="500" r="300"/>
+      <circle class="ring" cx="400" cy="600" r="200"/>
+      <circle class="ring" cx="400" cy="700" r="100"/>
+    </svg>
+  </section>
+
+  <!-- ================================ Courses ================================ -->
+  <section class="view view--fig" id="courses" data-title="Courses — GenGaia" aria-labelledby="courses-title">
+    <div class="wrap">
+      <h1 class="display" id="courses-title" tabindex="-1">Courses</h1>
+      <p class="statement lead">Online courses you can take at your own pace.</p>
+
+      <div class="entries entries--rows">
+        <div class="entry">
+          <h2 class="label entry__title">How it works</h2>
+          <div class="entry__body"><p>The courses are in an online portal. There are no set times: you choose when to learn.</p></div>
+        </div>
+        <div class="entry">
+          <h2 class="label entry__title">What is here now</h2>
+          <div class="entry__body"><p>No courses are listed yet. They will appear on this page.</p></div>
+        </div>
+        <div class="entry">
+          <h2 class="label entry__title">Live classes</h2>
+          <div class="entry__body">
+            <p>We also offer classes at set times.</p>
+            <a class="link" href="#live">See Live classes</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Not filled in yet: the four circles as empty outlines. -->
+    <svg class="fig rings" viewBox="0 0 800 800" aria-hidden="true" focusable="false">
+      <circle class="ring" cx="400" cy="400" r="400"/>
+      <circle class="ring" cx="400" cy="500" r="300"/>
+      <circle class="ring" cx="400" cy="600" r="200"/>
+      <circle class="ring" cx="400" cy="700" r="100"/>
+    </svg>
+  </section>
+
+  <!-- ============================== Live classes ============================== -->
+  <section class="view" id="live" data-title="Live classes — GenGaia" aria-labelledby="live-title">
+    <div class="wrap">
+      <h1 class="display" id="live-title" tabindex="-1">Live classes</h1>
+      <p class="statement lead">Sessions at set times. The calendar shows the ones we are going to offer.</p>
+
+      <div class="entries">
+        <!-- The month grid is built by js/calendar.js. The two parts marked "hidden" show when that has worked.
+             Without JavaScript the reader gets the sentence above and the note marked js-none below. -->
+        <div class="entry js-only" id="calendar" hidden>
+          <div class="entry__title">
+            <h2 class="title" id="cal-month" aria-live="polite"></h2>
+            <div class="calendar__nav">
+              <button class="btn btn--quiet" id="cal-prev" type="button">Previous month</button>
+              <button class="btn btn--quiet" id="cal-next" type="button">Next month</button>
+            </div>
+          </div>
+          <div class="entry__body calendar__body">
+            <table class="calendar__table" aria-describedby="cal-status">
+              <caption class="visually-hidden">Live class sessions, <span id="cal-caption-month"></span></caption>
+              <thead><tr id="cal-weekdays"></tr></thead>
+              <tbody id="cal-days" data-session="session"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="entry js-none">
+          <h2 class="label entry__title">Sessions</h2>
+          <div class="entry__body"><p>The calendar needs JavaScript, and it is turned off in your browser. To ask about sessions, write to us: <a href="mailto:gengaia.org@gmail.com" class="whole">gengaia.org@gmail.com</a></p></div>
+        </div>
+        <div class="entry js-only" hidden>
+          <h2 class="label entry__title">Sessions</h2>
+          <div class="entry__body">
+            <p id="cal-status" data-empty="No sessions are on the calendar yet." data-none="No sessions this month.">No sessions are on the calendar yet.</p>
+            <div id="cal-listing" hidden>
+              <ul class="calendar__sessions" id="cal-sessions"></ul>
+              <p>Times are shown in your own time zone.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== Side quests ============================== -->
+  <section class="view view--fig" id="side-quests" data-title="Side quests — GenGaia" aria-labelledby="side-quests-title">
+    <div class="wrap">
+      <h1 class="display" id="side-quests-title" tabindex="-1">Side quests</h1>
+      <p class="statement lead">Coming soon.</p>
+
+      <div class="soon__note">
+        <p>We are not ready to say what they are. But we are glad you came to look.</p>
+        <a class="link" href="#contact">Contact us</a>
+      </div>
+    </div>
+    <!-- Not filled in yet: the four circles as empty outlines. -->
+    <svg class="fig rings" viewBox="0 0 800 800" aria-hidden="true" focusable="false">
+      <circle class="ring" cx="400" cy="400" r="400"/>
+      <circle class="ring" cx="400" cy="500" r="300"/>
+      <circle class="ring" cx="400" cy="600" r="200"/>
+      <circle class="ring" cx="400" cy="700" r="100"/>
+    </svg>
+  </section>
+
+  <!-- ================================ Contact ================================ -->
+  <section class="view view--fig" id="contact" data-title="Contact — GenGaia" aria-labelledby="contact-title">
+    <div class="wrap">
+      <h1 class="display" id="contact-title" tabindex="-1">Contact</h1>
+
+      <div class="entry contact__mail">
+        <p class="title entry__title"><a id="contact-email" href="mailto:gengaia.org@gmail.com">gengaia.org@<wbr>gmail.com</a></p>
+        <div class="entry__body">
+          <p>One address for everything: questions, ideas, and articles.</p>
+          <button class="btn btn--quiet js-only" id="copy-email" type="button" data-done="Copied">Copy address</button>
+          <span class="visually-hidden" role="status" id="copy-status" data-done="Address copied"></span>   <!-- data-done: what is read aloud after the address was copied -->
+        </div>
+      </div>
+
+      <div class="entries entries--rows">
+        <div class="entry">
+          <h2 class="label entry__title">Students</h2>
+          <div class="entry__body"><p>Write one article about something you care about. It can be any length, and you do not need to apply.</p></div>
+        </div>
+        <div class="entry">
+          <h2 class="label entry__title">Teachers</h2>
+          <div class="entry__body"><p>Would philosophy help your students talk about the world? Tell us about your class.</p></div>
+        </div>
+        <div class="entry">
+          <h2 class="label entry__title">Organizations</h2>
+          <div class="entry__body"><p>Do you work for peace, education, or the planet? Tell us what you do.</p></div>
+        </div>
+      </div>
+    </div>
+    <!-- This page is open, so its circles are filled in: the whole mark. -->
+    <svg class="fig rings" viewBox="0 0 800 800" aria-hidden="true" focusable="false">
+      <circle class="disc disc--planet" cx="400" cy="400" r="400"/>
+      <circle class="disc disc--world" cx="400" cy="500" r="300"/>
+      <circle class="disc disc--community" cx="400" cy="600" r="200"/>
+      <circle class="disc disc--self" cx="400" cy="700" r="100"/>
+    </svg>
+  </section>
+
+</main>
+
+<!-- ======================= Footer (shared by every view): logo, email, social links ======================= -->
+<footer class="site-footer">
+  <div class="wrap site-footer__row">
+    <a class="plate" href="#home"><img src="brand/gengaia-logo-on-teal.png" width="3237" height="1140" alt="GenGaia"></a>
+    <ul class="site-footer__links">
+      <li><a href="mailto:gengaia.org@gmail.com">gengaia.org@gmail.com</a></li>
+      <!-- TODO for GenGaia: these three links go nowhere yet. In each line, replace href="#" with the real profile address
+           and delete data-todo="social-url". Or delete the whole line. A link works as soon as its address is not "#". -->
+      <li><a href="#" data-todo="social-url">Instagram</a></li>
+      <li><a href="#" data-todo="social-url">YouTube</a></li>
+      <li><a href="#" data-todo="social-url">LinkedIn</a></li>
+    </ul>
+  </div>
+</footer>
+
+<!-- On purpose: a script with nothing to run. A script written inside the page waits until every style file has
+     arrived, and the script files run only after it. Without it Safari can run them before the styles are known. -->
+<script>/* nothing to run */</script>
+</body>
+</html>

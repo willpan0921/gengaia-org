@@ -1,0 +1,38 @@
+/* ==========================================================================
+   GenGaia: css/motion.css
+   The few things that move, what happens when the reader asks for less motion,
+   high-contrast mode for the sky, the calendar and underlines, and paper. Loaded last.
+   (High-contrast mode for the globe is in css/globe.css, for the four circles in css/layers.css.)
+   ========================================================================== */
+
+/* 13 Motion: three things move, and only these ---------------------------------- */
+/* (1) The color arrives in a circle of the intro when it is chosen: see css/layers.css.
+   (2) Hover and focus: the short transitions in the other files (150ms, the arrow in What we do 220ms).
+   (3) The Gaia globe turns slowly, one turn in two minutes (turnSeconds, at the top of js/globe.js),
+       and turns to a place that is chosen.
+       Pause stops it. With reduced motion it starts still. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Forced colors (Windows high contrast) paint every transparent border and underline in the text color.
+   Take those away, so that today, a day with a session and the tab we are on can still be told apart. */
+@media (forced-colors: active) {
+  /* The sky is a blend of colors, which this mode does not repaint: it would stay dark under words that may
+     now be dark too. So it is taken away, with its stars and with the curve at its foot. */
+  .sky { background-image: none; }
+  .sky::before, .limb { display: none; }
+  .ring { stroke: CanvasText; }   /* the outlined circles on the other pages: teal cannot be seen on black */
+  .calendar__table th span, .day { border-color: Canvas; }
+  .calendar__table td[aria-current="date"] .day { border-color: CanvasText; }
+  .calendar__table td.has-session .day { forced-color-adjust: none; background: CanvasText; border-color: CanvasText; color: Canvas; }
+  .calendar__table td[aria-current="date"].has-session .day { outline-color: CanvasText; }
+  .menu-toggle, .site-nav a, .site-footer__links a { text-decoration-line: none; }
+  .menu-toggle:hover, .site-nav a:hover, .site-footer__links a:hover, .site-nav a[aria-current="page"] { text-decoration-line: underline; }
+}
+
+/* On paper. Browsers leave dark grounds out unless they are asked to keep them, and then the light words on them cannot be read. */
+@media print {
+  .sky, .belief, .btn, .layers, .work { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .layers__diagram, .entry { break-inside: avoid; }
+}

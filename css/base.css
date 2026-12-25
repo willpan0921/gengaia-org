@@ -1,0 +1,290 @@
+/* ==========================================================================
+   GenGaia: css/base.css
+   What every page shares: colors and sizes, type, the grid, the header,
+   buttons and links, the night sky, and how the circles are drawn.
+
+   The page is white and set like a book: headings hang from one left line, with a lot of air around them.
+   Two parts of the home page have a dark ground: the globe (a night sky) and what we believe (teal).
+
+   The styles are six files. index.html loads them in this order, and later files
+   build on earlier ones, so keep the order:
+
+     base.css     1 Tokens   2 Base   3 Grid and type   4 Header   5 Buttons and links   6 Sky and circles
+     home.css     7 Home
+     pages.css    8 Sections and views   9 Calendar   10 Footer
+     globe.css    11 The Gaia globe
+     layers.css   12 The four circles of the logo
+     motion.css   13 Motion
+   ========================================================================== */
+
+/* 1 Tokens ---------------------------------------------------------------- */
+:root {
+  /* Palette: the six brand colors, and two deeper shades of the teal for the night sky behind the globe.
+     Some of these values are also written in index.html (the theme-color line and the favicon) and in
+     js/globe.js (as fallbacks), and they are painted into the logo in brand/. */
+  --white: #FFFFFF;
+  --teal: #143F47;     /* all text on white, buttons, outlines, and the ground of the belief section */
+  --cream: #FFF6E3;    /* text on teal and on the sky, and the inner circle */
+  /* Orange, yellow and green are for shapes, never for words: the circles, the dots and threads of the globe,
+     the curve of the Earth under it, and the olive branch. */
+  --orange: #EC6A45;   /* the Earth circle */
+  --yellow: #F2C14E;   /* the Civilization circle */
+  --green: #4E9C8E;    /* the Community circle */
+  --night: #0B2329;    /* the darkest shade: words on the cream card of the globe */
+  --dusk: #103139;     /* the sky behind the globe */
+  --line: rgba(20, 63, 71, 0.26);   /* a hairline between two rows */
+
+  /* Type: two families, four sizes. The sizes of the text are in rem (1rem is 16px), so they grow for a reader
+     who has set a larger font size in the browser. */
+  --font-head: "Gabarito", "Figtree", system-ui, sans-serif;
+  --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fs-display: clamp(46px, 19.6px + 7.07vw, 88px);   /* every h1. On home the large section headings too, in the size --fs-hero (css/home.css) */
+  --fs-large: clamp(1.75rem, 1.28125rem + 2.1vw, 3rem);      /* the menu on a phone, the month of the calendar, the address on Contact, statements. The home page sets its own large size at the top of css/home.css */
+  --fs-body: 1.1875rem;                               /* 19px: text you read */
+  --fs-small: 1rem;                                   /* 16px: small links and buttons, the calendar, the words beside the four circles and around the globe */
+
+  /* Grid: 12 columns. Headings start on column 1. On home the text of a row starts on column 6 (from 900px);
+     on the other pages all text starts on column 1 and stays in the left eight. */
+  --max: 1296px;                       /* widest the 12 columns ever get */
+  --pad: clamp(24px, 5vw, 72px);       /* side margin */
+  --gutter: 16px;
+  --edge: max(var(--pad), calc((100% - var(--max)) / 2));   /* x of the left text line inside a full-width box */
+  --measure: 26em;                     /* body lines stay near 58 characters */
+
+  /* Space */
+  --section: clamp(96px, 13vw, 144px);
+  --view-top: clamp(48px, 6.1vw, 88px);   /* header to h1, the same in every view */
+
+  /* Pieces */
+  --plate-h: 64px;                                           /* height of the logo plate */
+  --quick: 150ms;
+
+  --grow: cubic-bezier(0.22, 0.8, 0.26, 1);                  /* ease-out, no bounce */
+}
+@media (max-width: 359px) {
+  :root { --pad: 20px; --fs-display: 44px; }
+}
+@media (min-width: 768px) {
+  :root { --gutter: 24px; --plate-h: 72px; }
+}
+@media (min-width: 1024px) {
+  :root {
+    --fs-display: clamp(88px, 39px + 4.8vw, 128px);
+    --section: clamp(160px, 13.9vw, 200px);
+    --plate-h: 80px;
+    --fig: min(50vw, calc(100vh - 200px));   /* diameter of the large circles on the other pages (css/pages.css) */
+    --view-top: clamp(32px, min(6.1vw, 24vh - 120px), 88px);   /* less in a short window, so that the intro fits in the first screen */
+  }
+}
+/* A wide but short window (a small laptop with the browser's bars): keep the hero button in the first screen. */
+@media (min-width: 1024px) and (max-height: 839.98px) {
+  :root { --fs-display: clamp(88px, 39px + 4.8vw, 108px); }
+}
+@media (min-width: 1024px) and (max-height: 719.98px) {
+  :root { --fs-display: 88px; }
+}
+
+/* 2 Base ------------------------------------------------------------------ */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+  -webkit-tap-highlight-color: rgba(78, 156, 142, 0.35);   /* what a phone lays over a link while it is tapped: the green of the palette, not the blue of the browser */
+}
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--teal);
+  font: 400 var(--fs-body)/1.55 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-wrap: break-word;               /* with very large text a long word breaks before it can widen the page */
+  display: flex; flex-direction: column;
+  min-height: 100vh; min-height: 100svh;   /* a short view still fills the window, so the footer plate stands on the bottom edge */
+}
+main { flex: 1 0 auto; }   /* takes the free height, so the footer stands on the bottom edge */
+h1, h2, h3, p, ul, ol, figure, blockquote { margin: 0; padding: 0; }
+p, li { text-wrap: pretty; }
+ul, ol { list-style: none; }
+img, svg { display: block; }
+a { color: inherit; }
+button { margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+table { border-collapse: collapse; border-spacing: 0; }
+[hidden] { display: none !important; }
+::selection { background: var(--teal); color: var(--cream); }
+
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; scroll-margin: 16px; }   /* the margin: the ring stays whole when the keyboard scrolls the page */
+/* .on-dark is for a block that stands on a dark ground: its words are cream, and so are its focus rings. */
+.on-dark { color: var(--cream); }
+.on-dark :focus-visible { outline-color: var(--cream); }
+/* A heading that takes focus after a view change (keyboard only): the outline hugs its words. */
+:is(h1, h2, h3)[tabindex="-1"]:not(.visually-hidden) { width: fit-content; }   /* an unseen heading keeps its 1px box */
+:is(h1, h2, h3)[tabindex="-1"]:focus-visible { outline-offset: 8px; }
+.no-ring:focus-visible, .no-ring:focus-visible::after { outline: none !important; }   /* no ring after a click or a tap in Safari: see moveFocus in js/site.js */
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.whole { display: inline-block; overflow-wrap: anywhere; }   /* a few words that stay on one line wherever they fit */
+html:not(.js) .js-only { display: none !important; }
+.js .js-none { display: none; }   /* a sentence only for readers without JavaScript */
+
+/* The skip link appears on the logo plate, as a cream label with a cream ring (it stands on teal). */
+.skip-link {
+  position: absolute; z-index: 10; top: 10px; left: calc(var(--edge) + 10px);
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px;
+  background: var(--cream); font: 600 var(--fs-small)/1.5 var(--font-body); white-space: nowrap;
+}
+.skip-link:focus-visible { outline-color: var(--cream); }
+.skip-link:not(:focus) { width: 1px; height: 1px; min-height: 0; padding: 0; overflow: hidden; clip-path: inset(50%); }
+
+/* 3 Grid and type ---------------------------------------------------------- */
+.wrap {
+  width: 100%;
+  max-width: calc(var(--max) + 2 * var(--pad));
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+/* Display: Gabarito, every h1 and the large section headings on home */
+.display {
+  font: 700 var(--fs-display)/0.96 var(--font-head);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  margin-left: -0.025em;   /* optical: the stems stand on the left line, not the side bearing */
+}
+/* Large, Gabarito: the headings of the rows on home, the month of the calendar, the address on Contact */
+.title {
+  font: 700 var(--fs-large)/1.1 var(--font-head);
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+/* Large, Figtree: statements and lead sentences */
+.statement {
+  max-width: 17em;
+  font: 400 var(--fs-large)/1.22 var(--font-body);
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+/* A small heading, at the body size: the name of a row whose answer is a sentence or two. */
+.label { font: 700 var(--fs-body)/1.35 var(--font-head); }
+/* A sentence that should keep a line to itself. */
+.line { display: block; }
+
+/* 4 Header ----------------------------------------------------------------- */
+/* The logo is a teal plate that hangs from the top edge of the page, on the left text line. */
+.site-header__row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; }
+.plate { display: block; flex: none; }
+.plate img { width: auto; height: var(--plate-h); }
+
+/* Small links sit on the baseline of the wordmark (0.66 of the plate height). */
+.menu-toggle, .site-nav a, .site-footer__links a {
+  display: inline-flex; align-items: center; min-height: 44px;
+  font: 400 var(--fs-small)/24px var(--font-body);
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 6px;
+}
+.menu-toggle { font-weight: 600; }
+.site-nav a[aria-current="page"] { text-decoration-color: currentColor; }   /* the tab we are on: marked at once */
+/* Hover only where there is a real pointer: on a phone a tap would leave the hover look behind.
+   The quick change belongs to the hover itself, so nothing moves when the view changes. */
+@media (hover: hover) {
+  .menu-toggle:hover, .site-nav a:hover, .site-footer__links a:hover { text-decoration-color: currentColor; transition: text-decoration-color var(--quick) ease; }
+}
+.menu-toggle { margin-top: calc(var(--plate-h) * 0.66 - 27.6px); padding-left: 16px; }
+html:not(.js) .menu-toggle { display: none; }
+
+.site-nav { flex: 0 0 100%; }
+.site-nav ul { display: flex; flex-wrap: wrap; column-gap: 24px; padding-top: 12px; }
+
+@media (max-width: 1023.98px) {
+  /* With JavaScript the tabs fold behind the Menu button. Open, they are the contents page:
+     the view and the footer step aside until a tab is chosen or the menu is closed. */
+  .js .site-nav { display: none; }
+  .js.menu-open .site-nav { display: block; }
+  .js.menu-open main, .js.menu-open .site-footer { display: none; }
+  .js .site-nav ul { display: block; padding: clamp(40px, 10vw, 80px) 0 48px; }
+  .js .site-nav a {
+    display: flex; min-height: 52px;
+    font: 700 var(--fs-large)/1.15 var(--font-head);
+    letter-spacing: -0.012em;
+    text-decoration-thickness: 3px;
+  }
+}
+@media (min-width: 1024px) {
+  .site-header__row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+  .plate { grid-column: 1 / span 4; justify-self: start; }
+  .menu-toggle { display: none; }
+  /* The tabs start on a column line and end on the right margin. */
+  .site-nav { grid-column: 5 / -1; }
+  .site-nav ul { justify-content: space-between; column-gap: 20px; padding-top: calc(var(--plate-h) * 0.66 - 27.6px); }
+}
+@media (min-width: 1140px) { .site-nav { grid-column: 6 / -1; } }
+@media (min-width: 1360px) { .site-nav { grid-column: 7 / -1; } }
+
+/* 5 Buttons and links ------------------------------------------------------ */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 60px; padding: 8px 34px;
+  border: 2px solid var(--teal);   /* square corners, like the logo plate */
+  background: var(--teal); color: var(--cream);
+  font: 600 var(--fs-body)/1.2 var(--font-body);
+  text-decoration: none; text-align: center;   /* one line, or more when the reader has set very large text on a phone */
+  transition: background-color var(--quick) ease, color var(--quick) ease;
+}
+@media (hover: hover) { .btn:hover { background: var(--white); color: var(--teal); } }
+.btn--quiet {
+  min-height: 44px; padding: 6px 20px; border-width: 1.5px;
+  background: var(--white); color: var(--teal);
+  font-size: var(--fs-small);
+}
+@media (hover: hover) { .btn--quiet:hover { background: var(--teal); color: var(--cream); } }
+#copy-email { min-width: 9em; }   /* "Copied" is shorter than "Copy address": the button keeps its width */
+
+/* A text link that stands on its own line. */
+.link {
+  display: inline-flex; align-items: center; min-height: 44px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: max(1.5px, 0.06em);
+  text-underline-offset: 0.22em;
+  transition: text-decoration-thickness var(--quick) ease;
+}
+@media (hover: hover) { .link:hover { text-decoration-thickness: max(3px, 0.11em); } }
+
+/* 6 Sky and circles --------------------------------------------------------- */
+/* The night sky behind the globe: one dark ground, a little lighter where it meets the Earth.
+   It is the ground of <div class="sky"> on the home page, and of nothing else. */
+.sky {
+  position: relative; isolation: isolate;
+  display: flow-root;                    /* the last row of the curve (.limb) then really covers the foot of the sky: no dark line where the sky meets the page */
+  overflow: hidden; overflow: clip;      /* the wide ring of the globe must never widen the page */
+  background: linear-gradient(180deg, #0F2E36 0%, var(--dusk) 30%, var(--teal) 100%);
+  color: var(--cream);
+}
+/* The stars: a thin sheet of faint dots under everything that stands on the sky. They are two squares of
+   dots that repeat, one 1000 wide with 20 dots and one 730 wide with 7, so the repeats never line up.
+   A few are yellow. The numbers are fixed: the sky is the same on every visit. */
+.sky::before {
+  content: ""; position: absolute; z-index: -1; inset: 0;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='1000' viewBox='0 0 1000 1000' fill='%23FFF6E3'%3E%3Ccircle cx='116.8' cy='393.3' r='0.95' opacity='0.33'/%3E%3Ccircle cx='516.2' cy='33.6' r='0.95' opacity='0.38'/%3E%3Ccircle cx='864.6' cy='206.9' r='0.95' opacity='0.45'/%3E%3Ccircle cx='720.4' cy='697.9' r='0.6' opacity='0.33'/%3E%3Ccircle cx='965.6' cy='637.9' r='0.7' opacity='0.26'/%3E%3Ccircle cx='658.3' cy='460.1' r='0.7' opacity='0.36' fill='%23F2C14E'/%3E%3Ccircle cx='137.4' cy='864.1' r='0.5' opacity='0.46'/%3E%3Ccircle cx='164.5' cy='595.2' r='0.65' opacity='0.22'/%3E%3Ccircle cx='118.1' cy='199.7' r='0.65' opacity='0.21'/%3E%3Ccircle cx='828.3' cy='817.5' r='0.7' opacity='0.37'/%3E%3Ccircle cx='480.3' cy='425.4' r='0.5' opacity='0.25'/%3E%3Ccircle cx='267.5' cy='491.2' r='0.55' opacity='0.31'/%3E%3Ccircle cx='474.5' cy='901.8' r='0.6' opacity='0.27'/%3E%3Ccircle cx='291.2' cy='714.2' r='0.8' opacity='0.34' fill='%23F2C14E'/%3E%3Ccircle cx='932.2' cy='362.4' r='0.55' opacity='0.28'/%3E%3Ccircle cx='767.6' cy='548.1' r='0.7' opacity='0.4'/%3E%3Ccircle cx='932.6' cy='945.2' r='0.95' opacity='0.25'/%3E%3Ccircle cx='569.3' cy='689.2' r='0.65' opacity='0.39'/%3E%3Ccircle cx='72' cy='967.5' r='0.8' opacity='0.23'/%3E%3Ccircle cx='518.8' cy='541.6' r='0.6' opacity='0.38'/%3E%3C/svg%3E") 0 0 / 1000px 1000px,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='730' height='730' viewBox='0 0 730 730' fill='%23FFF6E3'%3E%3Ccircle cx='237.5' cy='112.2' r='0.8' opacity='0.21'/%3E%3Ccircle cx='597.6' cy='71.2' r='0.7' opacity='0.22'/%3E%3Ccircle cx='68.7' cy='310.4' r='0.95' opacity='0.35'/%3E%3Ccircle cx='689' cy='459.6' r='0.7' opacity='0.45'/%3E%3Ccircle cx='420.8' cy='290.2' r='0.55' opacity='0.21'/%3E%3Ccircle cx='226.3' cy='593.9' r='0.55' opacity='0.23' fill='%23F2C14E'/%3E%3Ccircle cx='411.6' cy='451.2' r='0.65' opacity='0.38'/%3E%3C/svg%3E") 300px 160px / 730px 730px;
+  pointer-events: none;
+}
+/* In a window 1500 wide or more the second square gets the size zero, which means it is not painted. */
+@media (min-width: 1500px) {
+  .sky::before { background-size: 1000px 1000px, 0 0; }
+}
+
+/* Every figure uses viewBox 0 0 800 800. Radii 4 : 3 : 2 : 1, one shared point at (400, 800). */
+.fig { overflow: visible; fill: none; }
+.disc--planet { fill: var(--orange); }
+.disc--world { fill: var(--yellow); }
+.disc--community { fill: var(--green); }
+.disc--self { fill: var(--cream); }
+/* A circle that has no color yet is a thin teal outline. Cream on white also keeps this outline. */
+.ring { stroke: var(--teal); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }

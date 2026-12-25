@@ -1,0 +1,176 @@
+/* ==========================================================================
+   GenGaia: css/home.css
+   The home page, which is also the About page. From the top:
+
+     the intro        on white: the headline, and the four circles beside it
+     the globe        on a night sky (the globe is in css/globe.css, the sky in css/base.css)
+     the curve        the edge of the Earth, where the sky ends and the white page goes on
+     About            on white
+     What we do       on white
+     What we believe  the one teal section: the belief, the founder's line, one olive branch
+     Write with us    on white
+
+   The drawing of the four circles is in css/layers.css. The rows (.entries--ruled) and the head
+   of a section (.head) are in css/pages.css.
+
+   A few rules here are for the other pages too: the space above and below a view and
+   the rule that shows one view at a time (the first lines), the underline of a title
+   that is a link (.entry__title a: also the address on Contact), and the width of a
+   lead sentence on a wide screen (.lead, near the end).
+   ========================================================================== */
+
+/* 7 Home ------------------------------------------------------------------- */
+.view { padding-bottom: var(--section); }
+#home { padding-bottom: 0; }
+.view > .wrap:first-child { padding-top: var(--view-top); }
+
+/* With JavaScript one view shows at a time. Without it they are one long page. */
+.js .view { display: none; scroll-margin-top: 100vh; }   /* the margin: the browser's own jump to a view (a shared link, a reload) lands at the very top, header included */
+.js[data-view="home"] #home, .js[data-view="field-notes"] #field-notes,
+.js[data-view="gaia"] #gaia, .js[data-view="courses"] #courses, .js[data-view="live"] #live,
+.js[data-view="side-quests"] #side-quests, .js[data-view="contact"] #contact { display: block; }
+html:not(.js) .view + .view { border-top: 1px solid var(--teal); }
+
+/* The home headline has three lines: Making Peace / with Ourselves / and Our Planet. The longest is about
+   6.55 times the type size wide. --fs-hero is the site's headline size, or smaller where that line would
+   not fit the room it has. The two numbers beside the globe use the same size (css/globe.css). */
+#home { --fs-hero: min(var(--fs-display), calc((100vw - 2 * var(--pad)) / 6.75)); }
+/* The first headings of the parts under the globe have the size of the headline, and the large size is a little
+   smaller here than on the other pages: so the home page keeps four sizes of type. */
+#home .display { font-size: var(--fs-hero); }
+#home { --fs-large: clamp(1.625rem, 1.2125rem + 1.4vw, 2.5rem); }
+
+/* The intro: the words on the left line, the four circles of the logo on the right. */
+.hero { padding-top: var(--view-top); }
+.hero__grid { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: clamp(56px, 10vw, 96px); }
+.hero h1 { margin-right: calc(-1 * var(--gutter)); }   /* a little extra room: the wider stand-in font also keeps its three lines until Gabarito has arrived */
+.hero__line { display: block; overflow-wrap: anywhere; }   /* --fs-hero keeps each line whole. It wraps only when a reader makes the text larger or wider */
+.hero__sentence { max-width: var(--measure); margin-top: clamp(20px, 2.2vw, 32px); }
+.hero .btn { margin-top: clamp(28px, 2.6vw, 40px); }
+
+@media (min-width: 1024px) {
+  /* Words in the left seven columns (58.33% of the page, less a share of the gutters), circles in the right five.
+     The 16px is room for a scrollbar, which 100vw counts as part of the window. */
+  #home { --fs-hero: min(var(--fs-display), calc(((min(100vw, var(--max) + 2 * var(--pad)) - 2 * var(--pad) - 16px) * 0.5833 - 10px) / 6.75)); }
+  .hero__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  .hero__text { grid-column: 1 / span 7; }
+  .layers--hero { grid-column: 8 / -1; }
+  .layers--hero:not(.is-live) { grid-column: 1 / -1; }   /* without JavaScript the five meanings are five blocks under the words */
+}
+
+/* The two lines that frame the circles. A statement, large and light; then how to read the drawing, bold. */
+.hero__coda { margin-top: clamp(72px, 9vw, 136px); }
+.hero__within { max-width: 19em; font: 400 var(--fs-large)/1.22 var(--font-body); letter-spacing: -0.018em; }
+.hero__within span, .hero__zoom span { display: block; text-wrap: balance; }   /* one sentence to a line */
+.hero__within span + span { margin-top: 0.3em; }   /* on a phone a sentence can need two lines: a little air keeps the three apart */
+.hero__zoom { max-width: var(--measure); margin-top: clamp(28px, 3.4vw, 48px); font-weight: 600; }
+@media (min-width: 700px) { .hero__within span + span { margin-top: 0; } }
+
+/* ---- The sky and the curve of the Earth ---- */
+/* The space above and below the globe, and above the sky. */
+#home > .sky { --section: clamp(88px, 11vw, 168px); margin-top: clamp(88px, 10vw, 152px); }
+/* The sky ends on the curve of the planet. Coming down you pass the colors of the three outer circles
+   (orange, yellow, green) and land on the white of the page. The thin white strip at its foot lies under
+   the last row of the drawing, so no dark line can show where the curve meets the page. */
+.limb {
+  position: relative; z-index: 1;
+  width: 100%; height: clamp(56px, 10.5vw, 168px); margin-bottom: -1px;
+  background: linear-gradient(var(--white), var(--white)) bottom / 100% 4px no-repeat;
+}
+.limb__planet { fill: var(--orange); }
+.limb__world { fill: var(--yellow); }
+.limb__community { fill: var(--green); }
+.limb__ground { fill: var(--white); }
+
+/* ---- About ---- */
+/* What we are, our mission, the four circles, our founding story, our impact, what comes next.
+   The space above is a margin, not padding: the address #about then stops at the heading itself. */
+.about { margin-top: clamp(36px, 5vw, 72px); }
+.about .entries { margin-top: clamp(48px, 6vw, 88px); }
+
+/* ---- What we do ---- */
+/* Ruled rows. Each row is one link to a page, with an arrow at its end. */
+.work { padding-block: var(--section); }
+.work .entries { row-gap: 0; margin-top: clamp(40px, 5vw, 72px); border-bottom: 1px solid var(--line); }
+.work .entries > .entry { row-gap: 8px; padding: 24px 44px 26px 0; }   /* the longer name: css/pages.css has a rule for ruled rows that comes later */
+.work .entry__body { text-wrap: balance; }   /* no short last line */
+.work .entry::before { transition: transform var(--quick) ease; }
+/* A title that is a link keeps a thin underline, so it reads as a way in and not as one more heading. */
+.entry__title a {
+  display: inline-block; margin-block: -7px; padding-block: 7px;   /* a 44px target without moving the baseline */
+  text-decoration: underline;
+  text-decoration-thickness: max(2px, 0.045em);
+  text-underline-offset: 0.2em;
+  transition: text-decoration-thickness var(--quick) ease, text-decoration-color var(--quick) ease;
+  overflow-wrap: anywhere;   /* the address on Contact, in very large text on a small phone */
+}
+@media (hover: hover) { .entry__title a:hover { text-decoration-thickness: max(4px, 0.09em); } }
+/* In these rows the arrow says "a way in", so the underline waits for the mouse. */
+.work .entry__title a { text-decoration-color: transparent; }
+.work .entry__title a::after { content: ""; position: absolute; inset: 0 -12px; }   /* the whole row is the link, and a little of the margin on each side */
+.work .entry__title a:focus-visible { outline: none; }
+.work .entry__title a { scroll-margin: 28px 0 164px; }   /* the keyboard brings the whole row into the window, with its ring */
+.work .entry__title a:focus-visible::after { outline: 3px solid var(--teal); outline-offset: 2px; }   /* the focus ring goes around the whole row */
+/* the arrow at the end of a row */
+.work .entry::after {
+  content: ""; position: absolute; right: 2px; top: 50%; width: 30px; height: 14px; margin-top: -7px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='14' viewBox='0 0 30 14'%3E%3Cpath d='M0 7h28M22 1l6 6-6 6' fill='none' stroke='%23143F47' stroke-width='1.5'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform 220ms var(--grow);
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .work .entry:hover .entry__title a { text-decoration-color: currentColor; text-decoration-thickness: max(2px, 0.045em); }
+  .work .entry:hover::after { transform: translateX(6px); }
+  .work .entry:hover::before { transform: scale(1.5); }
+}
+@media (min-width: 900px) {
+  .work .entries > .entry { align-items: baseline; padding: 30px 0 32px; }
+  .work .entry .entry__body { padding-right: 52px; }   /* the arrow keeps its place, also for a reader with a larger font size */
+  .work .entry::after { top: calc(30px + 0.66 * var(--fs-large)); }   /* the arrow is level with the title */
+  .work .entry__title a { scroll-margin: 40px 0 66px; }
+}
+
+/* ---- What we believe ---- */
+/* The belief, then the founder's line: large, three beats, three lines.
+   Over the line lies one olive branch, the old Greek sign of peace. It is drawn once on the page, and only here. */
+.belief { padding-block: clamp(88px, 9.5vw, 144px); background: var(--teal); }
+.belief__grid { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: clamp(64px, 9vw, 104px); }
+.belief__text { max-width: 19em; text-wrap: pretty; }
+/* The opening mark stands on the left line and the three beats start together, a little to its right.
+   With the mark the first beat is 6.69 times the type size wide, so it fits wherever the headline fits. */
+.quote { padding-left: calc(0.47 * var(--fs-hero)); }
+.quote blockquote p {
+  font: 700 var(--fs-hero)/1 var(--font-head);
+  letter-spacing: -0.025em;
+  text-indent: -0.47em;
+  margin-right: calc(-0.8 * var(--pad));   /* as in the intro: room for the wider stand-in font */
+}
+/* The founder's line has three beats. Each is kept whole and stands on its own line. */
+.beat { display: block; overflow-wrap: anywhere; }
+.beat + .beat { text-indent: 0; }
+.quote figcaption { margin-top: clamp(20px, 2.4vw, 32px); text-wrap: balance; }
+/* The olive branch: a cream stem, leaves in green, two olives in orange. Flat shapes, like the circles. */
+.olive { width: clamp(176px, 19vw, 272px); height: auto; overflow: visible; margin-bottom: clamp(24px, 2.6vw, 36px); }
+.olive__stem { fill: none; stroke: var(--cream); stroke-width: 1.25px; stroke-linecap: round; }
+.olive__leaves path { fill: var(--green); }
+.olive__fruit { fill: var(--orange); }
+/* Wide: the belief on the left (columns 1 to 5), the founder's line beside it (from column 6). */
+@media (min-width: 1200px) {
+  .belief__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; }
+  .belief__text { grid-column: 1 / span 5; max-width: 12.1em; }   /* measured in its own type size, so the lines break in the same places at every width */
+  .quote { grid-column: 6 / -1; }
+}
+
+/* ---- Join ---- */
+.join { padding-block: var(--section); }
+.join__actions { display: grid; row-gap: 20px; justify-items: start; margin-top: clamp(14px, 1.6vw, 24px); }
+
+@media (min-width: 900px) {
+  .lead { max-width: min(17em, 67%); }   /* on the other pages: large text stays inside the left eight columns */
+  .join__actions { grid-column: 6 / -1; }
+}
+@media (min-width: 1024px) {
+  /* With the footer plate under it, Join is exactly the last screen: "Write with us" lands on a clean page. */
+  .join { min-height: calc(100vh - var(--plate-h)); }
+  @supports (height: 1svh) { .join { min-height: calc(100svh - var(--plate-h)); } }   /* asked first: a line with var() is never skipped, so two lines in one rule would not work */
+}
