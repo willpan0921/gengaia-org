@@ -22,9 +22,11 @@ The top of `index.html` says what every file is for.
 
 The website shows what is in this repository. To change it, open the file here on GitHub, click the pencil, make your change, and click **Commit changes**. The website follows within about ten minutes.
 
+Before your first change, turn on **Keep my email addresses private** (your picture, **Settings**, **Emails**). Otherwise everyone can see your email address.
+
 ## People on the globe
 
-- Ask people before you add them. If they are under 18, ask a parent too.
+- Ask people before you add them. If they are under 18, ask a parent too. Old versions of this repository stay public, so a name can't be fully taken back.
 - Official delegates can be shown with their full name and role.
 - Everyone else is shown with their first name and at most the first letter of their last name, and nothing else.
 - Put the dot somewhere in the right country, never on the town a person is from. If the place is as small as a city, put the dot beside it.
