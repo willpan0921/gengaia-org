@@ -80,6 +80,34 @@
 .contact__mail + .entries { margin-top: clamp(56px, 7.4vw, 104px); }
 .contact__mail .entry__body > .btn { margin-top: 20px; }   /* the same step as between the Join button and its note */
 
+/* Forms: the mailing list on the home page and "Have questions?" on Contact. js/forms.js sends them.
+   Square, with a teal outline, like the buttons. Every field is at least 56px high and its text is the
+   size of the text you read, so a phone does not zoom in when a field is chosen. */
+.form { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 18px; justify-items: start; width: 100%; max-width: var(--measure); }
+.form:not([data-ready]) { display: none; }                          /* shown once js/forms.js answers for it... */
+.js .form:not([data-ready]) + .js-none { display: block; }          /* ...until then the sentence with the address stands in */
+.field { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 6px; width: 100%; }
+.field label { font: 600 var(--fs-small)/1.35 var(--font-body); }
+.field__hint { font-weight: 400; }
+.field :is(input, textarea) {
+  display: block; width: 100%; min-height: 56px; margin: 0; padding: 12px 16px;
+  border: 1.5px solid var(--teal); border-radius: 0;
+  background: var(--white); color: var(--teal);
+  font: 400 var(--fs-body)/1.4 var(--font-body);
+  -webkit-appearance: none; appearance: none;
+}
+.field textarea { min-height: 9.2em; resize: vertical; }
+.field :is(input, textarea)[aria-invalid="true"] { border-width: 3px; padding: 10.5px 14.5px; }   /* a field to put right: a thicker outline, and a sentence under it says what is missing */
+.field__error { font: 600 var(--fs-small)/1.45 var(--font-body); }
+.field__error:empty { display: none; }
+.form [data-trap] { display: block; width: 1px; padding: 0; border: 0; }   /* the unseen field for programs that fill in every field: it takes no room */
+.form .btn { cursor: pointer; margin-top: 6px; }
+.form .btn[aria-disabled="true"] { opacity: 0.6; cursor: default; background: var(--teal); color: var(--cream); }   /* while sending: the same under the mouse */
+.form__status { max-width: calc(26 * var(--fs-body)); font: 600 var(--fs-small)/1.45 var(--font-body); }   /* as wide as the fields */
+.form__status:empty { margin-top: -18px; }   /* nothing to say: it takes no room (it stays on the page, so that a screen reader hears it when it speaks) */
+.entry__body > .form { margin-top: 20px; }
+.entries--rows .entry:has(.form) { row-gap: 8px; }
+
 /* 9 Calendar (Live classes) -------------------------------------------------- */
 /* Month, controls and grid are one block on the left line. */
 #calendar { row-gap: 24px; }

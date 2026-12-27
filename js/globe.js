@@ -7,8 +7,8 @@
    The people are in index.html (the list .gaia-places). This file reads the dots, the two numbers
    and the words of the card from that list. A thread stands for no fact about two people: the net
    is worked out here from where the dots are, and it only says that everyone is part of one net.
-   The dial around the Earth (the rim of small marks, the word GAIA in Greek capitals, the wide ring
-   with three small bodies) is an ornament, drawn into the same canvas.
+   The dial around the Earth (the rim of small marks and the wide ring with three small bodies) is
+   an ornament, drawn into the same canvas.
 
    The look of everything around the canvas is in css/globe.css.
    The numbers you may change are in SET, just below.
@@ -72,9 +72,8 @@
       farThread: [0.05, 0.34],    // ...and on the far side
       glint: 0.62,        // how much of a thread's brightness comes from catching the light (0 = evenly lit wire, 1 = only the glint shows)
       glintSharp: 5,      // how short the bright part is (higher = shorter)
-      dimOthers: 0.34,    // while a place is chosen, the rest of the net steps back to this
-      hoverGlow: 0.7,     // how much the threads of a dot under the mouse light up (1 = like a chosen one)
-      fadeMs: 260,        // time for threads to light up or step back
+      dimOthers: 0.34,    // while a place is chosen, the net steps back to this, so the chosen dots stand out
+      fadeMs: 260,        // time for the net to step back, and to come back
 
       /* Lights that travel along the threads */
       weaveMs: 1500,      // at first the net is spun: this long for one thread
@@ -85,13 +84,10 @@
       lightOn: 0.62,      // chance that a light, on arriving, is passed on along another thread
       lightHops: 3,       // ...at most this many times
       lightMax: 5,        // never more lights than this at once, while nothing is chosen
-      roundMax: 8,        // when a place is chosen, lights set out once along its threads: at most this many
-      roundGap: 130,      // ...this many ms apart. After that the picture rests, so the card can be read in peace
       flareMs: 800,       // a dot glows this long when a light arrives
 
       /* The dial */
       dialTurns: 1,       // the rim of small marks turns with the Earth: 1 = one degree for each degree of longitude, 0 = it stands still
-      wordMin: 10.5,      // the letters of the word on the dial are never lower than this, in px
 
       twoLines: 420       // on a globe narrower than this, in px, a name and its place are set on two short lines
     };
@@ -104,21 +100,8 @@
       moonLow: 160,                                   // where the third one stands when the screen is too narrow to show the left side of the ring
       line: 432,                                      // the fine ring just outside the Earth
       marks: [[449, 455], [445, 458], [441, 461]],    // the rim of marks, from where to where: small (every 2 degrees), medium (every 10), large (every 30)
-      word: 451,                                      // the word GAIA stands on the rim, at the top
-      letter: 28, stroke: 2.8,                        // height of its letters, and how thick they are drawn
-      letters: [[0, -5.1], [1, -2.1], [2, 1.3], [1, 4.7]],   // gamma, alpha, iota, alpha: which shape, and where on the rim
-      stops: 9.8, stop: 2.4,                          // the two small dots beside the word: where, and how large
-      gap: 13.5, gapFade: 5,                          // the rim is open this far to each side of the top, and its marks fade out over this many degrees
       fade: [436, 524]                                // threads fade out between these two distances, so none ends in a cut and none reaches the wide ring
     };
-    /* The three shapes of the word, as strokes on a box 28 high with its middle at 0, 0.
-       Each is a list of lines; each line is a list of x, y. */
-    var GLYPH = [
-      [[-8, 14, -8, -14, 9, -14]],                            // gamma
-      [[-11, 14, 0, -14, 11, 14], [-6.9, 3.6, 6.9, 3.6]],     // alpha
-      [[0, -14, 0, 14]]                                       // iota
-    ];
-
     /* Land: Natural Earth 1:110m (public domain) on a 1 degree grid, 360 x 180.
        Row 0 is 89.5 N, column 0 is 179.5 W. Run lengths, sea first, one character each. */
     var LANDMASK = '_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_AhN_A_A_A_AvDBVPZ_A_A_A_AnZDy_A_A_A_AZbB0jCBEVDqH_A_AnXGweP_AEH_A_AWBGFBDCSD1gHCB_APF_A_AJEDCPBHKH0hEEB_AQD_A_AHFHCHDCFCKJy_AVFeN_A_AFLFDCCBNVn_AOHZZXI_AnCQBEJYl_AMEbZ_A-IJCEEBFCDCCBEVj_AMDYmEEND_AdQBDDFBDDOVh_ALENECBExKHiC1FBOFDBDDQBBRh_ALELFB4DTwMVBJPGFDUOeBCtIkGB_AXlYEPDQCDBEFFEKNCBbqQaEDGB_AfCJBCL1BBDEHCBHCFFIParXFBHCBMCFB_AvK_AOBGECCJKVvbDCCZB_A0GBB_ARJMIURCccBBB_A_ATD_AUKHDCKOPKaKDKF_A_AOFCH_APCEENNLSJYLDLC_A_AQT_AJECCBJHNLVCaMC_A_AfQ_AKICECGEQIwMD_A_AgP_AJQGXHvME_A_ALBDCKVRC0QJXDwNE_A_AHHJbJBCKtRJDC_AGNG_A_BEFEmEQtPKBE6CJDCGH_A2SEnCBDSqPP4EOFFBB_A1RGlCZtLQ3EKDBEF_A2SHiDcvHS3DKCBDH_A1SH_AExDWwDCDJDF_A6SG_ADBCwDXuECEG_A_AJBBNE_AIwCXuDCHC_A_ANND_AK_AJzGC_A_AMBBNC_AL_AGBCzDD_A_AOBC_Aa8DCEE0_A_ARBC_AcBB7FGw_A_ATCB_Ad8GCBDy_A_AQDB_Ae9CB6mCMD_AWEC_Ad_AB7fDDBLF_AV_Ak5BD9PCOFBDJE_AWFD_Ad2EB4QDECMMID_AVGF_Aa2-MGBBEDKNHF_APJE_Ad29MJEDKDFEIF_ANKB_Agy_ACKHCEEBFCYD_AFBHLC_Afy_ACJICGBDDDXE_ADCCCDMC_Agw_ADJQBEDCXF_ABHDLC_Ahv_AEIOCGCEXE_ACBCEDJD_Aiu_AHCFKLBGCB_AaFEGF_Ajt_AHCCNZ_AVGDEI_Akr_AHSZ_AVGCDH_Apn_AITY_AXJG_Asl_AIYFDM_AXJC_Awk_AIaEHDBD_AZIB_AyBCg_AI_A_AG_A8BBTCDGC_AI6C_AJ_A9BBQNC_AH8C_AI_A8DBOOD_AEvBOD_AG_A_CBNPCCB_wCOEBC__A_ACBCMQB_ACyCPDCB-_A_ACCCL_ATyCPCDK0CB_A_ABCCJ_AT0CVJxDC_A_AGIOG91DVJuFB_A_AHJICIC82CULSEQBD_A_AQJGEJE52DSPOFPDB_AeByJFEOD12ERPMINDC_A_ATJBGKBDFCBy2DQQLKMDBLB_A_AKO_AJ3DORKLNNC_A_ANL_AI4EKUJMOMC_A_ATJ_AE5DJWGSLLC_A_AUJ_AD6CHYGSLLC_A_AWH_AD7BEbGSLMD_A_AXE_AD9fFSCCHPB_A_AXCLE17FDYFTBDGNBBC_A_AWDHKBEu_ADZESBFELBCC_A_AZDCBDPv_ACZDBBRCFBMBGB_A_AYEBTv_bBCBRCXE_A_AaBCTu_eCRCVF_A_AdUv8fCSCOCGC_A_AeZrKFszDME_A_AlarCNqwCCEKE_A_Amb8myCCDJF_A_Alc9k0CCCHH_A_Ald7k2FFJJC_A_AZe7j3EGJCFCC_A_AYh5i5EFJBBMB_A_AUk2h6FFHCEID_A_ATm1f8FEHCDKDBF_A_AMqxe-EICDEDBBBEL_A_AJswd_DNEMLGB_A_uvb_ACCNBCBPIDD_A_ABuvb_AEDZBDKHB_A9twa_AFGZK_A_AHswa_ALCCCBBBBCCLBBECC_A_AHswb_AQBEBWD_A_AGqxb_AuC_A_AFpzb_AcBJB_A_AOnzcIB_ASGFB_A_AOmzdHC_ARGFD_A_AOlzdHC_AMDBHGD_A_AOkzdFF_AKNEE_A_AQizcEG_AKPDFhB_AthzaGG_AJYgB_AvgzZHF_AKY_A_ASe1WJF_AJb_A_AQe1WJF_AFgPB_A-d3VIF_AEiQB_A9c4WHF_ADl_A_AMa7WHF_ADl_A_AMY9VJD_ADn_A_ALX_SMB_AFn_A_AKX_S_ARo_A_AKX_S_ASn_A_AKW_ACQ_ATo_A_AIW_AEO_AVm_A_AJW_AEO_AVm_A_AJV_AGM_AWm_A_AJU_AHL_AYKIT_A_AJT_AIJ_AZJLR_A_AKS_AKC_AfEQBBO_A_AKQ_A_A_AGNWB_AyQ_A_A_AIKYB_AwR_A_A_AIKZB_AvQ_A_A_ALCBCbE_AtM_A_A_AvD_AuM_A_A_AwC_AuJ_A_A_AVDYCBB_AvK_A_A_AUDXD_AyI_A_A_AWBXD_AxK_A_A_AsE_AyI_A_A_AtE_AzI_A_A_AuC_A0J_A_A_A_A_AjK_A_A_A_A_AjI_A_ALB_A_A_AaG_A_A_A_A_AnGID_A_A_A_A_AcH_A_A_A_A_AnG_A_A_A_A_ApG_A_A_A_A_AqB_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A2B_A_A_A_A_A_A_A_A_A_A_AUD_A_A_AIB_A_AfE_AzGsFFEHCCBDG_A_AeD_AxNEBQ_AC_A_AUD_AsbK_AI_A_AMJ_AgGBfG_AU_A_ADK_AEGBKBuE_Aa_A8Oy_ARD_Ak_AYFZCCHw_A_A6_AEBSTDEEMt_A_A81aKnu_A_A4w_ASt_A_A6w_APq_A_A_ADm_AVq_A_A_AHhCE_AQcGI_A_A_AOfCL_AJaIHDD_A_A_AC0_AMHFGIQ_A_A_ABt_AcW_A_A_APt_AfD_A_A_Agq_A_A_A_A_AHOCBGR_A_A_A_A_AImD_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_A_AD';
@@ -142,9 +125,6 @@
     var cardClose = root.querySelector('.gaia-card-close');
     var prevButton = root.querySelector('.gaia-prev');
     var nextButton = root.querySelector('.gaia-next');
-    var lead = root.querySelector('.gaia-lead');            // the thread from the chosen dot to the card
-    var leadPath = root.querySelector('.gaia-lead-path');
-    var leadKnot = root.querySelector('.gaia-lead-knot');
     if (!globe || !canvas || !canvas.getContext || !labelBox || !labelText || !spinButton || !list) return;
     var ctx = canvas.getContext('2d');
     if (!ctx) return;
@@ -322,7 +302,7 @@
        about two people. It only says that everyone here is part of one net.
        Each thread leaves the ground and rises: the longer it is, the higher it goes.
        ==================================================================== */
-    var threads = [];                 // { a, b: people it joins, theta: its length as an angle, at: first point, n: points, glow, want, owner, delay, back, from, to }
+    var threads = [];                 // { a, b: people it joins, theta: its length as an angle, at: first point, n: points, delay, back, from, to }
     var tp = new Float32Array(0);     // x, y, z of every point of every thread (the ground is at distance 1 from the middle)
     var tsx = new Float32Array(0), tsy = new Float32Array(0);   // where each point is drawn in this frame
     var tcode = new Uint8Array(0);    // ...and how bright: 0..bands-1 on the far side, bands..2*bands-1 on the near side
@@ -378,7 +358,7 @@
         if (theta > 3.1) continue;                     // exactly opposite: no shortest way between them
         steps = clamp(Math.ceil(theta / (SET.threadStep * RAD)), 8, 60);
         high = SET.threadLift * (1 - Math.exp(-theta * SET.threadRise / SET.threadLift));   // a longer thread rises higher, up to threadLift
-        th = { a: i, b: j, theta: theta, at: pts.length / 3, n: steps + 1, glow: 0, want: 0, owner: i, delay: 0, back: false, from: 0, to: steps };
+        th = { a: i, b: j, theta: theta, at: pts.length / 3, n: steps + 1, delay: 0, back: false, from: 0, to: steps };
         s = Math.sin(theta);
         for (q = 0; q <= steps; q++) {
           t = q / steps;
@@ -400,7 +380,7 @@
        the glass of the Earth, the glow of a dot, a spark. And the air around
        the Earth, which the browser paints behind the canvas.
        ==================================================================== */
-    var stamp = { body: null, bodyIn: null, glow: {}, spark: null, fade: null, fadeFrom: 0, hole: null };
+    var stamp = { body: null, bodyIn: null, glow: {}, spark: null, fade: null, fadeFrom: 0 };
     var AIR_REACH = 1.3;             // the glow of air ends this many radii from the middle
     function sheet(w) { var c = document.createElement('canvas'); c.width = c.height = Math.max(2, Math.ceil(w)); return c; }
     function disc(g, m, r, fill) { g.fillStyle = fill; g.beginPath(); g.arc(m, m, r, 0, TAU); g.fill(); }
@@ -494,19 +474,14 @@
       disc(g, m, m, grad);
       stamp.spark = c;
 
-      // 5. Two fades for the main canvas (not pictures: they are used as paint, see Globe 9, step 8).
-      //    "fade" takes nothing away near the middle and everything toward the edge of the dial.
+      // 5. A fade for the main canvas (not a picture: it is used as paint, see Globe 9, step 8).
+      //    It takes nothing away near the middle and everything toward the edge of the dial.
       r = Math.min(DIAL.fade[1] * unit, Wx / 2 - 2);                    // on a phone the fade ends at the edge of the screen
       stamp.fadeFrom = Math.max(1, r - (DIAL.fade[1] - DIAL.fade[0]) * unit);
       grad = ctx.createRadialGradient(R, R, stamp.fadeFrom, R, R, r);
       grad.addColorStop(0, 'rgba(0,0,0,0)');
       grad.addColorStop(1, 'rgba(0,0,0,1)');
       stamp.fade = grad;
-      //    "hole" is used on a circle of radius 1 that is stretched over the word GAIA: full in the middle, soft at the edge.
-      grad = ctx.createRadialGradient(0, 0, 0.6, 0, 0, 1);
-      grad.addColorStop(0, 'rgba(0,0,0,1)');
-      grad.addColorStop(1, 'rgba(0,0,0,0)');
-      stamp.hole = grad;
     }
 
     /* ====================================================================
@@ -567,9 +542,7 @@
       for (i = 0; i < people.length; i++) { p = people[i]; p.ox = p.x - p.px; p.oy = p.y - p.py; }
       placeThreads();
       placeLand();
-      findLead();
       placeLabel();
-      placeLead();
       if (zoomShown !== zoom) {                        // the round plate that takes the pointer grows with the Earth (css/globe.css, part 11.4)
         zoomShown = zoom;
         globe.style.setProperty('--gaia-zoom', zoom.toFixed(4));
@@ -600,12 +573,6 @@
       for (b = 0; b < NB; b++) {
         ctx.globalAlpha = (SET.farThread[0] + (SET.farThread[1] - SET.farThread[0]) * b / (NB - 1)) * dim;
         ctx.beginPath(); traceBand(b); ctx.stroke();
-      }
-      for (i = 0; i < threads.length; i++) {           // threads that are lit up: their far part
-        th = threads[i];
-        if (th.glow < 0.01) continue;
-        ctx.globalAlpha = 0.5 * th.glow; ctx.lineWidth = 1.1 * fine; ctx.strokeStyle = kindInk[people[th.owner].type];
-        ctx.beginPath(); traceThread(th, false); ctx.stroke();
       }
       for (i = 0; i < lights.length; i++) drawLight(lights[i], false);
       ctx.globalAlpha = SET.farPerson;
@@ -652,14 +619,6 @@
         ctx.strokeStyle = INK.warm; ctx.globalAlpha = a * 0.2 * fine; ctx.lineWidth = (2.6 + b * 0.45) * fine; ctx.stroke();
         ctx.strokeStyle = INK.thread; ctx.globalAlpha = a; ctx.lineWidth = (0.8 + b * 0.07) * fine; ctx.stroke();
       }
-      for (i = 0; i < threads.length; i++) {           // threads that are lit up: the color of their person under a bright core
-        th = threads[i];
-        if (th.glow < 0.01) continue;
-        ctx.beginPath(); traceThread(th, true);
-        ctx.strokeStyle = kindInk[people[th.owner].type]; ctx.globalAlpha = 0.26 * th.glow; ctx.lineWidth = 5.5 * fine; ctx.stroke();
-        ctx.globalAlpha = 0.6 * th.glow; ctx.lineWidth = 2 * fine; ctx.stroke();
-        ctx.strokeStyle = INK.land; ctx.globalAlpha = 0.95 * th.glow; ctx.lineWidth = 1.1 * fine; ctx.stroke();
-      }
       for (i = 0; i < lights.length; i++) drawLight(lights[i], true);
       ctx.globalCompositeOperation = 'source-over';
       ctx.globalAlpha = 1;
@@ -677,17 +636,10 @@
       }
       ctx.globalAlpha = 1;
 
-      // 8. Room for the dial. Threads may cross the rim of marks, but the word stays clear of them, and
-      //    nothing ends in a cut: toward the edge of the dial everything drawn so far fades out.
-      a = wordScale();
+      // 8. Room for the dial. Threads may cross the rim of marks, but nothing ends in a cut: toward
+      //    the edge of the dial everything drawn so far fades out.
       ctx.globalCompositeOperation = 'destination-out';
-      ctx.save();
-      ctx.translate(R, R - DIAL.word * unit);
-      ctx.scale(150 * unit * a, 34 * unit * a);
-      ctx.fillStyle = stamp.hole;
-      ctx.beginPath(); ctx.arc(0, 0, 1, 0, TAU); ctx.fill();
-      ctx.restore();
-      ctx.fillStyle = stamp.fade;                      // (still taking away) only outside the circle where the fade begins: inside it nothing changes
+      ctx.fillStyle = stamp.fade;                      // only outside the circle where the fade begins: inside it nothing changes
       ctx.beginPath();
       ctx.rect(-ox, -oy, Wx, W);
       ctx.moveTo(R + stamp.fadeFrom, R); ctx.arc(R, R, stamp.fadeFrom, 0, TAU);
@@ -808,17 +760,6 @@
         }
       }
     }
-    // Put into the current path the near part, or the far part, of one thread.
-    function traceThread(th, nearSide) {
-      var q, j, end = th.to, open = false;
-      for (q = th.from; q < end; q++) {
-        j = th.at + q;
-        if ((tcode[j] >= NB) === nearSide) {
-          if (!open) { ctx.moveTo(tsx[j], tsy[j]); open = true; }
-          ctx.lineTo(tsx[j + 1], tsy[j + 1]);
-        } else open = false;
-      }
-    }
     // A point part of the way along a thread: f counts its points, and may fall between two of them.
     function spot(th, f) {
       var i0 = Math.floor(f), t = f - i0, j;
@@ -884,19 +825,16 @@
 
     /* ====================================================================
        Globe 10. The dial around the Earth: an ornament, like the face of an instrument.
-       A fine ring, a rim of small marks that is open at the top for the word GAIA in Greek
-       capitals, and one wide ring with three small bodies on it. All of it is measured in DIAL.
+       A fine ring, a rim of small marks all the way round, and one wide ring with three small
+       bodies on it. All of it is measured in DIAL.
        The rim of marks answers the Earth: it turns as the Earth turns, one degree for each degree
-       of longitude, the way the ring of a compass would. The word and the wide ring stand still.
+       of longitude, the way the ring of a compass would. The wide ring stands still.
        ==================================================================== */
     var dialOpen = null;             // { at, half }: where the wide ring is left open for the word Pause (angles in radians), or null
     var moonLow = false;             // true on a screen too narrow to show the left side of the wide ring
 
-    // The word is drawn in proportion to the dial, but its letters never get lower than SET.wordMin px.
-    function wordScale() { return unit > 0 ? Math.max(1, SET.wordMin / (DIAL.letter * unit)) : 1; }
-
     function drawDial() {
-      var u = unit, c = R, ws = wordScale(), i, k, a, t, r0, r1, kind, far, s, sn, cs, g, m, q;
+      var u = unit, c = R, i, k, a, r0, r1, kind, sn, cs, m;
       ctx.strokeStyle = INK.land;
       ctx.lineCap = 'butt';
 
@@ -918,70 +856,31 @@
       ctx.globalAlpha = 0.4;
       ctx.beginPath(); ctx.arc(c, c, DIAL.line * u, 0, TAU); ctx.stroke();
 
-      // 3. The rim of marks. Near the word they fade out, so none of them pops in or out as the rim turns.
-      var turn = SET.dialTurns * view.lon, open = DIAL.gap * ws, soft = DIAL.gapFade;
+      // 3. The rim of marks, all the way round.
+      var turn = SET.dialTurns * view.lon;
       for (kind = 0; kind < 3; kind++) {
         r0 = DIAL.marks[kind][0] * u; r1 = DIAL.marks[kind][1] * u;
-        g = kind === 2 ? 0.8 : 0.45;
-        ctx.globalAlpha = g;
+        ctx.globalAlpha = kind === 2 ? 0.8 : 0.45;
         ctx.beginPath();
         for (k = 0; k < 180; k++) {
           if ((k % 15 === 0 ? 2 : k % 5 === 0 ? 1 : 0) !== kind) continue;
-          a = ((k * 2 + turn) % 360 + 360) % 360;      // where this mark stands now, clockwise from the top
-          far = a > 180 ? 360 - a : a;                 // ...and how far that is from the top
-          if (far <= open) continue;                   // behind the word
-          sn = Math.sin(a * RAD); cs = Math.cos(a * RAD);
-          if (far < open + soft) {                     // close to the word: one faint line of its own
-            ctx.stroke();
-            t = (far - open) / soft;
-            ctx.globalAlpha = g * t * t;
-            ctx.beginPath(); ctx.moveTo(c + r0 * sn, c - r0 * cs); ctx.lineTo(c + r1 * sn, c - r1 * cs); ctx.stroke();
-            ctx.globalAlpha = g;
-            ctx.beginPath();
-            continue;
-          }
+          a = (k * 2 + turn) * RAD;                    // where this mark stands now, clockwise from the top
+          sn = Math.sin(a); cs = Math.cos(a);
           ctx.moveTo(c + r0 * sn, c - r0 * cs); ctx.lineTo(c + r1 * sn, c - r1 * cs);
         }
         ctx.stroke();
       }
-
-      // 4. The word: four letters drawn as strokes, each turned a little so that it stands on the rim, and a small dot on either side.
       ctx.globalAlpha = 1;
-      ctx.lineCap = 'square'; ctx.lineJoin = 'miter';
-      ctx.lineWidth = DIAL.stroke;                     // in the units of the letter's own box: it grows and shrinks with the word
-      for (i = 0; i < DIAL.letters.length; i++) {
-        g = GLYPH[DIAL.letters[i][0]];
-        ctx.save();
-        ctx.translate(c, c);
-        ctx.rotate(DIAL.letters[i][1] * ws * RAD);
-        ctx.translate(0, -DIAL.word * u);
-        ctx.scale(u * ws, u * ws);
-        ctx.beginPath();
-        for (k = 0; k < g.length; k++) {
-          s = g[k];
-          ctx.moveTo(s[0], s[1]);
-          for (q = 2; q < s.length; q += 2) ctx.lineTo(s[q], s[q + 1]);
-        }
-        ctx.stroke();
-        ctx.restore();
-      }
-      ctx.fillStyle = INK.land;
-      for (i = -1; i <= 1; i += 2) {
-        a = i * DIAL.stops * ws * RAD;
-        ctx.beginPath(); ctx.arc(c + DIAL.word * u * Math.sin(a), c - DIAL.word * u * Math.cos(a), Math.max(1, DIAL.stop * u * ws), 0, TAU); ctx.fill();
-      }
-      ctx.lineCap = 'butt'; ctx.lineJoin = 'round';
     }
 
     /* ====================================================================
        Globe 11. Lights that travel along the threads
        While nothing is chosen, a light sets out now and then from someone on the near side, and
-       may be passed on. When a place is chosen, lights set out once along its threads, and then
-       the picture rests. No light moves while the globe is paused.
+       may be passed on. When a place is chosen, no new light sets out: the picture rests, so the
+       card can be read in peace. No light moves while the globe is paused.
        ==================================================================== */
     var lights = [];                 // { th: thread, back: true if it runs from b to a, t0, dur, hops }
     var flares = [];                 // { dot, t0 }: a person that a light has just reached
-    var send = [];                   // { dot, th, at }: lights that are still to set out from a chosen place
     var nextLight = 0;
     var seed = 7;                    // a small random number maker of our own, so every visit starts the same way
     function rand() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
@@ -989,20 +888,6 @@
     function sendLight(dot, ti, hops) {
       var th = threads[ti];
       lights.push({ th: ti, back: th.b === dot, t0: clock, dur: 420 + th.theta / SET.lightSpeed * 1000, hops: hops });
-    }
-    // A place has just been chosen: line up one light for each of its threads (not more than SET.roundMax).
-    function queueLights() {
-      send.length = 0;
-      if (!chosen || paused) return;
-      var ways = [], every, i;
-      places[chosen.place].dots.forEach(function (d) {
-        if (chosen.dot >= 0 && d !== chosen.dot) return;
-        people[d].threads.forEach(function (t) { ways.push([d, t]); });
-      });
-      every = Math.max(1, ways.length / SET.roundMax);
-      for (i = 0; i < ways.length && send.length < SET.roundMax; i += every) {
-        send.push({ dot: ways[Math.floor(i)][0], th: ways[Math.floor(i)][1], at: clock + 350 + send.length * SET.roundGap });
-      }
     }
     function stepLights() {
       var i, l, th, end, ways, pick, tries;
@@ -1021,11 +906,7 @@
       }
       for (i = flares.length - 1; i >= 0; i--) if (clock - flares[i].t0 > SET.flareMs) flares.splice(i, 1);
       if (!weave.done) return;
-      if (chosen) {                                    // a place is chosen: its own lights set out, one after the other
-        while (send.length && clock >= send[0].at) { sendLight(send[0].dot, send[0].th, 0); send.shift(); }
-        return;
-      }
-      if (clock < nextLight) return;
+      if (chosen || clock < nextLight) return;         // while a place is chosen, no new light sets out
       nextLight = clock + SET.lightEvery[0] + (SET.lightEvery[1] - SET.lightEvery[0]) * rand();
       if (lights.length < SET.lightMax) {              // from someone on the near side
         for (tries = 0; tries < 8; tries++) {
@@ -1039,7 +920,7 @@
       }
     }
     // Is a light on its way, or about to set out? (While nothing is chosen there always is one.)
-    function lightsBusy() { return !weave.done || !chosen || lights.length > 0 || flares.length > 0 || send.length > 0; }
+    function lightsBusy() { return !weave.done || !chosen || lights.length > 0 || flares.length > 0; }
 
     function drawLight(l, nearSide) {
       var th = threads[l.th], n = th.n - 1;
@@ -1062,30 +943,15 @@
       ctx.drawImage(stamp.spark, spotAt.x - sz, spotAt.y - sz, 2 * sz, 2 * sz);
     }
 
-    /* Which threads are lit up: those of the chosen person (or of everyone at the chosen place), and
-       those of a dot under the mouse. The rest of the net steps back a little. */
-    function wantGlow() {
-      var i, th, e, k, g;
-      for (i = 0; i < threads.length; i++) {
-        th = threads[i]; g = 0;
-        for (k = 0; k < 2; k++) {
-          e = k ? th.b : th.a;
-          if (chosen && (chosen.dot === e || (chosen.dot < 0 && people[e].place === chosen.place)) && g < 1) { g = 1; th.owner = e; }
-          if (e === hover && g < SET.hoverGlow) { g = chosen ? 1 : SET.hoverGlow; th.owner = e; }
-        }
-        th.want = g;
-      }
-    }
-    // Move every brightness a step toward what is wanted. Returns true while something is still changing.
+    // While a place is chosen the net steps back a little. No thread is ever lit up by itself: a dot
+    // is marked by its ring and its label, not by lines that set out from it.
+    // Moves the brightness of the net a step toward what is wanted. Returns true while it is still changing.
     function stepFades(dt) {
-      var k = reduced ? 1 : 1 - Math.exp(-dt / (SET.fadeMs / 3)), busy = false, i, th;
+      var k = reduced ? 1 : 1 - Math.exp(-dt / (SET.fadeMs / 3));
       var want = chosen ? SET.dimOthers : 1;
-      if (Math.abs(want - dim) > 0.004) { dim += (want - dim) * k; busy = true; } else dim = want;
-      for (i = 0; i < threads.length; i++) {
-        th = threads[i];
-        if (Math.abs(th.want - th.glow) > 0.004) { th.glow += (th.want - th.glow) * k; busy = true; } else th.glow = th.want;
-      }
-      return busy;
+      if (Math.abs(want - dim) > 0.004) { dim += (want - dim) * k; return true; }
+      dim = want;
+      return false;
     }
 
     /* ====================================================================
@@ -1142,7 +1008,7 @@
        Two rules hold wherever it goes: the whole label stays on the Earth (inside the circle the Earth
        fills when nothing is chosen), and it never covers a person. Of the places that keep both rules
        it takes the nearest one, above the dot if it can. The label of a chosen place also keeps off
-       the card, off the thread that leads from its dot to the card, and inside the window.
+       the card, and inside the window.
        Where people stand so close together that there is no such place, it may reach past the edge of the Earth, over the dial. */
     function placeLabel() {
       if (!label.text) return;
@@ -1200,12 +1066,7 @@
           else if (++hits > bestHits) return;
         }
         if (held && y < roof && ++hits > bestHits) return;       // nor may it stick out of the window...
-        if (held && geo.ok && x + w > geo.l - geo.x - 4 && x < geo.r - geo.x + 4 && y + h > geo.t - geo.y - 4 && y < geo.b - geo.y + 4 && ++hits > bestHits) return;     // ...or lie under the card...
-        if (way.on && hover < 0) {                     // ...or on the thread that leads to it
-          for (i = 0; i < way.n; i++) {
-            if (way.x[i] > x - 4 && way.x[i] < x + w + 4 && way.y[i] > y - 4 && way.y[i] < y + h + 4) { if (++hits > bestHits) return; break; }
-          }
-        }
+        if (held && geo.ok && x + w > geo.l - geo.x - 4 && x < geo.r - geo.x + 4 && y + h > geo.t - geo.y - 4 && y < geo.b - geo.y + 4 && ++hits > bestHits) return;     // ...or lie under the card
         // The cost of a place: how far the box is from its dots, how far off center, and which side it is on.
         dx = Math.max(left - x - w, x - right, 0); dy = Math.max(top - y - h, y - bottom, 0);
         cost = Math.sqrt(dx * dx + dy * dy) + liking + 6 * veiled + 0.2 * (upright ? Math.abs(y + h / 2 - ay) : Math.abs(x + w / 2 - ax));
@@ -1253,7 +1114,7 @@
     }
 
     /* ====================================================================
-       Globe 13. The card of the chosen place, and the thread that leads to it
+       Globe 13. The card of the chosen place
        ==================================================================== */
     /* The card: the name of the place, how many people, and one row for each person.
        Every word comes from the list in the HTML (and the words for a kind from the legend). */
@@ -1366,99 +1227,17 @@
       return height;
     }
 
-    /* The thread from the chosen dot to the card. The page is measured only when the card opens or the
-       window changes (measureLead). In a frame, findLead and placeLead only do sums.
-       The card stands either to the right of the middle of the Earth (wide screens: the thread ends on
-       its left edge, level with the name of the place) or below the Earth (the thread goes down to its
-       top edge, through the gap between Previous place and Next place). */
-    var geo = { x: 0, y: 0, l: 0, t: 0, r: 0, b: 0, name: 0, side: '', gapX: 0, gapY: 0, ok: false };
-    var leadShown = { d: '', on: false, fresh: false };
-    function measureLead() {
+    /* Where the card stands, measured from the corner of the block, so the label of a chosen dot is
+       never put under it. The page is measured only when the card opens or the window changes. */
+    var geo = { x: 0, y: 0, l: 0, t: 0, r: 0, b: 0, ok: false };
+    function measureCard() {
       geo.ok = false;
-      if (!lead || !leadPath || !card || card.hidden || !size) return;
-      var rb = root.getBoundingClientRect(), gb = globe.getBoundingClientRect(), cb = card.getBoundingClientRect(), nb, pb, xb;
+      if (!card || card.hidden || !size) return;
+      var rb = root.getBoundingClientRect(), gb = globe.getBoundingClientRect(), cb = card.getBoundingClientRect();
       if (!cb.width) return;
       geo.x = gb.left - rb.left; geo.y = gb.top - rb.top;                 // where the globe's square is, inside the block
       geo.l = cb.left - rb.left; geo.t = cb.top - rb.top; geo.r = cb.right - rb.left; geo.b = cb.bottom - rb.top;
-      nb = cardPlace ? cardPlace.getBoundingClientRect() : cb;
-      geo.name = nb.height ? nb.top + nb.height / 2 - rb.top : geo.t + 34;
-      geo.side = geo.l > geo.x + R ? 'right' : 'below';
-      geo.gapX = clamp(geo.x + R, geo.l + 30, geo.r - 30); geo.gapY = geo.t;
-      if (geo.side === 'below' && prevButton && nextButton) {
-        pb = prevButton.getBoundingClientRect(); xb = nextButton.getBoundingClientRect();
-        if (pb.width && xb.width && xb.left > pb.right && pb.bottom <= cb.top + 1 && pb.top >= gb.bottom) {   // the two buttons stand between the Earth and the card
-          geo.gapX = clamp((pb.right + xb.left) / 2 - rb.left, geo.l + 12, geo.r - 12);
-          geo.gapY = Math.min(pb.top, xb.top) - rb.top - 10;
-        }
-      }
       geo.ok = true;
-    }
-    var way = { on: false, x0: 0, y0: 0, c1x: 0, c1y: 0, c2x: 0, c2y: 0, x1: 0, y1: 0, down: false, n: 12, x: new Float32Array(12), y: new Float32Array(12) };
-    // Where the thread runs in this frame: from the ring around the dot, in a soft curve, to the card.
-    // way.x and way.y are a few points along it, measured like the dots (from the corner of the globe's square), for the label.
-    function findLead() {
-      var p = null, x0, y0, x1, y1, dx, dy, len, gap = 0, v, z1, z, k, i, t, u;
-      way.on = false;
-      if (!lead || !leadPath || !chosen || !geo.ok || ease || !card || card.hidden) return;
-      if (chosen.dot >= 0) p = people[chosen.dot];
-      else if (places[chosen.place].dots.length === 1) p = people[places[chosen.place].dots[0]];
-      if (p) {
-        if (p.r <= 0) return;                          // it has gone to the far side
-        x0 = geo.x + p.x; y0 = geo.y + p.y; gap = p.r + halo + 4;
-      } else {                                         // a place with several people, none picked: start in the middle of them
-        v = places[chosen.place].v;
-        z1 = v[2] * fcl + v[0] * fsl; z = v[1] * fst + z1 * fct; k = LENS / (EYE - z);
-        if (z < 0.25) return;
-        x0 = geo.x + R + Rz * (v[0] * fcl - v[2] * fsl) * k; y0 = geo.y + R - Rz * (v[1] * fct - z1 * fst) * k;
-      }
-      way.down = geo.side !== 'right';
-      if (!way.down) {                                 // to the left edge of the card, level with the name of the place
-        x1 = geo.l; y1 = geo.name;
-        dx = x1 - x0;
-        if (dx < 24) return;                           // the dot is under the card, or beyond it
-        way.c1x = x0 + dx * 0.34; way.c1y = y0 + Math.min(70, dx * 0.13);        // it hangs a little, as a thread does
-        way.c2x = x1 - dx * 0.36; way.c2y = y1 + Math.min(40, dx * 0.05);
-      } else {                                         // down to the gap between the two buttons, and on to the top edge of the card
-        x1 = geo.gapX; y1 = geo.gapY;
-        dy = y1 - y0;
-        if (dy < 24) return;
-        way.c1x = x0; way.c1y = y0 + dy * 0.5;
-        way.c2x = x1; way.c2y = y1 - dy * 0.5;
-      }
-      // Start at the ring around the dot, not in the middle of it.
-      len = Math.sqrt((way.c1x - x0) * (way.c1x - x0) + (way.c1y - y0) * (way.c1y - y0)) || 1;
-      way.x0 = x0 + (way.c1x - x0) / len * gap; way.y0 = y0 + (way.c1y - y0) / len * gap;
-      way.x1 = x1; way.y1 = y1;
-      for (i = 0; i < way.n; i++) {
-        t = i / (way.n - 1); u = 1 - t;
-        way.x[i] = u * u * u * way.x0 + 3 * u * u * t * way.c1x + 3 * u * t * t * way.c2x + t * t * t * x1 - geo.x;
-        way.y[i] = u * u * u * way.y0 + 3 * u * u * t * way.c1y + 3 * u * t * t * way.c2y + t * t * t * y1 - geo.y;
-      }
-      way.on = true;
-    }
-    function placeLead() {
-      if (!lead || !leadPath) return;
-      if (!way.on) { hideLead(); return; }
-      var end = way.down && geo.t > way.y1 ? geo.t : way.y1;      // below the gap the thread drops straight to the card
-      var d = 'M' + way.x0.toFixed(1) + ' ' + way.y0.toFixed(1) + 'C' + way.c1x.toFixed(1) + ' ' + way.c1y.toFixed(1) + ' ' + way.c2x.toFixed(1) + ' ' + way.c2y.toFixed(1) + ' ' + way.x1.toFixed(1) + ' ' + way.y1.toFixed(1) +
-        (end > way.y1 ? 'L' + way.x1.toFixed(1) + ' ' + end.toFixed(1) : '');
-      if (d !== leadShown.d) {
-        leadShown.d = d;
-        leadPath.setAttribute('d', d);
-        if (leadKnot) { leadKnot.setAttribute('cx', way.x1.toFixed(1)); leadKnot.setAttribute('cy', end.toFixed(1)); }
-      }
-      if (!leadShown.on) {
-        leadShown.on = true;
-        lead.classList.add('gaia-is-on');
-        if (leadShown.fresh && !reduced && leadPath.animate) {      // the thread is spun from the dot to the card
-          leadPath.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 520, easing: 'cubic-bezier(0.22, 0.8, 0.26, 1)' });
-          if (leadKnot && leadKnot.animate) leadKnot.animate([{ opacity: 0 }, { opacity: 0, offset: 0.8 }, { opacity: 1 }], { duration: 520 });
-        }
-        leadShown.fresh = false;
-      }
-    }
-    function hideLead() {
-      if (leadShown.on) { leadShown.on = false; lead.classList.remove('gaia-is-on'); }
     }
 
     /* ====================================================================
@@ -1572,9 +1351,7 @@
       chosen = { place: place, dot: dot === undefined ? -1 : dot };
       roof = -1e9;
       syncButtons(); syncLabel(); syncCard();
-      wantGlow(); queueLights();
-      if (!samePlace) { leadShown.fresh = true; hideLead(); }
-      measureLead();
+      measureCard();
       zoomTo(SET.zoomIn);
       if (samePlace) wake();                           // another person of the place that is already facing us
       else rotateTo(places[place].lat, places[place].lon, false);
@@ -1583,8 +1360,7 @@
       if (!chosen) return;
       chosen = null;
       syncButtons(); syncLabel(); syncCard();
-      wantGlow(); send.length = 0;
-      hideLead(); geo.ok = false;
+      geo.ok = false;
       nextLight = clock + 600;                         // the lights of the whole net take up again, after a moment
       zoomTo(1);
       wake();
@@ -1592,10 +1368,9 @@
     // Pause and Play. Play also lets go of a chosen place.
     function play(on) {
       paused = !on;
-      if (on && chosen) { chosen = null; send.length = 0; hideLead(); geo.ok = false; zoomTo(1); }
-      if (paused) { weave.done = true; lights.length = 0; flares.length = 0; send.length = 0; }   // stillness is complete: no half-spun net, no light caught in mid-air
+      if (on && chosen) { chosen = null; geo.ok = false; zoomTo(1); }
+      if (paused) { weave.done = true; lights.length = 0; flares.length = 0; }   // stillness is complete: no half-spun net, no light caught in mid-air
       syncButtons(); syncLabel(); syncCard();
-      wantGlow();
       wake();
     }
     // Previous place (-1) and Next place (+1). With no place chosen, the first step goes to the
@@ -1623,7 +1398,6 @@
       hover = i;
       globe.classList.toggle('gaia-is-over-dot', i >= 0);
       syncLabel();
-      wantGlow();
       wake();
     }
 
@@ -1822,14 +1596,14 @@
       label.at = '';
       measureSpin();
       fitCard();
-      measureLead(); leadShown.d = '';
+      measureCard();
       draw();
       wake();
     }
     if ('ResizeObserver' in window) {
       var watcher = new ResizeObserver(resize);
       watcher.observe(globe);
-      if (card) watcher.observe(card);                 // the card opens, closes, or changes size: the thread to it is measured again
+      if (card) watcher.observe(card);                 // the card opens, closes, or changes size: where it stands is measured again
     } else {                                           // very old browsers: also measure again when the view changes
       window.addEventListener('hashchange', function () { setTimeout(resize, 0); });
     }
@@ -1850,14 +1624,13 @@
       reduced = reduce.matches;
       if (!reduced) return;
       stepEase(Infinity); stepZoom(Infinity);
-      [leadPath, leadKnot].forEach(function (el) { if (el && el.getAnimations) el.getAnimations().forEach(function (a) { a.finish(); }); });
       play(false);
     };
     if (reduce.addEventListener) reduce.addEventListener('change', onReduce);
     else if (reduce.addListener) reduce.addListener(onReduce);
 
     // The label is measured with the web font, so measure again when it arrives.
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { readLabelStyle(); label.at = ''; measureSpin(); measureLead(); leadShown.d = ''; wake(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { readLabelStyle(); label.at = ''; measureSpin(); measureCard(); wake(); });
 
     /* ====================================================================
        Globe 19. Start, and a small API for the site and for tests
@@ -1886,7 +1659,6 @@
           marks: marks,                                // extra: land dots drawn on the near side in the last frame
           zoom: Math.round(zoom * 1000) / 1000,        // extra: how much larger than usual the Earth is drawn
           threads: threads.length,                     // extra: threads in the net
-          lit: threads.filter(function (th) { return th.glow > 0.01; }).length,     // extra: threads that are lit up now
           lights: lights.length                        // extra: lights on their way now
         };
       }

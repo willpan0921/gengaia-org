@@ -8,7 +8,7 @@
      About            on white
      What we do       on white
      What we believe  the one teal section: the belief, the founder's line, one olive branch
-     Write with us    on white
+     Join the mailing list    on white
 
    The drawing of the four circles is in css/layers.css. The rows (.entries--ruled) and the head
    of a section (.head) are in css/pages.css.
@@ -164,13 +164,14 @@ html:not(.js) .view + .view { border-top: 1px solid var(--teal); }
 /* ---- Join ---- */
 .join { padding-block: var(--section); }
 .join__actions { display: grid; row-gap: 20px; justify-items: start; margin-top: clamp(14px, 1.6vw, 24px); }
+.join__note { max-width: calc(26 * var(--fs-body)); font-size: var(--fs-small); }   /* as wide as the fields */
 
 @media (min-width: 900px) {
   .lead { max-width: min(17em, 67%); }   /* on the other pages: large text stays inside the left eight columns */
   .join__actions { grid-column: 6 / -1; }
 }
 @media (min-width: 1024px) {
-  /* With the footer plate under it, Join is exactly the last screen: "Write with us" lands on a clean page. */
+  /* With the footer plate under it, Join is at least the last screen: "Join the mailing list" lands on a clean page. */
   .join { min-height: calc(100vh - var(--plate-h)); }
   @supports (height: 1svh) { .join { min-height: calc(100svh - var(--plate-h)); } }   /* asked first: a line with var() is never skipped, so two lines in one rule would not work */
 }

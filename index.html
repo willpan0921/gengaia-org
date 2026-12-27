@@ -14,11 +14,12 @@
                        Written elsewhere: only the live classes (at the top of js/calendar.js).
      css/base.css      colors, type, the grid, the header, buttons, the night sky behind the globe, the circle drawings
      css/home.css      the home page: the intro, the curve under the globe, About, what we do, what we believe, join
-     css/pages.css     the other pages, the calendar, the footer
+     css/pages.css     the other pages, the calendar, the two forms, the footer
      css/globe.css     the Gaia globe
      css/layers.css    the four circles of the logo and the point they share, on the right of the intro
      css/motion.css    the few things that move, and high-contrast mode
      js/site.js        moving between pages, the phone menu, the Copy button
+     js/forms.js       the two forms: the mailing list (home) and "Have questions?" (Contact). Where they are sent is at the top of that file.
      js/calendar.js    Live classes: the calendar. Add classes at the top of that file.
      js/layers.js      the four circles of the logo and the point they share, on the right of the intro
      js/globe.js       the Gaia globe
@@ -56,7 +57,7 @@
 <link rel="stylesheet" href="css/layers.css">
 <link rel="stylesheet" href="css/motion.css">
 
-<!-- Scripts: four files that do not call each other. "defer" runs them in this order, once the page has been read. -->
+<!-- Scripts: five files that do not call each other. "defer" runs them in this order, once the page has been read. -->
 <!-- blocking="render" asks the browser to draw nothing until these files have run, so the page is not seen
      half set up (without it a browser can show the page once before the calendar and the current tab are in place).
      A browser that does not know blocking="render" draws as it did before.
@@ -66,6 +67,7 @@
 <script defer src="js/calendar.js" blocking="render"></script>
 <script defer src="js/layers.js" blocking="render"></script>
 <script defer src="js/globe.js" blocking="render"></script>
+<script defer src="js/forms.js"></script>
 </head>
 
 <body>
@@ -106,7 +108,7 @@
         <div class="hero__text">
           <h1 class="display" id="home-title" tabindex="-1"><span class="hero__line">Making Peace</span> <span class="hero__line">with Ourselves</span> <span class="hero__line">and Our Planet.</span></h1>
           <p class="hero__sentence">GenGaia is a youth organization that uses philosophy to understand the world, and to work for peace among people and peace with the planet.</p>
-          <a class="btn" id="cta" href="#join">Write with us</a>
+          <a class="btn" id="cta" href="#join">Join the mailing list</a>
         </div>
 
         <section class="layers layers--hero" id="layers" data-layer="self" aria-labelledby="layers-title">
@@ -229,8 +231,8 @@
     <!-- 2 The Earth: the Gaia globe, right below the intro. The people GenGaia has reached, on the Earth.
          What the reader sees: a see-through Earth that turns slowly inside a dial, one dot for each person,
          and fine threads of light between the dots. A thread stands for no fact about two people: it only
-         says that everyone here is part of one net. The dial (the rim of small marks, the word GAIA in Greek
-         capitals, the wide ring with three small bodies) is an ornament, drawn by js/globe.js into the same
+         says that everyone here is part of one net. The dial (the rim of small marks and the wide
+         ring with three small bodies) is an ornament, drawn by js/globe.js into the same
          canvas as the Earth; screen readers do not hear it.
          The list at the bottom is the single source of truth. js/globe.js reads every dot, both numbers
          and the words of the card from it, so names stay in HTML where they can be translated and read aloud.
@@ -299,9 +301,6 @@
             <button class="gaia-card-close" type="button">Close</button>
           </div>
 
-          <!-- The fine thread from the card to the chosen dot. js/globe.js draws it; it says nothing. -->
-          <svg class="gaia-lead" aria-hidden="true" focusable="false"><path class="gaia-lead-path" pathLength="1" d=""/><circle class="gaia-lead-knot" r="3.5"/></svg>
-
           <ul class="gaia-places" data-unnamed="One person">
             <li><button type="button" class="gaia-place" disabled>Australia</button><ul>
               <li data-lat="-27" data-lon="134" data-type="connection"><span class="gaia-name gaia-name--none">One person</span><span class="gaia-note">Representative of the Australian delegation</span></li></ul></li>
@@ -312,12 +311,12 @@
             <li><button type="button" class="gaia-place" disabled>Brazil</button><ul>
               <li data-lat="-13" data-lon="-50" data-type="connection"><span class="gaia-name gaia-name--none">One person</span><span class="gaia-note">Delegate from Brazil</span></li></ul></li>
             <li><button type="button" class="gaia-place" disabled>Canada</button><ul>
-              <li data-lat="50" data-lon="-120" data-type="student"><span class="gaia-name">Ethan L.</span></li>
-              <li data-lat="47" data-lon="-82" data-type="student"><span class="gaia-name">Hannah W.</span></li></ul></li>
+              <li data-lat="50" data-lon="-120" data-type="connection"><span class="gaia-name">Ethan L.</span></li>
+              <li data-lat="47" data-lon="-82" data-type="connection"><span class="gaia-name">Hannah W.</span></li></ul></li>
             <li><button type="button" class="gaia-place" disabled>China</button><ul>
-              <li data-lat="35" data-lon="105" data-type="student"><span class="gaia-name">Bright Y.</span></li>
-              <li data-lat="31" data-lon="113" data-type="student"><span class="gaia-name">Boyu Z.</span></li>
-              <li data-lat="25" data-lon="112" data-type="student"><span class="gaia-name">Alex Z.</span></li></ul></li>
+              <li data-lat="35" data-lon="105" data-type="connection"><span class="gaia-name">Bright Y.</span></li>
+              <li data-lat="31" data-lon="113" data-type="connection"><span class="gaia-name">Boyu Z.</span></li>
+              <li data-lat="25" data-lon="112" data-type="connection"><span class="gaia-name">Alex Z.</span></li></ul></li>
             <li><button type="button" class="gaia-place" disabled>Dominica</button><ul>
               <li data-lat="15.4" data-lon="-61.3" data-type="connection"><span class="gaia-name">Kelver Darroux</span><span class="gaia-note">Delegate from Dominica</span></li></ul></li>
             <li><button type="button" class="gaia-place" disabled>DR Congo</button><ul>
@@ -327,10 +326,10 @@
             <li><button type="button" class="gaia-place" disabled>Germany</button><ul>
               <li data-lat="51" data-lon="10" data-type="connection"><span class="gaia-name">Nick</span></li></ul></li>
             <li><button type="button" class="gaia-place" disabled>Hong Kong</button><ul>
-              <li data-lat="23" data-lon="115" data-type="student"><span class="gaia-name">Tyla T.</span></li>
-              <li data-lat="21" data-lon="113" data-type="student"><span class="gaia-name">Andy W.</span></li></ul></li>
+              <li data-lat="23" data-lon="115" data-type="connection"><span class="gaia-name">Tyla T.</span></li>
+              <li data-lat="21" data-lon="113" data-type="connection"><span class="gaia-name">Andy W.</span></li></ul></li>
             <li><button type="button" class="gaia-place" disabled>India</button><ul>
-              <li data-lat="23" data-lon="78" data-type="student"><span class="gaia-name">Navya K.</span></li></ul></li>
+              <li data-lat="23" data-lon="78" data-type="connection"><span class="gaia-name">Navya K.</span></li></ul></li>
             <li><button type="button" class="gaia-place" disabled>Indonesia</button><ul>
               <li data-lat="-3" data-lon="113" data-type="connection"><span class="gaia-name gaia-name--none">One person</span></li></ul></li>
             <li><button type="button" class="gaia-place" disabled>Mongolia</button><ul>
@@ -342,18 +341,18 @@
             <li><button type="button" class="gaia-place" disabled>Russia</button><ul>
               <li data-lat="56" data-lon="40" data-type="connection"><span class="gaia-name gaia-name--none">One person</span></li></ul></li>
             <li><button type="button" class="gaia-place" disabled>Taiwan</button><ul>
-              <li data-lat="24.4" data-lon="121.1" data-type="student"><span class="gaia-name">Hao-Ran H.</span></li>
-              <li data-lat="23" data-lon="120.5" data-type="student"><span class="gaia-name">Austin Y.</span></li></ul></li>
+              <li data-lat="24.4" data-lon="121.1" data-type="connection"><span class="gaia-name">Hao-Ran H.</span></li>
+              <li data-lat="23" data-lon="120.5" data-type="connection"><span class="gaia-name">Austin Y.</span></li></ul></li>
             <li><button type="button" class="gaia-place" disabled>Thailand</button><ul>
               <li data-lat="15" data-lon="101" data-type="connection"><span class="gaia-name gaia-name--none">One person</span></li></ul></li>
             <li><button type="button" class="gaia-place" disabled>United States</button><ul>
-              <li data-lat="40" data-lon="-121" data-type="student"><span class="gaia-name">Thomas L.</span></li>
-              <li data-lat="35" data-lon="-119" data-type="student"><span class="gaia-name">Aetos C.</span></li>
-              <li data-lat="33" data-lon="-116" data-type="student"><span class="gaia-name">Ethan Y.</span></li>
-              <li data-lat="41" data-lon="-93" data-type="student"><span class="gaia-name">Ethan L.</span></li>
-              <li data-lat="34" data-lon="-87" data-type="student"><span class="gaia-name">Sarah Z.</span></li>
-              <li data-lat="38" data-lon="-80" data-type="student"><span class="gaia-name">Jerry W.</span></li>
-              <li data-lat="42" data-lon="-73" data-type="student"><span class="gaia-name">Kaylee Z.</span></li></ul></li>
+              <li data-lat="40" data-lon="-121" data-type="connection"><span class="gaia-name">Thomas L.</span></li>
+              <li data-lat="35" data-lon="-119" data-type="connection"><span class="gaia-name">Aetos C.</span></li>
+              <li data-lat="33" data-lon="-116" data-type="connection"><span class="gaia-name">Ethan Y.</span></li>
+              <li data-lat="41" data-lon="-93" data-type="connection"><span class="gaia-name">Ethan L.</span></li>
+              <li data-lat="34" data-lon="-87" data-type="connection"><span class="gaia-name">Sarah Z.</span></li>
+              <li data-lat="38" data-lon="-80" data-type="connection"><span class="gaia-name">Jerry W.</span></li>
+              <li data-lat="42" data-lon="-73" data-type="connection"><span class="gaia-name">Kaylee Z.</span></li></ul></li>
           </ul>
 
         </div>
@@ -419,15 +418,15 @@
             <h3 class="title entry__title">Our impact</h3>
             <div class="entry__body">
               <p>GenGaia is still young. So far we have reached <span data-count="people">31</span> people in <span data-count="places">20</span> countries and regions. Our globe shows where&nbsp;they&nbsp;are.</p>
-              <p>To protect privacy, students are shown with a first name and one initial, and the dots are not in exact positions.</p>
+              <p>To protect privacy, many people are shown with a first name and one initial, or with no name, and the dots are not in exact positions.</p>
               <p class="js-none">The list of places and people is on this page, under “GenGaia, so far”.</p>
             </div>
           </div>
           <div class="entry">
             <h3 class="title entry__title">What comes next</h3>
             <div class="entry__body">
-              <p>GenGaia hopes to become an international nonprofit. You&nbsp;can take part today: write one article, any&nbsp;length.</p>
-              <a class="link" href="#join">Write with us</a>
+              <p>GenGaia hopes to become an international nonprofit. To&nbsp;hear what comes next, join the mailing&nbsp;list.</p>
+              <a class="link" href="#join">Join the mailing list</a>
             </div>
           </div>
         </div>
@@ -498,15 +497,41 @@
       </div>
     </section>
 
-    <!-- 6 Join: the last screen of the home page. -->
+    <!-- 6 Join: the last screen of the home page. The form is sent by js/forms.js.
+         The sentences that the form says are written on its last line (data-sending, data-done, data-failed,
+         data-mail) and on its fields (data-missing, data-wrong). The form is shown once js/forms.js runs;
+         until then, and without JavaScript, the sentence with the address under it stands in. -->
     <section class="join" id="join" aria-labelledby="join-title">
       <div class="wrap">
         <div class="head head--stack">
-          <h2 class="display" id="join-title">Write with us</h2>
-          <p class="statement"><span class="line">Write one article, any length.</span> <span class="line">You do not need to apply.</span></p>
+          <h2 class="display" id="join-title">Join the mailing list</h2>
+          <p class="statement"><span class="line">News from GenGaia, by email.</span> <span class="line">Only when there is something new.</span></p>
           <div class="join__actions">
-            <a class="btn" href="mailto:gengaia.org@gmail.com?subject=My%20article%20for%20GenGaia">Email your article</a>
-            <p class="join__address">Or copy the address: <span class="whole">gengaia.org@gmail.com</span></p>
+            <form class="form js-only" id="signup" data-form="signup" novalidate
+                  data-subject="Mailing list" data-body="Please add me to the GenGaia mailing list.">
+              <p class="field">
+                <label for="signup-email">Your email</label>
+                <input id="signup-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="200" required
+                       data-word="Email" data-missing="Please write your email address." data-wrong="Please check your email address.">
+              </p>
+              <p class="field">
+                <label for="signup-name">First name <span class="field__hint">(optional)</span></label>
+                <input id="signup-name" name="name" type="text" dir="auto" autocomplete="given-name" maxlength="80" data-word="First name">
+              </p>
+              <!-- Not for people: a field that only a program fills in. What it catches is not added to the list. -->
+              <p class="visually-hidden" aria-hidden="true">
+                <label for="signup-trap">Leave this field empty</label>
+                <input id="signup-trap" name="gg-leave-empty" type="text" tabindex="-1" autocomplete="off" data-trap data-1p-ignore data-lpignore="true" data-bwignore>
+              </p>
+              <button class="btn" type="submit">Sign up</button>
+              <p class="form__status" id="signup-status" role="status"
+                 data-sending="Sending."
+                 data-done="Thank you. We have your address."
+                 data-failed="That did not work. Please try again, or write to gengaia.org@gmail.com."
+                 data-mail="Your email app should open now, with a message ready. Press send there to join. If nothing opens, write to gengaia.org@gmail.com."></p>
+            </form>
+            <p class="js-none">To join, write to <a href="mailto:gengaia.org@gmail.com?subject=Mailing%20list">gengaia.org@gmail.com</a>.</p>
+            <p class="join__note">We use your email address, and your first name if you give it, only to send you GenGaia news. If you are under 16, ask a parent or guardian first. To leave the list, write to <span class="whole">gengaia.org@gmail.com</span> at any time.</p>
           </div>
         </div>
       </div>
@@ -689,7 +714,52 @@
         </div>
       </div>
 
+      <!-- "Have questions?" is sent by js/forms.js, as an email to gengaia.org@gmail.com. Its sentences are
+           written on its last line and on its fields, like those of the mailing list on the home page. -->
       <div class="entries entries--rows">
+        <div class="entry">
+          <h2 class="label entry__title">Have questions?</h2>
+          <div class="entry__body">
+            <p class="js-only">Write to us here. Your message goes to <span class="whole">gengaia.org@gmail.com</span>. We use your name and email only to answer you.</p>
+            <form class="form js-only" id="ask" data-form="question" novalidate data-subject="A question for GenGaia">
+              <p class="field">
+                <label for="ask-name">Your name</label>
+                <input id="ask-name" name="name" type="text" dir="auto" autocomplete="name" maxlength="80" required
+                       data-word="Name" data-missing="Please write your name.">
+              </p>
+              <p class="field">
+                <label for="ask-email">Your email</label>
+                <input id="ask-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="200" required
+                       data-word="Email" data-missing="Please write your email address, so we can answer." data-wrong="Please check your email address.">
+              </p>
+              <p class="field">
+                <label for="ask-message">Your question <span class="field__hint">(up to 4000 characters)</span></label>
+                <textarea id="ask-message" name="message" rows="5" dir="auto" maxlength="4000" required
+                          data-missing="Please write your question."></textarea>
+              </p>
+              <!-- Not for people: a field that only a program fills in. What it catches is not sent. -->
+              <p class="visually-hidden" aria-hidden="true">
+                <label for="ask-trap">Leave this field empty</label>
+                <input id="ask-trap" name="gg-leave-empty" type="text" tabindex="-1" autocomplete="off" data-trap data-1p-ignore data-lpignore="true" data-bwignore>
+              </p>
+              <button class="btn" type="submit">Send email</button>
+              <p class="form__status" id="ask-status" role="status"
+                 data-sending="Sending."
+                 data-done="Thank you. Your email is on its way to us."
+                 data-failed="That did not work. Please try again, or write to gengaia.org@gmail.com."
+                 data-mail="Your email app should open now, with your question ready. Press send there. If nothing opens, write to gengaia.org@gmail.com."
+                 data-mail-long="Your email app should open now. Your question is too long to carry over: please copy it from here into the email, then press send. If nothing opens, write to gengaia.org@gmail.com."></p>
+            </form>
+            <p class="js-none">Write to <a href="mailto:gengaia.org@gmail.com?subject=A%20question%20for%20GenGaia">gengaia.org@gmail.com</a>.</p>
+          </div>
+        </div>
+        <div class="entry">
+          <h2 class="label entry__title">Mailing list</h2>
+          <div class="entry__body">
+            <p>News from GenGaia, by email. Only when there is something new.</p>
+            <a class="link" href="#join">Join the mailing list</a>
+          </div>
+        </div>
         <div class="entry">
           <h2 class="label entry__title">Students</h2>
           <div class="entry__body"><p>Write one article about something you care about. It can be any length, and you do not need to apply.</p></div>
