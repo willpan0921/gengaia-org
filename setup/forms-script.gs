@@ -12,6 +12,9 @@
  *      Nobody is on a list twice.
  *   a question from the Contact page ->  one email to GenGaia, and one new row on the tab "Questions"
  *                                        (the row keeps the question itself only if the email could not be sent)
+ *   a comment on a note, a session or a project  ->  one new row on the tab "Comments", and one email to GenGaia
+ *        Nobody sees it on the website until you tick its box in the column "Show on the website".
+ *        Take the tick away, or delete the row, and it is gone from the website.
  *
  * README.md of the website ("The two forms") says step by step how to put it online.
  * In short: run setUp once, then Deploy > New deployment > Web app > Execute as "Me" > Who has access "Anyone".
@@ -23,6 +26,7 @@
 var TO = 'gengaia.org@gmail.com';   // where a question is sent
 var SIGNUPS = 'Sign-ups';           // the names of the two tabs. Row 1 of each tab holds the headings
 var QUESTIONS = 'Questions';
+var COMMENTS = 'Comments';
 var LISTS = 'Lists';                // which spreadsheet belongs to The Circle and which to The Incubator: name in A, link in B
 
 /* What the website sends as "list", and the lists it means besides the mailing list. */
@@ -34,6 +38,8 @@ var REGISTERS = { mailing: [], circle: ['Circle'], incubator: ['Incubator'], bot
 var MAX_SIGNUPS_A_DAY = 100;
 var MAX_QUESTIONS_A_DAY = 60;       // rows written
 var MAX_MAILS_A_DAY = 20;           // emails sent. Questions past this number are kept on the tab instead
+var MAX_COMMENTS_A_DAY = 60;        // rows written
+var MAX_NOTICES_A_DAY = 15;         // emails that say there is a new comment. They are counted apart, so comments cannot use up the emails for questions
 var MIN_MS = 2500;                  // a form sent sooner than this after the page opened was not filled in by a person
 
 var EMAIL = /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;".]{2,}$/;
@@ -55,10 +61,14 @@ function doPost(e) {
   return reply(answer);
 }
 
-/** Opening the address in a browser shows that the script is online, and whether it finds all the lists. */
-function doGet() {
+/** The website asks here for the comments of one entry (?comments=note-2). Opening the address in a browser shows that the script is online, and whether it finds all the lists. */
+function doGet(e) {
+  var on = e && e.parameter && e.parameter.comments;
+  if (on !== undefined && on !== null && on !== '') {
+    try { return reply({ ok: true, comments: shown(String(on)) }); } catch (err) { console.error(String(err && err.message)); return reply({ ok: false, why: 'error' }); }
+  }
   var ready = false;
-  try { tab(SIGNUPS); tab(QUESTIONS); REGISTERS.both.forEach(book); ready = true; } catch (err) { console.error(String(err && err.message)); }
+  try { tab(SIGNUPS); tab(QUESTIONS); tab(COMMENTS); REGISTERS.both.forEach(book); ready = true; } catch (err) { console.error(String(err && err.message)); }
   return reply({ ok: true, what: 'GenGaia forms', ready: ready });
 }
 
@@ -73,6 +83,7 @@ function take(form) {
   if (one(form.trap, 200) || typeof form.ms !== 'number' || !(form.ms >= MIN_MS)) return { ok: false, why: 'trap' };
   if (form.kind === 'signup') return signUp(form);
   if (form.kind === 'question') return question(form);
+  if (form.kind === 'comment') return comment(form);
   return { ok: false, why: 'not understood' };
 }
 
@@ -148,6 +159,44 @@ function question(form) {
   return sent ? { ok: true } : { ok: false, why: 'full' };
 }
 
+/* The entries of the website that can have comments: note-2, session-1, project-1 ... */
+var ENTRY = /^(note|session|project)-\d{1,4}$/;
+
+function comment(form) {
+  var name = one(form.name, 40), message = many(form.message, 1500), on = one(form.on, 20), lock = LockService.getScriptLock(), sheet;
+  if (!ENTRY.test(on)) return { ok: false, why: 'not understood' };
+  if (!name) return { ok: false, why: 'name' };
+  if (!message) return { ok: false, why: 'message' };
+  lock.waitLock(8000);
+  try {
+    if (!count('comments', MAX_COMMENTS_A_DAY)) return { ok: false, why: 'full' };
+    sheet = tab(COMMENTS);
+    sheet.appendRow([new Date(), text(on), text(name), text(message), false]);
+    sheet.getRange(sheet.getLastRow(), 5).insertCheckboxes();
+    if (count('notices', MAX_NOTICES_A_DAY)) {
+      try {
+        MailApp.sendEmail({ to: TO, name: 'GenGaia website', subject: 'New comment on ' + on,
+          body: name + ' wrote under https://gengaia.org/#' + on + ':\n\n' + message + '\n\nTo show it on the website, tick its box on the tab "Comments" of the spreadsheet GenGaia mailing list.' });
+      } catch (err) { console.error(String(err && err.message)); }        // the comment is on the tab all the same
+    }
+  } finally {
+    lock.releaseLock();
+  }
+  return { ok: true };
+}
+
+/** The comments of one entry whose box is ticked, the oldest first. Nothing else of the spreadsheet is ever given out. */
+function shown(on) {
+  if (!ENTRY.test(on)) return [];
+  var sheet = tab(COMMENTS), last = sheet.getLastRow();
+  if (last < 2) return [];
+  return sheet.getRange(2, 1, last - 1, 5).getValues().filter(function (row) {
+    return row[4] === true && plain(row[1]) === on;
+  }).slice(-200).map(function (row) {
+    return { date: Utilities.formatDate(new Date(row[0]), 'UTC', 'yyyy-MM-dd'), name: plain(row[2]), text: plain(row[3]) };
+  });
+}
+
 /** The tab with this name. A missing tab is an error: the form is refused and the website says so. */
 function tab(name) {
   var book = null, id;
@@ -178,7 +227,7 @@ function count(kind, most) {
   if (n >= most) return false;
   if (n === 0) {
     store.getKeys().forEach(function (old) {
-      if (/^(signups|questions|mails) \d{4}-\d{2}-\d{2}$/.test(old) && old.slice(-10) !== today) store.deleteProperty(old);
+      if (/^(signups|questions|mails|comments|notices) \d{4}-\d{2}-\d{2}$/.test(old) && old.slice(-10) !== today) store.deleteProperty(old);
     });
   }
   store.setProperty(key, String(n + 1));
@@ -214,7 +263,7 @@ function plain(value) {
  */
 function setUp() {
   PropertiesService.getScriptProperties().setProperty('sheet', SpreadsheetApp.getActiveSpreadsheet().getId());
-  tab(SIGNUPS); tab(QUESTIONS);
+  tab(SIGNUPS); tab(QUESTIONS); tab(COMMENTS);
   tab(LISTS).getDataRange().getValues().slice(1).forEach(function (row) {
     var id = /\/d\/([\w-]+)/.exec(String(row[1]));
     if (id) PropertiesService.getScriptProperties().setProperty('list ' + String(row[0]).trim(), id[1]);

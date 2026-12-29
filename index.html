@@ -25,6 +25,8 @@
      js/layers.js      the four circles of the logo and the point they share, on the right of the intro
      js/globe.js       the Gaia globe
      js/notes.js       Field Notes, the sessions and the projects: they are written at the top of this file. js/notes-words.js has their words in five languages.
+     js/booklet.js     on the page of a note, a session or a project: the small book, "Cite this" and the comments (look: css/booklet.css)
+     field-notes/      the notes that have a file of their own, and their pictures
      brand/            the logo
      fonts/            the two typefaces, with their licenses
 
@@ -61,12 +63,13 @@
 <link rel="stylesheet" href="css/base.css?v=2">
 <link rel="stylesheet" href="css/home.css?v=9">
 <link rel="stylesheet" href="css/pages.css?v=9">
-<link rel="stylesheet" href="css/notes.css?v=3">
+<link rel="stylesheet" href="css/notes.css?v=4">
+<link rel="stylesheet" href="css/booklet.css">
 <link rel="stylesheet" href="css/globe.css">
 <link rel="stylesheet" href="css/layers.css?v=2">
 <link rel="stylesheet" href="css/motion.css">
 
-<!-- Scripts: seven files. "defer" runs them in this order, once the page has been read. -->
+<!-- Scripts. "defer" runs them in this order, once the page has been read. -->
 <!-- blocking="render" asks the browser to draw nothing until these files have run, so the page is not seen
      half set up (without it a browser can show the page once before the calendar and the current tab are in place).
      A browser that does not know blocking="render" draws as it did before.
@@ -76,9 +79,11 @@
 <script defer src="js/calendar.js" blocking="render"></script>
 <script defer src="js/layers.js" blocking="render"></script>
 <script defer src="js/globe.js?v=2" blocking="render"></script>
-<script defer src="js/forms.js?v=3"></script>
-<script defer src="js/notes-words.js?v=2" blocking="render"></script>
-<script defer src="js/notes.js?v=2" blocking="render"></script>
+<script defer src="js/forms.js?v=4"></script>
+<script defer src="js/notes-words.js?v=3" blocking="render"></script>
+<script defer src="js/booklet.js" blocking="render"></script>
+<script defer src="field-notes/note-2.js" blocking="render"></script>   <!-- a note with a file of its own -->
+<script defer src="js/notes.js?v=3" blocking="render"></script>
 </head>
 
 <body>

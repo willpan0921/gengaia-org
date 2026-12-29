@@ -73,7 +73,7 @@
 .notes__bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
 .note-page { padding-top: clamp(36px, 4.4vw, 64px); scroll-margin-top: 100vh; }   /* a note opens at the very top of the page */
 .note-page__title { margin-top: 18px; overflow-wrap: break-word; }
-.note-page__summary { max-width: 22em; margin-top: clamp(20px, 2.4vw, 32px); }
+.note-page .note-page__summary { max-width: none; margin-top: clamp(20px, 2.4vw, 32px); }
 .note-page__by { margin-top: 20px; font-weight: 600; }
 .note-page .note__picture { margin-top: clamp(32px, 4vw, 56px); aspect-ratio: auto; }
 .note-page .note__picture img { height: auto; }

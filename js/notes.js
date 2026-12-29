@@ -12,6 +12,10 @@
      image     a picture in the folder field-notes/ (wide, 5:3 looks best). Leave the line out for a drawing of the circles.
      Everything in { en: ... } can have the other languages too: zh (Chinese), es (Spanish), fr (French), ar (Arabic).
      A language that is missing shows the English.
+     by        the writer. Several writers: a comma between them. "Cite this" is made from this, the title, the date and the number.
+     apa       only if you want it: the title for the APA style, with small letters ('The title of a note')
+     booklet   a small book in place of the text, for a set of poems for example. See field-notes/note-2.js.
+     A long note may have a file of its own, like field-notes/note-2.js. Name that file in index.html, above js/notes.js.
      text      leave an empty line between two paragraphs. A line that starts with ## is a small heading.
 
        {
@@ -29,12 +33,12 @@
    Second paragraph.` }
        },
    ========================================================================== */
-window.NOTES = window.NOTES || [
-];
-window.SESSIONS = window.SESSIONS || [
-];
-window.PROJECTS = window.PROJECTS || [
-];
+window.NOTES = (window.NOTES || []).concat([
+]);
+window.SESSIONS = (window.SESSIONS || []).concat([
+]);
+window.PROJECTS = (window.PROJECTS || []).concat([
+]);
 /* ============================ END OF THE LISTS ============================ */
 
 (function () {
@@ -85,7 +89,7 @@ window.PROJECTS = window.PROJECTS || [
     function day(note) { const d = note.date.split('-'); return new Date(+d[0], d[1] - 1, +d[2]); }
     function plain(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }   // é is found by e
     function everything(note) {                          // what the search looks through: every language
-      return plain([note.title, note.summary, note.places, note.themes].map(function (p) {
+      return plain([note.title, note.summary, note.places, note.themes, { en: (note.booklet || []).map(function (p) { return p.title; }).join(' ') }].map(function (p) {
         return p ? Object.keys(p).map(function (k) { return p[k]; }).join(' ') : '';
       }).join(' ') + ' ' + (note.by || ''));
     }
@@ -135,12 +139,17 @@ window.PROJECTS = window.PROJECTS || [
     /* One <article id="note-1"> for each entry: js/site.js finds the address #note-1 in it. */
     const articles = notes.map(function (n) {
       const el = make('article', 'note-page'); el.id = one + '-' + n.number; el.hidden = true;
+      const top = make('div', 'note-page__top'); el.appendChild(top); el.top = top;
+      /* These stay while the language changes: an open page of the book, or a comment that is being written, is kept. */
+      const P = window.GENGAIA_PARTS, series = WORDS.series[kind];
+      el.parts = !P ? [] : (n.booklet ? [P.booklet(n)] : []).concat(P.cite(n, el.id, series), P.comments(n, el.id, series));
+      el.parts.forEach(function (p) { el.appendChild(p.el); });
       reader.appendChild(el);
       return el;
     });
     function drawArticles() {
       notes.forEach(function (n, i) {
-        const el = articles[i], h = make('h1', 'display note-page__title');
+        const el = articles[i].top, h = make('h1', 'display note-page__title');
         el.textContent = '';
         el.appendChild(meta(n)); h.tabIndex = -1; el.appendChild(say(h, n.title));
         if (n.summary) el.appendChild(say(make('p', 'statement note-page__summary'), n.summary));
@@ -152,14 +161,15 @@ window.PROJECTS = window.PROJECTS || [
           part = part.trim().replace(/\s*\n\s*/g, ' ');
           if (part) text.appendChild(part.indexOf('## ') === 0 ? make('h2', 'label', part.slice(3)) : make('p', '', part));
         });
-        el.appendChild(text);
+        if (source) el.appendChild(text);
+        articles[i].parts.forEach(function (p) { p.words(words[lang], lang); });
       });
     }
 
     /* Which part of the page is showing: the list, or one note. This runs before js/site.js moves to the place. */
     function place() {
       const open = articles.findIndex(function (el) { return '#' + el.id === location.hash; });
-      articles.forEach(function (el, i) { el.hidden = i !== open; });
+      articles.forEach(function (el, i) { el.hidden = i !== open; if (i === open) el.parts.forEach(function (p) { if (p.open) p.open(); }); });
       index.hidden = open > -1; reader.hidden = open < 0;
       (open > -1 ? $('.notes__bar') : $('.notes__tools')).appendChild(langBox);   // the languages stand on both
       const title = open > -1 ? (notes[open].title[lang] || notes[open].title.en) + ' — GenGaia' : own ? words[lang].title + ' — GenGaia' : plainTitle;
@@ -173,7 +183,7 @@ window.PROJECTS = window.PROJECTS || [
       $('.notes__title').textContent = w.title;
       intro.textContent = '';
       w.intro.forEach(function (t) { intro.appendChild(make('p', '', t)); });
-      Array.prototype.forEach.call(view.querySelectorAll('.notes [data-word]'), function (el) { el.textContent = w[el.getAttribute('data-word')]; });
+      Array.prototype.forEach.call(view.querySelectorAll('.notes [data-word]:not(input)'), function (el) { el.textContent = w[el.getAttribute('data-word')]; });
       field.placeholder = w.search; field.setAttribute('aria-label', w.searchLabel);
       langBox.setAttribute('aria-label', w.language);
       press(langBox, 'data-lang', lang);

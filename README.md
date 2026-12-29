@@ -15,6 +15,7 @@ Click **Code**, then **Download ZIP**. Unzip it and open `index.html` in a brows
 | The words on any page | `index.html` |
 | People and places on the globe | the list in `index.html` that starts with `gaia-places`. Search for `To add a person` to see how. |
 | Field Notes: add a note | `NOTES` at the top of `js/notes.js`. An example is there. Pictures go in a folder `field-notes`. |
+| Field Notes No 002, the poems | `field-notes/note-2.js`. Any note can be a small book like it: give it `booklet` in place of `text`. |
 | Circle: add a session | `SESSIONS`, at the same place, in the same way |
 | Incubator: add a project to the Gaia Repository | `PROJECTS`, at the same place, in the same way |
 | The words of these three lists in the five languages | `js/notes-words.js` |
@@ -70,6 +71,12 @@ To write to a whole list at once, each list has a Google Group. No program can m
 3. For new people on a tab Sign-ups: open the group of the same name, **People**, **Members**, **Add members**, turn off **Directly add members**, paste the addresses, **Send invites**. Then tick them in the column **Added to group**. Invite people instead of adding them: anyone can type anyone's address into the form, and the invitation is the person's own yes. An invitation lasts 30 days.
 4. The spreadsheet **GenGaia mailing list** already holds everyone, so the group GenGaia Mailing List needs only that one.
 5. To take someone off a list, remove them from the group and delete their row. Whoever wants to leave altogether is removed from all three.
+
+### Comments
+
+Every note, session and project has a comment form. A comment is written on the tab **Comments** of the spreadsheet **GenGaia mailing list**, and an email says that it came. Nobody sees it on the website until you tick its box in the column **Show on the website**. To take a comment off the website, take the tick away or delete the row. Read each one first: leave out insults, advertising, last names, addresses, and anything private about a person.
+
+"Cite this" needs no setting up. It is made from the title, the writer, the date and the number of the entry.
 
 ### Keep it safe
 

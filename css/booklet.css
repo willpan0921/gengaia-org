@@ -1,0 +1,104 @@
+/* ==========================================================================
+   GenGaia: css/booklet.css
+   The page of a note, a session or a project: the small book, "Cite this" and the comments.
+   Built by js/booklet.js. Four sizes of type, like the rest of the site.
+   ========================================================================== */
+
+/* ---- The book ---- */
+.booklet {
+  --leaf: 41rem;                       /* the height of a page. In rem: it grows with the reader's text size */
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "stage stage stage" "back bar next";
+  gap: 16px; align-items: center; margin-top: clamp(32px, 4vw, 56px);
+}
+.booklet__stage { grid-area: stage; height: var(--leaf); perspective: 2400px; overflow: hidden; touch-action: pan-y pinch-zoom; }
+.booklet__book { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
+.booklet__book.is-turning { transition: transform 620ms cubic-bezier(.45,.05,.3,1); }     /* the book slides only when a reader turns a page */
+.booklet__book:focus { outline: none; }
+.booklet__book:focus-visible { outline: 3px solid var(--teal); outline-offset: -3px; }
+.booklet__side, .booklet__leaf { position: absolute; top: 0; right: 0; width: 100%; height: 100%; }
+.booklet__side--left { display: none; }
+.booklet__leaf { transform-style: preserve-3d; transform-origin: left center; z-index: 2; }
+.booklet__face { position: absolute; inset: 0; background: var(--cream); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.booklet__face--back { transform: rotateY(180deg); }
+.booklet__book.is-wide :is(.booklet__side, .booklet__leaf) { width: 50%; }
+.booklet__book.is-wide .booklet__side--left { display: block; right: auto; left: 0; }
+.booklet__book.is-wide.is-closed { transform: translateX(-25%); }     /* closed, the cover lies in the middle */
+
+.booklet__page { position: relative; width: 100%; height: 100%; padding: 36px 24px 52px; border: 1.5px solid var(--teal); background: var(--cream); color: var(--teal); }
+.booklet__body { height: 100%; overflow-y: auto; scrollbar-width: none; }
+.booklet__folio { position: absolute; bottom: 18px; right: 24px; font: 600 var(--fs-small)/1 var(--font-body); }
+.is-wide .booklet__page { padding: 48px clamp(28px, 3.6vw, 56px) 60px; }
+.is-wide :is(.booklet__side--left, .booklet__face--back) .booklet__page { border-right-width: 0.75px; }
+.is-wide :is(.booklet__side--right, .booklet__face:not(.booklet__face--back)) .booklet__page { border-left-width: 0.75px; }
+.is-wide :is(.booklet__side--left, .booklet__face--back) .booklet__folio { right: auto; left: clamp(28px, 3.6vw, 56px); }
+
+.booklet__heading { margin-bottom: 20px; font: 700 var(--fs-large)/1.15 var(--font-head); letter-spacing: -0.012em; text-wrap: balance; }
+.verse { font: 400 var(--fs-small)/1.6 var(--font-body); }
+.verse + .verse { margin-top: 1.1em; }
+.verse--epigraph { margin-bottom: 1.8em; }
+.verse__line { display: block; padding-left: 1.4em; text-indent: -1.4em; overflow-wrap: break-word; }
+.verse :is(em, i) { font-style: italic; }
+.verse strong { font-weight: 600; }
+.verse__pair { display: block; margin-bottom: 0.2em; }
+.verse__pair .verse__line + .verse__line { margin-left: 1.6em; }      /* a narrow page: the second voice stands under the first, further in */
+.is-wide .verse__pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 18px; margin-bottom: 0; }
+.is-wide .verse__pair .verse__line + .verse__line { margin-left: 0; }
+
+/* The cover and the last page. */
+.booklet__page--cover { border-color: var(--teal); background: var(--teal); color: var(--cream); cursor: pointer; }
+.booklet__page--cover .booklet__body { display: flex; flex-direction: column; align-items: flex-start; }
+.booklet__page--cover svg { width: min(70%, 260px); height: auto; margin: 8% 0 auto; overflow: visible; }
+.booklet__name { max-width: 9em; font: 700 var(--fs-display)/1.02 var(--font-head); letter-spacing: -0.025em; font-size: min(var(--fs-display), 3rem); text-wrap: balance; }
+.booklet__by { margin-top: 18px; font-weight: 600; }
+.booklet__page--end .booklet__body { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.booklet__page--end svg { width: 88px; height: auto; margin-bottom: 14px; overflow: visible; }
+
+/* The contents: each line is a button. */
+.booklet__item { display: flex; align-items: baseline; gap: 8px; width: 100%; min-height: 44px; padding-block: 9px; font: 400 var(--fs-body)/1.3 var(--font-body); text-align: left; }
+.booklet__dots { flex: 1 1 16px; min-width: 16px; border-bottom: 2px dotted currentColor; opacity: 0.45; }
+.booklet__number { font-weight: 600; }
+.booklet__item:focus-visible { outline: 3px solid var(--teal); outline-offset: -3px; }
+@media (hover: hover) { .booklet__item:hover .booklet__poem { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; } }
+
+/* The arrows, and the line under the book. */
+.booklet__arrow { display: grid; place-items: center; width: 56px; height: 56px; border: 2px solid var(--teal); background: var(--teal); color: var(--cream); }
+.booklet__arrow svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.4; }
+.booklet__arrow--back { grid-area: back; }
+.booklet__arrow--next { grid-area: next; }
+.booklet__arrow[aria-disabled="true"] { background: var(--white); color: var(--teal); opacity: 0.35; cursor: default; }
+@media (hover: hover) { .booklet__arrow:not([aria-disabled="true"]):hover { background: var(--white); color: var(--teal); } }
+.booklet__bar { grid-area: bar; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 20px; text-align: center; }
+.booklet__contents { min-height: 44px; font: 600 var(--fs-small)/1.3 var(--font-body); text-decoration: underline; text-underline-offset: 0.25em; }
+.booklet__where { font: 400 var(--fs-small)/1.35 var(--font-body); text-wrap: balance; }
+@media (max-width: 1023.98px) { .booklet__arrow, .booklet__bar { align-self: start; } }      /* a longer line never moves the arrows */
+@media (max-width: 479.98px) { .booklet { --leaf: 36rem; } .booklet__where { flex: 1 0 100%; min-height: 4.05em; } }
+@media (min-width: 1024px) {
+  .booklet { grid-template-areas: "back stage next" ". bar ."; column-gap: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .booklet__book.is-turning { transition: none; } }
+
+/* ---- Cite this, and the comments: a heading on the left line, the rest from column 6 ---- */
+.cite, .comments { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 18px; margin-top: clamp(56px, 6.4vw, 88px); padding-top: clamp(28px, 3vw, 40px); border-top: 1px solid var(--line); }
+@media (min-width: 900px) {
+  .cite, .comments { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+  .cite__title, .comments__title { grid-column: 1 / span 5; }
+  .cite__box, .comments__box { grid-column: 6 / -1; }
+}
+.cite__styles { display: flex; flex-wrap: wrap; row-gap: 6px; }
+.notes[dir="rtl"] .cite__styles { justify-content: flex-end; }
+.cite__styles button { min-height: 44px; margin-right: -1.5px; padding: 6px 14px; border: 1.5px solid var(--teal); background: var(--white); color: var(--teal); font: 400 var(--fs-small)/1.2 var(--font-body); }
+.cite__styles button[aria-pressed="true"] { background: var(--teal); color: var(--cream); font-weight: 600; }
+.cite__styles button:focus-visible { position: relative; z-index: 1; }
+.cite__text { margin-block: 18px; padding: 18px 20px; background: var(--cream); overflow-wrap: anywhere; text-align: left; }
+.cite__text.is-code { font: 400 var(--fs-small)/1.55 ui-monospace, "SF Mono", Menlo, Consolas, monospace; white-space: pre-wrap; }
+.cite__text em { font-style: italic; }
+.cite__copy { min-width: 8em; cursor: pointer; }
+
+.comments__box .form { margin-top: 28px; }
+.comments__rule { max-width: calc(26 * var(--fs-body)); margin-top: 20px; font-size: var(--fs-small); }
+.comment { padding-block: 18px; border-bottom: 1px solid var(--line); }
+.comment:first-child { padding-top: 0; }
+.comment__top { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: var(--fs-small); }
+.comment__top strong { font-weight: 600; overflow-wrap: anywhere; }
+.comment__text { margin-top: 4px; white-space: pre-line; overflow-wrap: anywhere; }
+@media print { .booklet__arrow, .booklet__bar, .comments .form, .cite__copy, .cite__styles { display: none; } }
