@@ -28,6 +28,7 @@
 .js .view { display: none; scroll-margin-top: 100vh; }   /* the margin: the browser's own jump to a view (a shared link, a reload) lands at the very top, header included */
 .js[data-view="home"] #home, .js[data-view="field-notes"] #field-notes,
 .js[data-view="gaia"] #gaia, .js[data-view="courses"] #courses, .js[data-view="live"] #live,
+.js[data-view="incubator"] #incubator, .js[data-view="thought-circle"] #thought-circle,
 .js[data-view="side-quests"] #side-quests, .js[data-view="contact"] #contact { display: block; }
 html:not(.js) .view + .view { border-top: 1px solid var(--teal); }
 

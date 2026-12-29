@@ -15,7 +15,8 @@ Click **Code**, then **Download ZIP**. Unzip it and open `index.html` in a brows
 | The words on any page | `index.html` |
 | People and places on the globe | the list in `index.html` that starts with `gaia-places`. Search for `To add a person` to see how. |
 | Dates of live classes | `SESSIONS` at the top of `js/calendar.js` |
-| Links to Instagram, YouTube and LinkedIn | the bottom of `index.html` |
+| Link to Instagram (YouTube and LinkedIn are hidden for now) | the bottom of `index.html` |
+| Bring back a hidden page (Gaia, Courses, Side quests) | `index.html`: search for `hidden for now` |
 | The words of the mailing list form and of "Have questions?" | `index.html` (search for `signup` and for `ask`) |
 | Where the two forms are sent | `ENDPOINT` at the top of `js/forms.js`. See "The two forms" below. |
 | Colors and text sizes | the top of `css/base.css` |

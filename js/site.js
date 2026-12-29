@@ -22,13 +22,14 @@
   const navLinks = Array.from(document.querySelectorAll('#site-nav a'));
   const toggle = document.getElementById('menu-toggle');
 
-  /* '#live' is a view. '#about' and '#join' are places inside a view (home). Anything else is home. */
+  /* '#live' is a view. '#about' and '#join' are places inside a view (home). Anything else is home,
+     and so is a page that is hidden for now (<section hidden> in index.html). */
   function readHash() {
     let id = '';
     try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { /* a broken hash means home */ }
     const el = id ? document.getElementById(id) : null;
     const view = el ? el.closest('.view') : null;
-    return view ? { view: view, target: el === view ? null : el } : { view: views[0], target: null };
+    return view && !view.hidden ? { view: view, target: el === view ? null : el } : { view: views[0], target: null };
   }
 
   function focusHeading(scope) {

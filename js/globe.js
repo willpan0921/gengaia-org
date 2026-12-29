@@ -181,11 +181,14 @@
     });
     if (!places.length) return;
 
+    // A partner is an organization: it has a dot, but it is not counted as a person.
+    function isPerson(p) { return p.type !== 'partner'; }
+
     // The two numbers, wherever the page shows them, are counted from the list. Nobody has to keep them right by hand.
     Array.prototype.forEach.call(document.querySelectorAll('[data-count]'), function (el) {
       var what = el.getAttribute('data-count');
       if (what === 'places') el.textContent = String(places.length);
-      else if (what === 'people') el.textContent = String(people.length);
+      else if (what === 'people') el.textContent = String(people.filter(isPerson).length);
     });
 
     // The words for each kind of person come from the legend, so they are written once, in the HTML.
@@ -1146,7 +1149,8 @@
     function fillCard(i) {
       var place = places[i], seen = [], line;
       cardPlace.textContent = place.name;
-      if (cardCount) cardCount.textContent = cardCount.getAttribute(place.dots.length === 1 ? 'data-one' : 'data-many').replace('{n}', String(place.dots.length));
+      var heads = place.dots.filter(function (d) { return isPerson(people[d]); }).length;
+      if (cardCount) cardCount.textContent = heads ? cardCount.getAttribute(heads === 1 ? 'data-one' : 'data-many').replace('{n}', String(heads)) : '';
       cardPeople.textContent = '';
       place.dots.forEach(function (d) {
         var p = people[d], li = document.createElement('li'), name = document.createElement('span'), what = document.createElement('span');

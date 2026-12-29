@@ -10,7 +10,7 @@
 <!-- ==========================================================================
      Where things are
 
-     index.html        the words of the site: the header, the seven pages (called views), the footer.
+     index.html        the words of the site: the header, the pages (called views), the footer.
                        Written elsewhere: only the live classes (at the top of js/calendar.js).
      css/base.css      colors, type, the grid, the header, buttons, the night sky behind the globe, the circle drawings
      css/home.css      the home page: the intro, the curve under the globe, About, what we do, what we believe, join
@@ -25,6 +25,10 @@
      js/globe.js       the Gaia globe
      brand/            the logo
      fonts/            the two typefaces, with their licenses
+
+     HIDDEN FOR NOW (not deleted): the pages Gaia (the journal), Courses and Side quests, and the footer links to
+     YouTube and LinkedIn. Search for "hidden for now". To bring a page back, take the word hidden out of its tab,
+     its row under "What we do" and its <section>, and add its id to "views" in the script below.
      ========================================================================== -->
 
 <!-- Favicon: the four-circle mark on a teal square, drawn inline so there is no extra file. -->
@@ -34,7 +38,7 @@
 <script>
   (function () {
     var root = document.documentElement;
-    var views = ['home', 'field-notes', 'gaia', 'courses', 'live', 'side-quests', 'contact'];
+    var views = ['home', 'field-notes', 'incubator', 'thought-circle', 'live', 'contact'];
     var id = '';
     try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { /* a broken hash means home */ }
     /* Every other address (#about, #join, #network ...) is a place on home. */
@@ -51,8 +55,8 @@
      them, add ?v=2 after its name here (css/base.css?v=2, next time ?v=3), so that no reader gets the new page
      with an old copy of a file. -->
 <link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/home.css">
-<link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/home.css?v=2">
+<link rel="stylesheet" href="css/pages.css?v=2">
 <link rel="stylesheet" href="css/globe.css">
 <link rel="stylesheet" href="css/layers.css">
 <link rel="stylesheet" href="css/motion.css">
@@ -62,11 +66,11 @@
      half set up (without it a browser can show the page once before the calendar and the current tab are in place).
      A browser that does not know blocking="render" draws as it did before.
      If js/site.js cannot be loaded, the page falls back to what a reader without JavaScript gets:
-     all seven pages, one under the other. -->
-<script defer src="js/site.js" blocking="render" onerror="document.documentElement.classList.remove('js')"></script>
+     all the pages, one under the other. -->
+<script defer src="js/site.js?v=2" blocking="render" onerror="document.documentElement.classList.remove('js')"></script>
 <script defer src="js/calendar.js" blocking="render"></script>
 <script defer src="js/layers.js" blocking="render"></script>
-<script defer src="js/globe.js" blocking="render"></script>
+<script defer src="js/globe.js?v=2" blocking="render"></script>
 <script defer src="js/forms.js"></script>
 </head>
 
@@ -82,10 +86,12 @@
       <ul>
         <li><a href="#about">About</a></li>
         <li><a href="#field-notes">Field Notes</a></li>
-        <li><a href="#gaia">Gaia</a></li>
-        <li><a href="#courses">Courses</a></li>
+        <li hidden><a href="#gaia">Gaia</a></li>   <!-- hidden for now -->
+        <li hidden><a href="#courses">Courses</a></li>   <!-- hidden for now -->
+        <li><a href="#incubator">Incubator</a></li>
+        <li><a href="#thought-circle">Thought Circle</a></li>
         <li><a href="#live">Live classes</a></li>
-        <li><a href="#side-quests">Side quests</a></li>
+        <li hidden><a href="#side-quests">Side quests</a></li>   <!-- hidden for now -->
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -240,7 +246,7 @@
          what the reader gets.
          To add a person, find the place in the list and add one <li> to the small list under it, with data-lat and
          data-lon (latitude and longitude, as on a map; south and west have a minus sign) and data-type (connection,
-         student or partner), and inside it <span class="gaia-name">the name</span>.
+         student or partner: a partner is an organization, and is not counted as a person), and inside it <span class="gaia-name">the name</span>.
          For a new place, copy a whole place first (from <li><button to </li></ul></li>) and change what is in it:
          a person who does not stand under a place is not shown. A person with no name to show gets
          <span class="gaia-name gaia-name--none">One person</span>. What a person is (an official role) goes in
@@ -352,7 +358,8 @@
               <li data-lat="41" data-lon="-93" data-type="connection"><span class="gaia-name">Ethan L.</span></li>
               <li data-lat="34" data-lon="-87" data-type="connection"><span class="gaia-name">Sarah Z.</span></li>
               <li data-lat="38" data-lon="-80" data-type="connection"><span class="gaia-name">Jerry W.</span></li>
-              <li data-lat="42" data-lon="-73" data-type="connection"><span class="gaia-name">Kaylee Z.</span></li></ul></li>
+              <li data-lat="42" data-lon="-73" data-type="connection"><span class="gaia-name">Kaylee Z.</span></li>
+              <li data-lat="34" data-lon="-118" data-type="partner"><span class="gaia-name">Partnership for Success</span><span class="gaia-note">Los Angeles, Philosophy Circle pilot</span></li></ul></li>
           </ul>
 
         </div>
@@ -422,6 +429,13 @@
               <p class="js-none">The list of places and people is on this page, under “GenGaia, so far”.</p>
             </div>
           </div>
+          <div class="entry" id="partners">
+            <h3 class="title entry__title">Our partners</h3>
+            <div class="entry__body">
+              <p>Partnership for Success, in Los Angeles. We are piloting a Philosophy Circle program&nbsp;there.</p>
+              <a class="link" href="#thought-circle">See Thought Circle</a>
+            </div>
+          </div>
           <div class="entry">
             <h3 class="title entry__title">What comes next</h3>
             <div class="entry__body">
@@ -446,19 +460,27 @@
             <h3 class="title entry__title"><a href="#field-notes">Field Notes</a></h3>
             <p class="entry__body">A column of poems and thoughts from our founder, where other people can write too.</p>
           </li>
-          <li class="entry">
+          <li class="entry" hidden>   <!-- hidden for now -->
             <h3 class="title entry__title"><a href="#gaia">Gaia</a></h3>
             <p class="entry__body">A philosophy journal for research by young people, coming soon.</p>
           </li>
-          <li class="entry">
+          <li class="entry" hidden>   <!-- hidden for now -->
             <h3 class="title entry__title"><a href="#courses">Courses</a></h3>
             <p class="entry__body">Online courses in a portal, made for learning at your own pace.</p>
+          </li>
+          <li class="entry">
+            <h3 class="title entry__title"><a href="#incubator">Incubator</a></h3>
+            <p class="entry__body">Where we will display the research and passion projects of our students.</p>
+          </li>
+          <li class="entry">
+            <h3 class="title entry__title"><a href="#thought-circle">Thought Circle</a></h3>
+            <p class="entry__body">A small group that talks about one big question at a time.</p>
           </li>
           <li class="entry">
             <h3 class="title entry__title"><a href="#live">Live classes</a></h3>
             <p class="entry__body">Sessions at set times, with a calendar of the ones we are going to offer.</p>
           </li>
-          <li class="entry">
+          <li class="entry" hidden>   <!-- hidden for now -->
             <h3 class="title entry__title"><a href="#side-quests">Side quests</a></h3>
             <p class="entry__body">Coming soon, and that is all we can say for now.</p>
           </li>
@@ -575,8 +597,88 @@
     </svg>
   </section>
 
-  <!-- ================================= Gaia ================================= -->
-  <section class="view view--fig" id="gaia" data-title="Gaia — GenGaia" aria-labelledby="gaia-title">
+  <!-- =============================== Incubator =============================== -->
+  <section class="view view--fig" id="incubator" data-title="Incubator — GenGaia" aria-labelledby="incubator-title">
+    <div class="wrap">
+      <h1 class="display" id="incubator-title" tabindex="-1">Incubator</h1>
+      <p class="statement lead">This is where we will display the research and passion projects that our students conduct.</p>
+
+      <div class="entries entries--rows">
+        <div class="entry">
+          <h2 class="label entry__title">What is here now</h2>
+          <div class="entry__body">
+            <p>Nothing yet. The first projects will appear on this page.</p>
+          </div>
+        </div>
+        <div class="entry">
+          <h2 class="label entry__title">Tell us about yours</h2>
+          <div class="entry__body">
+            <p>Are you working on a question or a project you care about? <span class="whole">We would like to hear about it.</span></p>
+            <a class="link" href="mailto:gengaia.org@gmail.com?subject=A%20project%20for%20the%20Incubator">Email us about your project</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Not filled in yet: the four circles as empty outlines. -->
+    <svg class="fig rings" viewBox="0 0 800 800" aria-hidden="true" focusable="false">
+      <circle class="ring" cx="400" cy="400" r="400"/>
+      <circle class="ring" cx="400" cy="500" r="300"/>
+      <circle class="ring" cx="400" cy="600" r="200"/>
+      <circle class="ring" cx="400" cy="700" r="100"/>
+    </svg>
+  </section>
+
+  <!-- ============================= Thought Circle ============================= -->
+  <section class="view view--fig" id="thought-circle" data-title="Thought Circle — GenGaia" aria-labelledby="thought-circle-title">
+    <div class="wrap">
+      <h1 class="display" id="thought-circle-title" tabindex="-1">Thought Circle</h1>
+      <p class="statement lead">A small group that talks about one big question at a time.</p>
+
+      <div class="entries entries--rows">
+        <div class="entry">
+          <h2 class="label entry__title">How it works</h2>
+          <div class="entry__body">
+            <p>We read a short story about one question. Then we talk about it, and connect it to our own lives and to what is going on in the world.</p>
+          </div>
+        </div>
+        <div class="entry">
+          <h2 class="label entry__title">Questions we ask</h2>
+          <div class="entry__body">
+            <p>Who am I? What is fair? How do I know what is true? Can a river have rights?</p>
+          </div>
+        </div>
+        <div class="entry">
+          <h2 class="label entry__title">What to expect</h2>
+          <div class="entry__body">
+            <p>No homework and no grades. Disagree with the idea, and be kind to the person. You can always change your mind.</p>
+          </div>
+        </div>
+        <div class="entry">
+          <h2 class="label entry__title">Where it is starting</h2>
+          <div class="entry__body">
+            <p>We are piloting a Philosophy Circle program with our partner, Partnership for Success, in Los Angeles.</p>
+          </div>
+        </div>
+        <div class="entry">
+          <h2 class="label entry__title">Ask about it</h2>
+          <div class="entry__body">
+            <p>Do you want to know more, or start a circle where you are?</p>
+            <a class="link" href="#contact">Contact us</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Not filled in yet: the four circles as empty outlines. -->
+    <svg class="fig rings" viewBox="0 0 800 800" aria-hidden="true" focusable="false">
+      <circle class="ring" cx="400" cy="400" r="400"/>
+      <circle class="ring" cx="400" cy="500" r="300"/>
+      <circle class="ring" cx="400" cy="600" r="200"/>
+      <circle class="ring" cx="400" cy="700" r="100"/>
+    </svg>
+  </section>
+
+  <!-- ================================= Gaia (hidden for now) ================================= -->
+  <section hidden class="view view--fig" id="gaia" data-title="Gaia — GenGaia" aria-labelledby="gaia-title">
     <div class="wrap">
       <h1 class="display" id="gaia-title" tabindex="-1">Gaia</h1>
       <p class="statement lead">A philosophy journal for research by young people.</p>
@@ -604,8 +706,8 @@
     </svg>
   </section>
 
-  <!-- ================================ Courses ================================ -->
-  <section class="view view--fig" id="courses" data-title="Courses — GenGaia" aria-labelledby="courses-title">
+  <!-- ================================ Courses (hidden for now) ================================ -->
+  <section hidden class="view view--fig" id="courses" data-title="Courses — GenGaia" aria-labelledby="courses-title">
     <div class="wrap">
       <h1 class="display" id="courses-title" tabindex="-1">Courses</h1>
       <p class="statement lead">Online courses you can take at your own pace.</p>
@@ -680,8 +782,8 @@
     </div>
   </section>
 
-  <!-- ============================== Side quests ============================== -->
-  <section class="view view--fig" id="side-quests" data-title="Side quests — GenGaia" aria-labelledby="side-quests-title">
+  <!-- ============================== Side quests (hidden for now) ============================== -->
+  <section hidden class="view view--fig" id="side-quests" data-title="Side quests — GenGaia" aria-labelledby="side-quests-title">
     <div class="wrap">
       <h1 class="display" id="side-quests-title" tabindex="-1">Side quests</h1>
       <p class="statement lead">Coming soon.</p>
@@ -794,8 +896,8 @@
       <!-- TODO for GenGaia: these three links go nowhere yet. In each line, replace href="#" with the real profile address
            and delete data-todo="social-url". Or delete the whole line. A link works as soon as its address is not "#". -->
       <li><a href="#" data-todo="social-url">Instagram</a></li>
-      <li><a href="#" data-todo="social-url">YouTube</a></li>
-      <li><a href="#" data-todo="social-url">LinkedIn</a></li>
+      <li hidden><a href="#" data-todo="social-url">YouTube</a></li>   <!-- hidden for now -->
+      <li hidden><a href="#" data-todo="social-url">LinkedIn</a></li>   <!-- hidden for now -->
     </ul>
   </div>
 </footer>
