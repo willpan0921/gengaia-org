@@ -23,7 +23,7 @@
   'use strict';
 
   /* The address of the Apps Script web app. It ends in /exec. Empty = use the reader's email app. */
-  var ENDPOINT = '';
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwUQ8eyWE7lCjCc1TfOAXaxoi3kzrNQe3kzfq3iT5SPu0amlni3FbGT0_Jw-9_h9Lw/exec';
 
   var ADDRESS = 'gengaia.org@gmail.com';
   var WAIT = 30000;                                    // give up after this many ms
@@ -144,7 +144,7 @@
       }).then(function (answer) {
         if (over) return;
         if (answer && answer.ok === true) {
-          form.reset(); end(answer.waits && words('waits') || words('done'));
+          form.reset(); end(kind === 'comment' && !answer.comment && words('waits') || words('done'));
           if (answer.comment && window.CustomEvent) form.dispatchEvent(new CustomEvent('arrived', { detail: answer.comment }));      // js/booklet.js shows it
           return;
         }
