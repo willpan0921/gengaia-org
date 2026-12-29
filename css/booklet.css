@@ -54,7 +54,7 @@
 .booklet__name { max-width: 9em; font: 700 var(--fs-display)/1.02 var(--font-head); letter-spacing: -0.025em; font-size: min(var(--fs-display), 3rem); text-wrap: balance; }
 .booklet__name span { display: block; text-wrap: balance; }
 .booklet__by { margin-top: 18px; font-weight: 600; }
-.booklet__page--cover.has-photo { overflow: hidden; border-color: #000; background: #000; }      /* the black sky of the photo goes on above it */
+.booklet__page--cover.has-photo { overflow: hidden; }
 .booklet__photo { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; }
 .has-photo .booklet__body { position: relative; }
 @media (min-width: 560px) { .booklet__book:not(.is-wide) .booklet__name { max-width: none; } }

@@ -87,7 +87,7 @@
       Array.prototype.forEach.call(book.querySelectorAll('.booklet__leaf'), function (x) { x.remove(); });
       pages = []; starts = [];
       const cover = page('cover');
-      if (note.cover) {                                // a photo at the foot of the cover, the title above it
+      if (note.cover) {                                // a photo across the lower part of the cover, the title above it
         const photo = make('img', 'booklet__photo'); photo.src = note.cover; photo.alt = '';
         cover.classList.add('has-photo'); cover.prepend(photo);
       } else rings(cover.body);
