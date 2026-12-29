@@ -47,13 +47,13 @@ The sign-up on the home page offers three choices. The mailing list is always ev
 
 Each list is a spreadsheet of its own in Google Drive, with one row for each person. Whoever wants both registers for each. Nobody is on a list twice.
 
-Until the steps below are done, a form opens the reader's own mail program with a message to gengaia.org@gmail.com already written. After them, a sign-up goes straight into the right spreadsheets (tab Sign-ups), and a question arrives as an email at gengaia.org@gmail.com (the tab Questions of **GenGaia mailing list** notes that it came).
+Until the steps below are done, a form opens the reader's own mail program with a message to gengaia.org@gmail.com already written. After them, a sign-up goes straight into the right spreadsheets (tab Sign-ups), and a question arrives as an email at gengaia.org@gmail.com.
 
 Set it up once. Do all of it signed in to the Google account that owns the spreadsheet, in a browser window where no other Google account is signed in. The script sends its emails as that account.
 
 1. Open the spreadsheet **GenGaia mailing list** in Google Drive. Click **Extensions**, then **Apps Script**.
 2. Click the name **Untitled project** at the top and call it **GenGaia forms**. Delete what is in the editor. Paste everything from `setup/forms-script.gs` of this repository. Click the save icon.
-3. At the top of the editor choose **setUp** and click **Run**. Click **Review permissions** and choose your account. Google says it hasn't verified this app: that is normal for your own script. Click **Advanced**, then **Go to GenGaia forms (unsafe)**. If there are boxes, tick **Select all**. Click **Continue** or **Allow**. The script finds the other two spreadsheets through the links on the tab **Lists**. A test email arrives at gengaia.org@gmail.com.
+3. At the top of the editor choose **setUp** and click **Run**. Click **Review permissions** and choose your account. Google says it hasn't verified this app: that is normal for your own script. Click **Advanced**, then **Go to GenGaia forms (unsafe)**. If there are boxes, tick **Select all**. Click **Continue** or **Allow**. The script finds the other spreadsheets (Circle, Incubator, Comments) through the links on the tab **Lists**. A test email arrives at gengaia.org@gmail.com.
 4. Click **Deploy**, **New deployment**. Click the gear next to **Select type** and choose **Web app**. Set **Execute as** to **Me** and **Who has access** to **Anyone**. Click **Deploy**.
 5. Copy the **Web app URL**. It ends in `/exec`. Open it in a private window: you should see `"ok":true` and `"ready":true`. If you see a Google sign-in page, **Who has access** is not set to **Anyone**.
 6. In `js/forms.js`, put that address between the quotes of the line `var ENDPOINT = '';` and commit.
@@ -75,7 +75,7 @@ To write to a whole list at once, each list has a Google Group. No program can m
 
 ### Comments
 
-Every note, session and project has a comment form. A comment is on the website as soon as it is sent. It is also a row on the tab **Comments** of the spreadsheet **GenGaia mailing list**, and an email says that it came (at most 15 emails a day). **To take a comment off the website**, take away the tick in the column **Show on the website**, or delete the row. A comment with a link, an email address, a phone number or a swear word is not shown: it waits without a tick until you tick it. Look at the comments often, and take off insults, advertising, last names, addresses, and anything private about a person.
+Every note, session and project has a comment form. A comment is on the website as soon as it is sent. It is also a row in the spreadsheet **GenGaia Comments**, and an email says that it came (at most 15 emails a day). **To take a comment off the website**, take away the tick in the column **Show on the website**, or delete the row. A comment with a link, an email address, a phone number or a swear word is not shown: it waits without a tick until you tick it. Look at the comments often, and take off insults, advertising, last names, addresses, and anything private about a person.
 
 "Cite this" needs no setting up. It is made from the title, the writer, the date and the number of the entry.
 
@@ -84,7 +84,7 @@ Every note, session and project has a comment form. A comment is on the website 
 - Keep the three spreadsheets private. Never share them by link. Anyone who can edit **GenGaia mailing list** can also edit the script, which sends email in GenGaia's name.
 - When a question is answered, delete its row and, when you no longer need it, its email.
 - Turn on 2-Step Verification for the Google account.
-- The forms are public, so junk can come in. The script stops at 100 sign-ups and 60 questions a day, and sends at most 20 emails a day; questions above that are kept on the tab Questions.
+- The forms are public, so junk can come in. The script stops at 100 sign-ups and 60 questions a day, and sends at most 20 emails a day; questions above that are refused, unless **GenGaia mailing list** has a tab **Questions** to keep them on.
 
 ## People on the globe
 

@@ -10,9 +10,9 @@
  *        register for both           ->  all three
  *      So the mailing list is always everyone: Circle + Incubator + those who only want the mailing list.
  *      Nobody is on a list twice.
- *   a question from the Contact page ->  one email to GenGaia, and one new row on the tab "Questions"
+ *   a question from the Contact page ->  one email to GenGaia. If this spreadsheet has a tab "Questions", also one new row there
  *                                        (the row keeps the question itself only if the email could not be sent)
- *   a comment on a note, a session or a project  ->  one new row on the tab "Comments", and one email to GenGaia
+ *   a comment on a note, a session or a project  ->  one new row in the spreadsheet GenGaia Comments, and one email to GenGaia
  *        It is on the website at once: its box in the column "Show on the website" is ticked for you.
  *        Take the tick away, or delete the row, and it is gone from the website.
  *        A comment with a link, an email address, a phone number or a swear word waits without a tick. Tick it to show it.
@@ -25,10 +25,10 @@
  */
 
 var TO = 'gengaia.org@gmail.com';   // where a question is sent
-var SIGNUPS = 'Sign-ups';           // the names of the two tabs. Row 1 of each tab holds the headings
-var QUESTIONS = 'Questions';
-var COMMENTS = 'Comments';
-var LISTS = 'Lists';                // which spreadsheet belongs to The Circle and which to The Incubator: name in A, link in B
+var SIGNUPS = 'Sign-ups';           // the names of the tabs. Row 1 of each tab holds the headings
+var QUESTIONS = 'Questions';        // this tab may be missing
+var COMMENTS = 'Comments';          // the tab in the spreadsheet GenGaia Comments
+var LISTS = 'Lists';                // which spreadsheet belongs to The Circle, The Incubator and the comments: name in A, link in B
 
 /* What the website sends as "list", and the lists it means besides the mailing list. */
 var REGISTERS = { mailing: [], circle: ['Circle'], incubator: ['Incubator'], both: ['Circle', 'Incubator'] };
@@ -69,7 +69,7 @@ function doGet(e) {
     try { return reply({ ok: true, comments: shown(String(on)) }); } catch (err) { console.error(String(err && err.message)); return reply({ ok: false, why: 'error' }); }
   }
   var ready = false;
-  try { tab(SIGNUPS); tab(QUESTIONS); tab(COMMENTS); REGISTERS.both.forEach(book); ready = true; } catch (err) { console.error(String(err && err.message)); }
+  try { tab(SIGNUPS); REGISTERS.both.forEach(book); commentsTab(); ready = true; } catch (err) { console.error(String(err && err.message)); }
   return reply({ ok: true, what: 'GenGaia forms', ready: ready });
 }
 
@@ -139,9 +139,11 @@ function question(form) {
   lock.waitLock(8000);
   try {
     if (!count('questions', MAX_QUESTIONS_A_DAY)) return { ok: false, why: 'full' };
-    sheet = tab(QUESTIONS);
-    sheet.appendRow([new Date(), text(name), text(email), text(message), 'no']);
-    row = sheet.getLastRow();
+    try { sheet = tab(QUESTIONS); } catch (err) { sheet = null; }        // no such tab: the email alone
+    if (sheet) {
+      sheet.appendRow([new Date(), text(name), text(email), text(message), 'no']);
+      row = sheet.getLastRow();
+    }
     if (count('mails', MAX_MAILS_A_DAY)) {
       MailApp.sendEmail({
         to: TO,
@@ -152,7 +154,7 @@ function question(form) {
       });
       sent = true;
       /* The email holds the question now, so the spreadsheet does not keep a second copy of it. */
-      sheet.getRange(row, 4, 1, 2).setValues([['(in the email)', 'yes']]);
+      if (sheet) sheet.getRange(row, 4, 1, 2).setValues([['(in the email)', 'yes']]);
     }
   } finally {
     lock.releaseLock();
@@ -180,7 +182,7 @@ function comment(form) {
   lock.waitLock(8000);
   try {
     if (!count('comments', MAX_COMMENTS_A_DAY)) return { ok: false, why: 'full' };
-    sheet = tab(COMMENTS);
+    sheet = commentsTab();
     sheet.appendRow([now, text(on), text(name), text(message), false]);
     box = sheet.getRange(sheet.getLastRow(), 5);
     box.insertCheckboxes();                           // a new box is always empty: the tick comes after it
@@ -189,7 +191,7 @@ function comment(form) {
       try {
         MailApp.sendEmail({ to: TO, name: 'GenGaia website', subject: 'New comment on ' + on,
           body: name + ' wrote under https://gengaia.org/#' + on + ':\n\n' + message + '\n\n' + (waits ? 'It is NOT on the website yet, because it has a link, an address, a number or a swear word in it. To show it, tick its box' : 'It is on the website now. To take it off, take away the tick in its box')
-            + ' on the tab "Comments" of the spreadsheet GenGaia mailing list.' });
+            + ' in the spreadsheet GenGaia Comments.' });
       } catch (err) { console.error(String(err && err.message)); }        // the comment is on the tab all the same
     }
   } finally {
@@ -201,7 +203,7 @@ function comment(form) {
 /** The comments of one entry whose box is ticked, the oldest first. Nothing else of the spreadsheet is ever given out. */
 function shown(on) {
   if (!ENTRY.test(on)) return [];
-  var sheet = tab(COMMENTS), last = sheet.getLastRow();
+  var sheet = commentsTab(), last = sheet.getLastRow();
   if (last < 2) return [];
   return sheet.getRange(2, 1, last - 1, 5).getValues().filter(function (row) {
     return row[4] === true && plain(row[1]) === on;
@@ -210,7 +212,8 @@ function shown(on) {
   });
 }
 
-function day(date) { return Utilities.formatDate(new Date(date), 'UTC', 'yyyy-MM-dd'); }
+/** The day of a comment, in California. */
+function day(date) { return Utilities.formatDate(new Date(date), 'America/Los_Angeles', 'yyyy-MM-dd'); }
 
 /** The tab with this name. A missing tab is an error: the form is refused and the website says so. */
 function tab(name) {
@@ -225,12 +228,25 @@ function tab(name) {
   return sheet;
 }
 
-/** The tab "Sign-ups" of the spreadsheet of The Circle or The Incubator. setUp noted which spreadsheet that is. */
-function book(name) {
-  var id = PropertiesService.getScriptProperties().getProperty('list ' + name);
-  var sheet = id ? SpreadsheetApp.openById(id).getSheetByName(SIGNUPS) : null;
+/** The tab "Sign-ups" of the spreadsheet of The Circle or The Incubator. */
+function book(name) { return other(name, SIGNUPS); }
+/** The tab "Comments" of the spreadsheet GenGaia Comments. */
+function commentsTab() { return other('Comments', COMMENTS); }
+
+/** A tab of another spreadsheet. Which one that is stands on the tab "Lists". It is noted, so that the tab is read only once. */
+function other(name, tabName) {
+  var store = PropertiesService.getScriptProperties(), id = store.getProperty('list ' + name), sheet;
+  if (!id) { noteLists(); id = store.getProperty('list ' + name); }
+  sheet = id ? SpreadsheetApp.openById(id).getSheetByName(tabName) : null;
   if (!sheet) throw new Error('The spreadsheet of "' + name + '" was not found. Look at the tab "' + LISTS + '", then run setUp again.');
   return sheet;
+}
+
+function noteLists() {
+  tab(LISTS).getDataRange().getValues().slice(1).forEach(function (row) {
+    var id = /\/d\/([\w-]+)/.exec(String(row[1]));
+    if (id) PropertiesService.getScriptProperties().setProperty('list ' + String(row[0]).trim(), id[1]);
+  });
 }
 
 /** Count one more of this kind today. False when today's limit is reached. Counts of earlier days are forgotten. */
@@ -273,16 +289,13 @@ function plain(value) {
 /**
  * Run this once, by hand (choose "setUp" at the top of the editor and press Run).
  * Google asks for permission to use the spreadsheet and to send email as you: allow all of it.
- * It notes which spreadsheets the three lists are in, checks that they open, and sends one test email to GenGaia.
+ * It notes which spreadsheets the lists and the comments are in, checks that they open, and sends one test email to GenGaia.
  * Run it again if a link on the tab "Lists" changes.
  */
 function setUp() {
   PropertiesService.getScriptProperties().setProperty('sheet', SpreadsheetApp.getActiveSpreadsheet().getId());
-  tab(SIGNUPS); tab(QUESTIONS); tab(COMMENTS);
-  tab(LISTS).getDataRange().getValues().slice(1).forEach(function (row) {
-    var id = /\/d\/([\w-]+)/.exec(String(row[1]));
-    if (id) PropertiesService.getScriptProperties().setProperty('list ' + String(row[0]).trim(), id[1]);
-  });
-  REGISTERS.both.forEach(book);
+  tab(SIGNUPS);
+  noteLists();
+  REGISTERS.both.forEach(book); commentsTab();
   MailApp.sendEmail({ to: TO, name: 'GenGaia website', subject: 'The website forms are set up', body: 'This is a test from the script behind the forms of the GenGaia website. Nothing else to do.' });
 }

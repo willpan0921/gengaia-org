@@ -84,6 +84,14 @@ html:not(.js) .view + .view { border-top: 1px solid var(--teal); }
 .about .entry__body > h4 { margin-block: 0; }
 .about .entry__body > .link + h4 { margin-top: 2em; }   /* the second branch */
 .about .entry__body > h4 + p { margin-top: 0.25em; }
+.about .recognition { max-width: none; }
+.recognition__one { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; justify-items: start; }
+.recognition__one img { display: block; width: 200px; height: auto; }
+.recognition__one :is(h4, p) { margin-block: 0; }
+.recognition__one h4 + p { margin-top: 0.25em; }
+.about .recognition > .recognition__one + .recognition__one { margin-top: 36px; }
+.about .recognition > .link { margin-top: 28px; }
+@media (min-width: 560px) { .recognition__one { grid-template-columns: 200px minmax(0, 1fr); column-gap: clamp(24px, 3vw, 40px); align-items: center; } }
 
 /* ---- The goals we support ---- */
 /* Six UN goals: the UN's picture, and its number and name beside it. */
