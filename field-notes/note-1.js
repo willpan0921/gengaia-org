@@ -15,7 +15,7 @@ window.NOTES.push({
     fr: 'La Terre, à moitié dans l’ombre, se lève au-dessus de la surface grise de la Lune dans un ciel noir.',
     ar: 'الأرض، نصفها في الظل، تشرق فوق سطح القمر الرمادي في سماء سوداء.'
   },
-  themes: { en: 'motto, philosophy of life, humanness, human nature, technology, AI, phones, new materialism, yin and yang, antipode, STEM, humanities, stoicism, Epictetus, Keynes, Plato, climate, environment, war, peace, humanistic systems, Gaia' },
+  themes: { en: 'motto, philosophy of life, humanness, human nature, technology, AI, phones, new materialism, yin and yang, Dao De Jing, Daoism, 万物, wanwu, antipode, STEM, humanities, stoicism, Epictetus, Keynes, Plato, climate, environment, war, peace, humanistic systems, Gaia' },
   title: {
     en: 'Live grounded, live balanced, live on',
     zh: '活得踏实，活得平衡，活下去',
@@ -64,6 +64,8 @@ It’s how I study the world too. I love new materialism, the philosophy that sa
 # Live balanced
 
 Yin and yang go back to the shady side and the sunny side of a hill. It’s one hill, and both sides are there at the same time. That’s how I see work and rest, and it’s how I see STEM and the humanities.
+
+The Dao De Jing says that 万物 (wànwù), the ten thousand things that make up the world, all carry yin, embrace yang, and reach harmony. That’s what I want to embrace, everything biotic and abiotic, living and nonliving, human and nonhuman.
 
 It’s also why I love the word antipode. Your antipode is the point on the exact opposite side of the Earth, and the word comes from the Greek for feet opposite. Picture somebody standing there right now, with the bottoms of their feet facing yours and the whole planet in between. Go straight down through the ground you’re standing on, and that’s who you’d meet.
 
