@@ -1,0 +1,62 @@
+/* ==========================================================================
+   GenGaia: js/notes-words.js
+   The words of the Field Notes page in five languages: English, Chinese, Spanish, French, Arabic.
+   The English description is not here: it is in index.html (search for "notes__intro").
+   The notes themselves are in js/notes.js.
+   ========================================================================== */
+window.NOTES_WORDS = {
+  en: {
+    title: 'Field Notes', search: 'Search title, place, or theme…', searchLabel: 'Search the field notes',
+    sort: 'Sort', newest: 'Newest first', oldest: 'Oldest first', az: 'A–Z by title', language: 'Language',
+    empty: 'The first note from the field will appear here.', none: 'No note matches your search.',
+    one: '1 note', many: '{n} notes', back: 'All field notes', by: 'By {name}'
+  },
+  zh: {
+    title: '田野笔记', search: '搜索标题、地点或主题…', searchLabel: '搜索田野笔记',
+    sort: '排序', newest: '最新在前', oldest: '最早在前', az: '按标题排序', language: '语言',
+    empty: '第一篇来自田野的笔记将会出现在这里。', none: '没有找到符合的笔记。',
+    one: '1 篇笔记', many: '{n} 篇笔记', back: '所有田野笔记', by: '作者：{name}',
+    intro: [
+      '《田野笔记》是由 GenGaia 创始人 William Pan 主编的专栏。它以哲学的视角，探讨人文系统如何与我们周围的世界相互交织：从科技与环境，到战争与和平、地缘政治和国际关系。',
+      '田野笔记，是人们停下脚步、留意周围时写下的文字：观察、测量、记录、反思。几乎从有文字开始，人们就在写这样的笔记。4500 多年前，埃及一位名叫梅勒（Merer）的工头，记下了他的队伍为大金字塔运送石料的行程。在巴比伦，书吏把星象、天气、河水和大麦的价格并排记录下来。在莱斯沃斯岛，哲学家亚里士多德研究一处潟湖中的生物，并写下他的发现。他们都以各自的方式，问着同一个问题：外面的世界里有什么？',
+      '今天，人们仍在这样追问。生物学家记录动物如何活动。考古学家画下从地里出土的东西。民族志学者写下一个社群如何生活。哲学家在想法溜走之前把它抓住。',
+      '在这里，“田野”就是广阔世界中的一切。这个专栏通过亲身实践和细致观察走进田野，记录正在发生的事，追问为什么，并分析它对我们如何在这个星球上共同生活意味着什么。每一篇，都是一则来自田野的笔记。'
+    ]
+  },
+  es: {
+    title: 'Notas de campo', search: 'Buscar por título, lugar o tema…', searchLabel: 'Buscar en las notas de campo',
+    sort: 'Ordenar', newest: 'Más recientes', oldest: 'Más antiguas', az: 'A–Z por título', language: 'Idioma',
+    empty: 'La primera nota de campo aparecerá aquí.', none: 'Ninguna nota coincide con tu búsqueda.',
+    one: '1 nota', many: '{n} notas', back: 'Todas las notas de campo', by: 'Por {name}',
+    intro: [
+      'Notas de campo es una columna editada por William Pan, fundador de GenGaia. Desde una mirada filosófica, explora cómo los sistemas humanísticos se entrelazan con el mundo que nos rodea, desde la tecnología y el medio ambiente hasta la guerra y la paz, la geopolítica y las relaciones internacionales.',
+      'Las notas de campo son lo que la gente escribe cuando se detiene y presta atención a su entorno, para observar, medir, registrar y reflexionar. Se escriben casi desde que existe la escritura. Hace más de 4500 años, un jefe de cuadrilla egipcio llamado Merer anotó los viajes de su equipo para transportar piedra destinada a la Gran Pirámide. En Babilonia, los escribas registraban las estrellas, el tiempo, el río y el precio de la cebada, todo junto. En la isla de Lesbos, el filósofo Aristóteles estudió las criaturas de una laguna y escribió lo que encontró. Cada uno a su manera, todos se hacían la misma pregunta: ¿qué hay ahí fuera, en el mundo?',
+      'Hoy la gente sigue haciéndosela. Una bióloga registra cómo se mueve un animal. Un arqueólogo dibuja lo que sale de la tierra. Una etnógrafa describe cómo vive una comunidad. Un filósofo atrapa un pensamiento antes de que se escape.',
+      'Aquí, el campo es todo lo que hay en el ancho mundo. La columna entra en él con trabajo práctico y observación atenta: documenta lo que ocurre, pregunta por qué y analiza qué significa para nuestra manera de vivir juntos en este planeta. Cada texto es una nota de campo.'
+    ]
+  },
+  fr: {
+    title: 'Notes de terrain', search: 'Chercher un titre, un lieu ou un thème…', searchLabel: 'Chercher dans les notes de terrain',
+    sort: 'Trier', newest: 'Plus récentes', oldest: 'Plus anciennes', az: 'A–Z par titre', language: 'Langue',
+    empty: 'La première note de terrain paraîtra ici.', none: 'Aucune note ne correspond à votre recherche.',
+    one: '1 note', many: '{n} notes', back: 'Toutes les notes de terrain', by: 'Par {name}',
+    intro: [
+      'Notes de terrain est une chronique dirigée par William Pan, à l’origine de GenGaia. À travers un regard philosophique, elle explore la façon dont les systèmes humanistes s’entremêlent au monde qui nous entoure, de la technologie et de l’environnement à la guerre et à la paix, à la géopolitique et aux relations internationales.',
+      'Les notes de terrain, c’est ce que l’on écrit quand on s’arrête pour prêter attention à ce qui nous entoure : observer, mesurer, consigner, réfléchir. On en écrit depuis presque aussi longtemps que l’écriture existe. Il y a plus de 4 500 ans, un chef d’équipe égyptien nommé Merer a consigné les voyages de ses hommes, qui transportaient de la pierre pour la Grande Pyramide. À Babylone, les scribes notaient côte à côte les étoiles, le temps, le fleuve et le prix de l’orge. Sur l’île de Lesbos, le philosophe Aristote a étudié les créatures d’une lagune et noté ce qu’il y trouvait. Chacun à sa manière, tous posaient la même question : qu’y a-t-il là, dehors, dans le monde ?',
+      'Aujourd’hui, on la pose encore. Une biologiste note comment un animal se déplace. Un archéologue dessine ce qui sort de terre. Une ethnographe décrit la vie d’une communauté. Un philosophe saisit une pensée avant qu’elle ne s’échappe.',
+      'Ici, le terrain, c’est tout ce qui existe dans le vaste monde. La chronique y entre par la pratique et l’observation attentive : elle documente ce qui se passe, demande pourquoi, et analyse ce que cela signifie pour notre façon de vivre ensemble sur cette planète. Chaque texte est une note de terrain.'
+    ]
+  },
+  ar: {
+    title: 'ملاحظات ميدانية', search: 'ابحث عن عنوان أو مكان أو موضوع…', searchLabel: 'البحث في الملاحظات الميدانية',
+    sort: 'الترتيب', newest: 'الأحدث أولاً', oldest: 'الأقدم أولاً', az: 'حسب العنوان', language: 'اللغة',
+    empty: 'ستظهر هنا أول ملاحظة من الميدان.', none: 'لا توجد ملاحظة تطابق بحثك.',
+    one: 'ملاحظة واحدة', many: 'عدد الملاحظات: {n}', back: 'كل الملاحظات الميدانية', by: 'بقلم {name}',
+    intro: [
+      '«ملاحظات ميدانية» زاوية يحرّرها ويليام بان (William Pan)، مؤسس GenGaia. ومن خلال نظرة فلسفية، تستكشف كيف تتشابك المنظومات الإنسانية مع العالم من حولنا، من التكنولوجيا والبيئة إلى الحرب والسلام والجغرافيا السياسية والعلاقات الدولية.',
+      'الملاحظات الميدانية هي ما يكتبه الناس حين يتوقفون وينتبهون إلى ما يحيط بهم، ليراقبوا ويقيسوا ويسجّلوا ويتأملوا. وقد كتبها الناس منذ أن عرفوا الكتابة تقريباً. فقبل أكثر من 4500 عام، دوّن رئيس فريق عمل مصري اسمه ميرر رحلات فريقه لنقل الحجارة إلى الهرم الأكبر. وفي بابل، سجّل الكتبة النجوم والطقس والنهر وسعر الشعير جنباً إلى جنب. وفي جزيرة ليسبوس، درس الفيلسوف أرسطو كائنات إحدى البحيرات الشاطئية وكتب ما وجده. كان كلٌّ منهم، بطريقته، يطرح السؤال نفسه: ماذا يوجد هناك في العالم؟',
+      'وما زال الناس يطرحونه اليوم. عالِم أحياء يسجّل كيف يتحرك حيوان. وعالِمة آثار ترسم ما يخرج من الأرض. وباحث إثنوغرافي يكتب كيف يعيش مجتمع ما. وفيلسوفة تلتقط فكرة قبل أن تفلت منها.',
+      'الميدان هنا هو كل ما في هذا العالم الواسع. تدخله هذه الزاوية بالعمل المباشر والملاحظة الدقيقة، فتوثّق ما يحدث، وتسأل لماذا، وتحلّل ما يعنيه ذلك لطريقة عيشنا معاً على هذا الكوكب. وكل مقالة هي ملاحظة من الميدان.'
+    ]
+  }
+};

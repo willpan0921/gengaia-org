@@ -15,6 +15,7 @@
      css/base.css      colors, type, the grid, the header, buttons, the night sky behind the globe, the circle drawings
      css/home.css      the home page: the intro, the curve under the globe, About, what we do, what we believe, join
      css/pages.css     the other pages, the calendar, the two forms, the footer
+     css/notes.css     Field Notes
      css/globe.css     the Gaia globe
      css/layers.css    the four circles of the logo and the point they share, on the right of the intro
      css/motion.css    the few things that move, and high-contrast mode
@@ -23,6 +24,7 @@
      js/calendar.js    Live classes: the calendar. Add classes at the top of that file.
      js/layers.js      the four circles of the logo and the point they share, on the right of the intro
      js/globe.js       the Gaia globe
+     js/notes.js       Field Notes: the notes are written at the top of this file. js/notes-words.js has the page in five languages.
      brand/            the logo
      fonts/            the two typefaces, with their licenses
 
@@ -43,7 +45,7 @@
     var id = '';
     try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { /* a broken hash means home */ }
     /* Every other address (#about, #join, #network ...) is a place on home. */
-    var view = views.indexOf(id) > -1 ? id : 'home';
+    var view = views.indexOf(id) > -1 ? id : /^note-\d+$/.test(id) ? 'field-notes' : 'home';   // #note-1 is a note on Field Notes
     root.className += ' js';
     root.setAttribute('data-view', view);
   })();
@@ -51,18 +53,19 @@
 
 <!-- The two typefaces are in fonts/, with their licenses. The @font-face rules are at the top of css/base.css. -->
 
-<!-- Styles: six files. Later files build on earlier ones, so keep this order. -->
+<!-- Styles: seven files. Later files build on earlier ones, so keep this order. -->
 <!-- Browsers keep copies of the style files and of the script files below. When you publish a change to one of
      them, add ?v=2 after its name here (css/base.css?v=2, next time ?v=3), so that no reader gets the new page
      with an old copy of a file. -->
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/home.css?v=7">
 <link rel="stylesheet" href="css/pages.css?v=5">
+<link rel="stylesheet" href="css/notes.css">
 <link rel="stylesheet" href="css/globe.css">
 <link rel="stylesheet" href="css/layers.css?v=2">
 <link rel="stylesheet" href="css/motion.css">
 
-<!-- Scripts: five files that do not call each other. "defer" runs them in this order, once the page has been read. -->
+<!-- Scripts: seven files. "defer" runs them in this order, once the page has been read. -->
 <!-- blocking="render" asks the browser to draw nothing until these files have run, so the page is not seen
      half set up (without it a browser can show the page once before the calendar and the current tab are in place).
      A browser that does not know blocking="render" draws as it did before.
@@ -73,6 +76,8 @@
 <script defer src="js/layers.js" blocking="render"></script>
 <script defer src="js/globe.js?v=2" blocking="render"></script>
 <script defer src="js/forms.js"></script>
+<script defer src="js/notes-words.js" blocking="render"></script>
+<script defer src="js/notes.js" blocking="render"></script>
 </head>
 
 <body>
@@ -631,40 +636,53 @@
   </section>
 
   <!-- ============================== Field Notes ============================== -->
-  <section class="view view--fig" id="field-notes" data-title="Field Notes — GenGaia" aria-labelledby="field-notes-title">
-    <div class="wrap">
-      <h1 class="display" id="field-notes-title" tabindex="-1">Field Notes</h1>
-      <p class="statement lead">A column of poems and thoughts.</p>
-
-      <div class="entries entries--rows">
-        <div class="entry">
-          <h2 class="label entry__title">Who writes it</h2>
-          <div class="entry__body"><p>Our founder, William Pan, writes it. Other people can write for it too.</p></div>
-        </div>
-        <div class="entry">
-          <h2 class="label entry__title">Who it is for</h2>
-          <div class="entry__body"><p>Everyone who takes part in the GenGaia program.</p></div>
-        </div>
-        <div class="entry">
-          <h2 class="label entry__title">What is here now</h2>
-          <div class="entry__body"><p>Nothing yet. The first notes will appear on this page.</p></div>
-        </div>
-        <div class="entry">
-          <h2 class="label entry__title">Write for it</h2>
-          <div class="entry__body">
-            <p>Do you have a poem or a thought to share? <span class="whole">We would like to read it.</span></p>
-            <a class="link" href="mailto:gengaia.org@gmail.com?subject=For%20Field%20Notes">Email your poem or thought</a>
+  <!-- The title and the description, then the list. The notes are added at the top of js/notes.js, which also
+       draws the list. The other four languages are in js/notes-words.js. -->
+  <section class="view" id="field-notes" data-title="Field Notes — GenGaia" aria-labelledby="field-notes-title">
+    <div class="wrap notes">
+      <div class="notes__index">
+        <div class="notes__head">
+          <h1 class="display" id="field-notes-title" tabindex="-1">Field Notes</h1>
+          <div class="notes__intro">
+            <p>Field Notes is a column edited by William Pan, the founder of GenGaia. Through a philosophical lens, it explores how humanistic systems entangle with the world around us, from technology and the environment to war and peace, geopolitics, and international relations.</p>
+            <p>Field notes are what people write when they stop and pay attention to their surroundings, to observe, measure, record, and reflect. People have kept them for almost as long as they’ve had writing. More than 4,500 years ago, an Egyptian crew leader named Merer logged his team’s trips hauling stone for the Great Pyramid. In Babylon, scribes recorded the stars, the weather, the river, and the price of barley side by side. On the island of Lesbos, the philosopher Aristotle studied the creatures of a lagoon and wrote down what he found. In their own ways, they were all asking the same question. What is out there in the world?</p>
+            <p>Today, people are still asking it. A biologist logs how an animal moves. An archaeologist sketches what comes out of the ground. An ethnographer writes down how a community lives. A philosopher catches a thought before it slips away.</p>
+            <p>Here, the field is everything out there in the broad world. The column steps into it through hands-on work and close observation, documenting what is happening, asking why, and analyzing what it means for how we live together on this planet. Each piece is one note from the field.</p>
           </div>
         </div>
+        <div class="notes__tools" hidden>
+          <form class="notes__search" role="search"><input id="notes-search" type="search" autocomplete="off" aria-label="Search the field notes"></form>
+          <div class="notes__sort" role="group" aria-labelledby="notes-sort">
+            <span id="notes-sort" data-word="sort">Sort</span>
+            <button type="button" data-order="newest" data-word="newest" aria-pressed="true">Newest first</button>
+            <button type="button" data-order="oldest" data-word="oldest" aria-pressed="false">Oldest first</button>
+            <button type="button" data-order="az" data-word="az" aria-pressed="false">A–Z by title</button>
+          </div>
+          <div class="notes__langs" role="group" aria-label="Language" dir="ltr">
+            <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+            <button type="button" data-lang="zh" lang="zh" aria-label="中文">中</button>
+            <button type="button" data-lang="es" lang="es" aria-label="Español">ES</button>
+            <button type="button" data-lang="fr" lang="fr" aria-label="Français">FR</button>
+            <button type="button" data-lang="ar" lang="ar" aria-label="العربية">ع</button>
+          </div>
+        </div>
+        <p class="notes__status" role="status">The first note from the field will appear here.</p>
+        <ul class="notes__list" role="list" hidden></ul>
       </div>
+      <!-- One note at a time stands here. -->
+      <div class="notes__reader" hidden>
+        <div class="notes__bar"><a class="link" href="#field-notes" data-word="back">All field notes</a></div>
+      </div>
+      <!-- The drawing in the list for a note without a picture. -->
+      <template id="notes-rings">
+        <svg viewBox="0 0 800 800" aria-hidden="true" focusable="false">
+          <circle class="disc disc--planet" cx="400" cy="400" r="400"/>
+          <circle class="disc disc--world" cx="400" cy="500" r="300"/>
+          <circle class="disc disc--community" cx="400" cy="600" r="200"/>
+          <circle class="disc disc--self" cx="400" cy="700" r="100"/>
+        </svg>
+      </template>
     </div>
-    <!-- Not filled in yet: the four circles as empty outlines. -->
-    <svg class="fig rings" viewBox="0 0 800 800" aria-hidden="true" focusable="false">
-      <circle class="ring" cx="400" cy="400" r="400"/>
-      <circle class="ring" cx="400" cy="500" r="300"/>
-      <circle class="ring" cx="400" cy="600" r="200"/>
-      <circle class="ring" cx="400" cy="700" r="100"/>
-    </svg>
   </section>
 
   <!-- =============================== Incubator =============================== -->

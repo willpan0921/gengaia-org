@@ -1,0 +1,88 @@
+/* ==========================================================================
+   GenGaia: css/notes.css
+   Field Notes: the title and the description, the search, the order and the languages,
+   the list of notes, and the page of one note. Built by js/notes.js.
+   Start and end (not left and right) are used here, because Arabic runs from right to left.
+   ========================================================================== */
+.notes { min-height: 60vh; }
+.notes:lang(zh) { --font-head: "Gabarito", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif; --font-body: "Figtree", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif; }
+.notes:lang(ar) { --font-head: "Gabarito", "Geeza Pro", "Segoe UI", "Noto Sans Arabic", sans-serif; --font-body: "Figtree", "Geeza Pro", "Segoe UI", "Noto Sans Arabic", sans-serif; }
+.notes:is(:lang(zh), :lang(ar)) { font-family: var(--font-body); }
+.notes:lang(ar) :is(.display, .title, .statement) { letter-spacing: 0; line-height: 1.3; margin-inline: 0; }   /* Arabic letters are joined: no tighter spacing */
+.notes:lang(zh) :is(.display, .title, .statement) { letter-spacing: 0; line-height: 1.15; }
+
+/* The title on the first line, the description beside it. */
+.notes__head { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
+.notes__intro p + p { margin-top: 0.85em; }
+.notes__intro p:first-child { font-weight: 600; }
+
+/* The tools: search, order, languages. Square, like the buttons of the site. */
+.notes__tools { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: clamp(48px, 5.4vw, 80px); padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+.notes__search { flex: 1 1 300px; min-width: 0; }
+.notes__search input {
+  display: block; width: 100%; min-height: 48px; margin: 0; padding: 8px 16px;
+  border: 1.5px solid var(--teal); border-radius: 0; background: var(--white); color: var(--teal);
+  font: 400 var(--fs-body)/1.4 var(--font-body); -webkit-appearance: none; appearance: none;
+}
+.notes__search input::placeholder { color: var(--teal); opacity: 0.72; }
+.notes__sort, .notes__langs { display: flex; flex-wrap: wrap; align-items: center; }
+.notes__sort > span { margin-inline-end: 14px; font: 600 var(--fs-small)/1.3 var(--font-body); }
+.notes :is(.notes__sort, .notes__langs) button {
+  min-width: 44px; min-height: 44px; margin: 0; margin-inline-end: -1.5px; padding: 6px 14px;
+  border: 1.5px solid var(--teal); border-radius: 0; background: var(--white); color: var(--teal);
+  font: 400 var(--fs-small)/1.2 var(--font-body); cursor: pointer;
+}
+.notes__langs button { padding-inline: 8px; }
+.notes :is(.notes__sort, .notes__langs) button:last-child { margin-inline-end: 0; }
+@media (max-width: 479.98px) {   /* a phone: the word Sort stands above its three buttons */
+  .notes__sort > span { flex: 0 0 100%; margin-bottom: 8px; }
+  .notes .notes__sort button { padding-inline: 9px; }
+}
+.notes :is(.notes__sort, .notes__langs) button[aria-pressed="true"] { background: var(--teal); color: var(--cream); font-weight: 600; }
+.notes :is(.notes__sort, .notes__langs) button:focus-visible { position: relative; z-index: 1; }
+@media (hover: hover) { .notes :is(.notes__sort, .notes__langs) button:hover:not([aria-pressed="true"]) { text-decoration: underline; text-underline-offset: 0.25em; } }
+
+/* The list. */
+.notes__status { margin-top: clamp(40px, 5vw, 72px); font: 400 var(--fs-large)/1.22 var(--font-body); letter-spacing: -0.018em; }
+.notes:is(:lang(zh), :lang(ar)) .notes__status { letter-spacing: 0; }
+.notes__status.is-quiet { margin-top: 20px; font: 400 var(--fs-small)/1.4 var(--font-body); letter-spacing: 0; }
+.note { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 18px; padding-block: 32px; border-bottom: 1px solid var(--line); }
+.note__picture { overflow: hidden; background: var(--cream); aspect-ratio: 5 / 3; }
+.note__picture img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.note__picture svg { display: block; width: 100%; height: 100%; padding: 12%; overflow: visible; }
+.note__meta { display: flex; flex-wrap: wrap; gap: 2px 18px; font: 400 var(--fs-small)/1.45 var(--font-body); }
+.note__meta strong { font-weight: 600; }
+.note__number { direction: ltr; unicode-bidi: isolate; }
+/* In the Arabic list, a title or a summary that is only in English still stands on the right. */
+.notes[dir="rtl"] :is(.note-page__title, .note-page__summary)[dir="ltr"], .notes[dir="rtl"] .note [dir="ltr"] { text-align: right; }
+.note__title { margin-top: 10px; }
+.note__title a { text-decoration-color: transparent; text-decoration-thickness: max(2px, 0.045em); }
+.note__title a::after { content: ""; position: absolute; inset: 0; }   /* the whole row is the link */
+.note__title a:focus-visible { outline: none; }
+.note__title a:focus-visible::after { outline: 3px solid var(--teal); outline-offset: 2px; }
+@media (hover: hover) { .note:hover .note__title a { text-decoration-color: currentColor; } }
+.note__summary { margin-top: 10px; max-width: 34em; }
+
+/* One note. */
+.notes__bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.note-page { padding-top: clamp(36px, 4.4vw, 64px); scroll-margin-top: 100vh; }   /* a note opens at the very top of the page */
+.note-page__title { margin-top: 18px; overflow-wrap: break-word; }
+.note-page__summary { max-width: 22em; margin-top: clamp(20px, 2.4vw, 32px); }
+.note-page__by { margin-top: 20px; font-weight: 600; }
+.note-page .note__picture { margin-top: clamp(32px, 4vw, 56px); aspect-ratio: auto; }
+.note-page .note__picture img { height: auto; }
+.note-page__text { max-width: 34em; margin-top: clamp(32px, 4vw, 56px); }
+.note-page__text > * + * { margin-top: 0.95em; }
+.note-page__text > h2 { margin-top: 1.9em; }
+
+@media (min-width: 700px) {
+  .note { grid-template-columns: clamp(200px, 22vw, 288px) minmax(0, 1fr); column-gap: clamp(24px, 3vw, 40px); align-items: start; }
+  .note__places { margin-left: auto; }
+  .notes[dir="rtl"] .note__places { margin-left: 0; margin-right: auto; }
+}
+@media (min-width: 900px) {
+  .notes__head { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  .notes__head > h1 { grid-column: 1 / span 5; }
+  .notes__intro { grid-column: 6 / -1; }
+  .note-page__text { margin-inline-start: calc((100% + var(--gutter)) * 5 / 12); }
+}
