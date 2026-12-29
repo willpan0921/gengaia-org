@@ -24,6 +24,7 @@ window.NOTES.push({
     ar: 'عِش متجذّرًا، عِش متوازنًا، وواصل العيش'
   },
   by: 'William Pan',
+  under: true,
   credit: {
     en: 'Photo: [Earthrise](https://images.nasa.gov/details/as08-14-2383), taken from Apollo 8 on December 24, 1968. NASA.',
     zh: '图片：[《地出》](https://images.nasa.gov/details/as08-14-2383)，1968年12月24日摄于阿波罗8号。NASA。',

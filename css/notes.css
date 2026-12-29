@@ -159,5 +159,7 @@ ol.points { list-style: decimal; }
   .part { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
   .part__title { grid-column: 1 / span 5; }
   .part__body { grid-column: 6 / -1; }
+  .is-under :is(.part__title, .part__body) { grid-column: 1 / -1; }      /* the text under its heading, across the page */
+  .is-under .part__body { line-height: 1.7; }
   .part__body--first.has-voices { margin-inline-start: calc((100% + var(--gutter)) * 5 / 12); }
 }

@@ -17,6 +17,7 @@
      booklet   a small book in place of the text, for a set of poems for example. See field-notes/note-2.js.
      A long note may have a file of its own, like field-notes/note-2.js, circle/session-1.js or incubator/project-1.js. Name that file in index.html, above js/notes.js.
      listImage a picture that stands only in the list, not at the top of the page (wide, 5:3)
+     under     true: in a text with large headings, the text stands under each heading and not beside it
      credit    who made that picture, at the foot of the page: { en: 'Photo: [the name](https://...)' }
      text      leave an empty line between two paragraphs. A line that starts with ## is a small heading, with # a large one.
                **bold**   *slanted*   [the words of a link](https://...)
@@ -245,6 +246,7 @@ window.PROJECTS = (window.PROJECTS || []).concat([
         const text = make('div', 'note-page__text'), source = n.text && (n.text[lang] || n.text.en) || '';
         if (n.text && !n.text[lang] && lang !== 'en') { text.lang = 'en'; text.dir = 'ltr'; }
         write(text, source);
+        text.classList.toggle('is-under', !!n.under);
         if (source) el.appendChild(text);
         articles[i].parts.forEach(function (p) { p.words(words[lang], lang); });
         if (n.credit) { articles[i].credit.textContent = ''; inline(articles[i].credit, n.credit[lang] || n.credit.en); }
