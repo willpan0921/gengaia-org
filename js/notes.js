@@ -17,6 +17,7 @@
      booklet   a small book in place of the text, for a set of poems for example. See field-notes/note-2.js.
      A long note may have a file of its own, like field-notes/note-2.js or incubator/project-1.js. Name that file in index.html, above js/notes.js.
      listImage a picture that stands only in the list, not at the top of the page (wide, 5:3)
+     credit    who made that picture, at the foot of the page: { en: 'Photo: [the name](https://...)' }
      text      leave an empty line between two paragraphs. A line that starts with ## is a small heading, with # a large one.
                **bold**   *slanted*   [the words of a link](https://...)
                A line that starts with "- " is a point in a list, with "1. " a point with a number.
@@ -209,6 +210,7 @@ window.PROJECTS = (window.PROJECTS || []).concat([
       const P = window.GENGAIA_PARTS, series = WORDS.series[kind];
       el.parts = !P ? [] : (n.booklet ? [P.booklet(n)] : []).concat(P.cite(n, el.id, series), P.comments(n, el.id, series));
       el.parts.forEach(function (p) { el.appendChild(p.el); });
+      if (n.credit) { el.credit = make('p', 'note-page__credit'); el.appendChild(el.credit); }
       reader.appendChild(el);
       return el;
     });
@@ -225,6 +227,7 @@ window.PROJECTS = (window.PROJECTS || []).concat([
         write(text, source);
         if (source) el.appendChild(text);
         articles[i].parts.forEach(function (p) { p.words(words[lang], lang); });
+        if (n.credit) { articles[i].credit.textContent = ''; inline(articles[i].credit, n.credit[lang] || n.credit.en); }
       });
     }
 

@@ -49,7 +49,13 @@
 .booklet__page--cover .booklet__body { display: flex; flex-direction: column; align-items: flex-start; }
 .booklet__page--cover svg { width: min(70%, 260px); height: auto; margin: 8% 0 auto; overflow: visible; }
 .booklet__name { max-width: 9em; font: 700 var(--fs-display)/1.02 var(--font-head); letter-spacing: -0.025em; font-size: min(var(--fs-display), 3rem); text-wrap: balance; }
+.booklet__name span { display: block; text-wrap: balance; }
 .booklet__by { margin-top: 18px; font-weight: 600; }
+.booklet__page--cover.has-photo { overflow: hidden; border-color: #000; background: #000; }      /* the black sky of the photo goes on above it */
+.booklet__photo { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; }
+.has-photo .booklet__body { position: relative; }
+@media (min-width: 560px) { .booklet__book:not(.is-wide) .booklet__photo { bottom: -36px; } .booklet__book:not(.is-wide) .booklet__name { max-width: none; } }
+@media (min-width: 1200px) { .is-wide .booklet__photo { bottom: -48px; } }
 .booklet__page--end .booklet__body { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 .booklet__page--end svg { width: 88px; height: auto; margin-bottom: 14px; overflow: visible; }
 

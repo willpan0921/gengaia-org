@@ -9,16 +9,18 @@ window.NOTES = window.NOTES || [];
 window.NOTES.push({
   number: 2,
   date: '2026-12-28',
+  listImage: 'field-notes/earthrise.jpg',
+  cover: 'field-notes/earthrise-cover.jpg',
   places: { en: 'Los Angeles · Dongbei', zh: '洛杉矶 · 东北', es: 'Los Ángeles · Dongbei', fr: 'Los Angeles · Dongbei', ar: 'لوس أنجلوس · دونغبي' },
   themes: { en: 'poems, poetry, life, climate, heat, justice, technology, identity, language, family, memory' },
   title: {
-    en: 'Sole to Sole: A Collection of Poems',
-    zh: '脚底相对：诗集',
-    es: 'Planta con planta: una colección de poemas',
-    fr: 'Plante contre plante : un recueil de poèmes',
-    ar: 'قدماً لقدم: مجموعة قصائد'
+    en: 'The Good Life & The Just World: A Collection of Poems',
+    zh: '美好生活与公正世界：诗集',
+    es: 'La buena vida y el mundo justo: una colección de poemas',
+    fr: 'La vie bonne et le monde juste : un recueil de poèmes',
+    ar: 'الحياة الطيبة والعالم العادل: مجموعة قصائد'
   },
-  apa: 'Sole to sole: A collection of poems',
+  apa: 'The good life & the just world: A collection of poems',
   summary: {
     en: 'A series of nine poems about life and the world around us, by GenGaia’s founder, William Pan. They go from a hot house in Los Angeles to a ship on the Indian Ocean and a jar of cabbage under the snow of Dongbei, and ask how closely we are all connected.',
     zh: 'GenGaia 创始人 William Pan 的九首诗，写生活，也写我们周围的世界。从洛杉矶一间闷热的屋子，到印度洋上的一艘船，再到东北雪下的一坛酸菜，这些诗在问：我们彼此之间究竟有多近？（诗为英文。）',
@@ -27,6 +29,13 @@ window.NOTES.push({
     ar: 'تسع قصائد عن الحياة والعالم من حولنا، بقلم مؤسس GenGaia ويليام بان (William Pan). تنتقل من بيت حار في لوس أنجلوس إلى سفينة في المحيط الهندي وجرّة ملفوف تحت ثلوج دونغبي، وتسأل: إلى أي حد نحن مترابطون؟ (القصائد بالإنجليزية.)'
   },
   by: 'William Pan',
+  credit: {
+    en: 'Photo: [Earthrise](https://images.nasa.gov/details/as08-14-2383), taken from Apollo 8 on December 24, 1968. NASA.',
+    zh: '图片：[《地出》](https://images.nasa.gov/details/as08-14-2383)，1968年12月24日摄于阿波罗8号。NASA。',
+    es: 'Foto: [“Salida de la Tierra” (Earthrise)](https://images.nasa.gov/details/as08-14-2383), tomada desde el Apolo 8 el 24 de diciembre de 1968. NASA.',
+    fr: 'Photo : [« Lever de Terre » (Earthrise)](https://images.nasa.gov/details/as08-14-2383), prise depuis Apollo 8 le 24 décembre 1968. NASA.',
+    ar: 'الصورة: [«شروق الأرض» (Earthrise)](https://images.nasa.gov/details/as08-14-2383)، التُقطت من أبولو 8 في 24 ديسمبر 1968. NASA.'
+  },
   booklet: [
 { title: 'Standard Certificate of Death (Rev. 1939)',
   epigraph: `*"Highly deed restricted and protected from racial hazards."* — Home Owners' Loan Corporation, Area Description Form (Los Angeles A1), 1939`,

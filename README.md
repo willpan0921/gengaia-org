@@ -15,7 +15,7 @@ Click **Code**, then **Download ZIP**. Unzip it and open `index.html` in a brows
 | The words on any page | `index.html` |
 | People and places on the globe | the list in `index.html` that starts with `gaia-places`. Search for `To add a person` to see how. |
 | Field Notes: add a note | `NOTES` at the top of `js/notes.js`. An example is there. Pictures go in a folder `field-notes`. |
-| Field Notes No 002, the poems | `field-notes/note-2.js`. Any note can be a small book like it: give it `booklet` in place of `text`. |
+| Field Notes No 002, the poems | `field-notes/note-2.js`. Any note can be a small book like it: give it `booklet` in place of `text`. Its photos: `field-notes/earthrise.jpg` (the list) and `field-notes/earthrise-cover.jpg` (NASA). |
 | Circle: add a session | `SESSIONS`, at the same place, in the same way |
 | Incubator: add a project to the Gaia Repository | `PROJECTS`, at the same place, in the same way |
 | Gaia Repository No 001, Cool Roofs | `incubator/project-1.js`. Its pictures are in `incubator/cool-roofs/`. |

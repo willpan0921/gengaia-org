@@ -8,7 +8,7 @@ window.PROJECTS = window.PROJECTS || [];
 window.PROJECTS.push({
   number: 1,
   date: '2026-12-28',
-  listImage: 'incubator/cool-roofs/list.jpg',
+  listImage: 'incubator/cool-roofs/white-roof.jpg',
   places: { en: 'Pasadena, California', zh: '加利福尼亚州帕萨迪纳', es: 'Pasadena, California', fr: 'Pasadena, Californie', ar: 'باسادينا، كاليفورنيا' },
   themes: { en: 'cool roofs, white roofs, heat, urban heat, climate, inequality, energy, cities, policy, Harvard, Stanford, Shenzhen, United Nations, UN, ECOSOC Youth Forum, Learning Planet, SDG 10, SDG 11, SDG 13' },
   title: {
@@ -27,6 +27,13 @@ window.PROJECTS.push({
     ar: 'مشروع Cool Roofs Advocacy هو أول مشروع لـ GenGaia عن الحر وعن الناس الذين عليهم أن يعيشوا معه. ندعو إلى أسطح بيضاء وعاكسة في الأحياء الأشد حراً، بدءاً من باسادينا في كاليفورنيا. منذ عام 2025 انتقلت الفكرة من قمة في هارفارد إلى مقر الأمم المتحدة، ثم عادت إلى موطنها، إلى عضو في مجلس مدينة باسادينا. وفي الطريق سألنا أشخاصاً حول العالم كيف يشعرون بالحر حيث يعيشون. (النص بالإنجليزية.)'
   },
   by: 'William Pan',
+  credit: {
+    en: 'Photo in the list: [White roof in Bermuda](https://commons.wikimedia.org/wiki/File:Bermuda_roof.jpg), by Acroterion, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), cropped.',
+    zh: '列表图片：[百慕大的白色屋顶](https://commons.wikimedia.org/wiki/File:Bermuda_roof.jpg)，Acroterion 摄， [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)，经裁剪。',
+    es: 'Foto de la lista: [Techo blanco en Bermudas](https://commons.wikimedia.org/wiki/File:Bermuda_roof.jpg), de Acroterion, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), recortada.',
+    fr: 'Photo de la liste : [Toit blanc aux Bermudes](https://commons.wikimedia.org/wiki/File:Bermuda_roof.jpg), par Acroterion, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), recadrée.',
+    ar: 'صورة القائمة: [سقف أبيض في برمودا](https://commons.wikimedia.org/wiki/File:Bermuda_roof.jpg)، بعدسة Acroterion، [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)، مقصوصة.'
+  },
   text: { en: `
 # What is this?
 

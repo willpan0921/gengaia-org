@@ -87,8 +87,13 @@
       Array.prototype.forEach.call(book.querySelectorAll('.booklet__leaf'), function (x) { x.remove(); });
       pages = []; starts = [];
       const cover = page('cover');
-      rings(cover.body);
-      cover.body.append(make('p', 'booklet__name', title), make('p', 'booklet__by', note.by || ''));
+      if (note.cover) {                                // a photo at the foot of the cover, the title above it
+        const photo = make('img', 'booklet__photo'); photo.src = note.cover; photo.alt = '';
+        cover.classList.add('has-photo'); cover.prepend(photo);
+      } else rings(cover.body);
+      const name = make('p', 'booklet__name');         // what comes after a colon begins a new line
+      title.split(/(?<=: )/).forEach(function (t) { name.appendChild(make('span', '', t)); });
+      cover.body.append(name, make('p', 'booklet__by', note.by || ''));
       cover.addEventListener('click', function () { turn(1); });
       pages.push(cover);
       const contents = page('contents'), heading = make('h2', 'booklet__heading'), list = make('ol', 'booklet__list');
@@ -247,7 +252,7 @@
       APA: (who.length ? stop(and(who.map(short), '&', true)) + '(' + d[0] + ', ' + month + ' ' + d[2] + '). *' + (note.apa || title) + '* (' + series + ' No. ' + note.number + '). GenGaia. '
         : 'GenGaia. (' + d[0] + ', ' + month + ' ' + d[2] + '). *' + (note.apa || title) + '* (' + series + ' No. ' + note.number + '). ') + url,
       Chicago: stop(and(listed, 'and', true)) + quote + ' *' + series + '*, no. ' + note.number + '. GenGaia, ' + month + ' ' + d[2] + ', ' + d[0] + '. ' + url + '.',
-      BibTeX: '@misc{gengaia-' + address + ',\n  author = {' + (who.map(back).join(' and ') || '{GenGaia}') + '},\n  title = {{' + title + '}},\n  howpublished = {' + series + ', no. ' + note.number + ', GenGaia},\n  year = {' + d[0] + '},\n  month = ' + month.slice(0, 3).toLowerCase() + ',\n  url = {' + url + '}\n}'
+      BibTeX: '@misc{gengaia-' + address + ',\n  author = {' + (who.map(back).join(' and ') || '{GenGaia}') + '},\n  title = {{' + title.replace(/&/g, '\\&') + '}},\n  howpublished = {' + series + ', no. ' + note.number + ', GenGaia},\n  year = {' + d[0] + '},\n  month = ' + month.slice(0, 3).toLowerCase() + ',\n  url = {' + url + '}\n}'
     };
   }
   function cite(note, address, series) {
