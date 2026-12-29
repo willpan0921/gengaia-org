@@ -184,11 +184,16 @@
     // A partner is an organization: it has a dot, but it is not counted as a person.
     function isPerson(p) { return p.type !== 'partner'; }
 
-    // The two numbers, wherever the page shows them, are counted from the list. Nobody has to keep them right by hand.
+    // The numbers, wherever the page shows them, are counted from the list. Nobody has to keep them right by hand.
     Array.prototype.forEach.call(document.querySelectorAll('[data-count]'), function (el) {
       var what = el.getAttribute('data-count');
       if (what === 'places') el.textContent = String(places.length);
       else if (what === 'people') el.textContent = String(people.filter(isPerson).length);
+      else if (what === 'partners') {
+        var partners = people.length - people.filter(isPerson).length, word = el.parentNode.querySelector('[data-many]');
+        el.textContent = String(partners);
+        if (word) word.textContent = word.getAttribute(partners === 1 ? 'data-one' : 'data-many');
+      }
     });
 
     // The words for each kind of person come from the legend, so they are written once, in the HTML.

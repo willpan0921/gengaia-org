@@ -85,11 +85,11 @@
   text-wrap: balance;
 }
 
-/* ---- 11.3 The two numbers --------------------------------------------------- */
-/* Side by side above the dial. From 1024px they stand to the left and right of it (11.9). */
+/* ---- 11.3 The three numbers ------------------------------------------------- */
+/* Side by side above the dial: countries, people, partners. From 1024px countries and partners stand to the left of it, people to the right (11.9). */
 .gaia .gaia-counts {
   grid-row: 3;
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter);
+  display: grid; grid-template-columns: repeat(3, minmax(min-content, 1fr)); column-gap: 8px;
   width: 100%; max-width: 30em; margin-top: clamp(36px, 5vw, 64px);
 }
 .gaia .gaia-count {
@@ -97,6 +97,8 @@
   font-size: var(--fs-body); line-height: 1.3;
   text-wrap: balance;
 }
+.gaia .gaia-pair { display: contents; }
+.gaia .gaia-pair > :last-child { order: 1; }
 .gaia .gaia-count b {
   display: block; margin-bottom: 10px;
   font: 700 var(--fs-hero, var(--fs-display))/0.86 var(--font-head);   /* the size of the home headline (css/home.css) */
@@ -303,8 +305,8 @@
 }
 
 /* ---- 11.9 From 1024px: the numbers beside the dial, the card over it --------- */
-/* Three columns: a number, the dial, a number. Only while the script runs: without it there is no
-   dial, and the two numbers stay side by side as above. */
+/* Three columns: two numbers, the dial, a number. Only while the script runs: without it there is no
+   dial, and the numbers stay side by side as above. */
 @media (min-width: 1024px) {
   .gaia.gaia-on {
     --gaia-g: clamp(420px, min(54vw, 100vh - 190px), 760px);
@@ -315,9 +317,10 @@
   }
   .gaia.gaia-on > * { grid-column: 1 / -1; }
   .gaia.gaia-on .gaia-counts { display: contents; }
-  .gaia.gaia-on .gaia-count { grid-row: 3; align-self: start; margin-top: calc(var(--gaia-top) + 0.13 * var(--gaia-g)); }
-  .gaia.gaia-on .gaia-count:first-child { grid-column: 1; justify-self: end; align-items: flex-end; text-align: right; }
-  .gaia.gaia-on .gaia-count:last-child { grid-column: 3; justify-self: start; align-items: flex-start; text-align: left; }
+  .gaia.gaia-on .gaia-counts > * { grid-row: 3; align-self: start; margin-top: calc(var(--gaia-top) + 0.13 * var(--gaia-g)); }
+  .gaia.gaia-on .gaia-pair { grid-column: 1; justify-self: end; display: grid; row-gap: clamp(28px, 3vw, 44px); }
+  .gaia.gaia-on .gaia-pair .gaia-count { align-items: flex-end; text-align: right; }
+  .gaia.gaia-on .gaia-counts > .gaia-count { grid-column: 3; justify-self: start; align-items: flex-start; text-align: left; }
   .gaia.gaia-on .gaia-stage { grid-row: 3; grid-column: 2; margin-top: var(--gaia-top); }
   /* Under the dial: the legend, then the two buttons, then the hint. (The dial with the legend and the
      buttons is about as tall as a laptop's window: the hint can wait below.) */
