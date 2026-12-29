@@ -79,12 +79,26 @@
 .rows__title { margin-top: clamp(64px, 7.4vw, 104px); }
 .view .rows { row-gap: 0; margin-top: clamp(24px, 2.8vw, 40px); border-bottom: 1px solid var(--line); }
 .view .rows > .entry { row-gap: 4px; padding-block: 20px 22px; align-items: baseline; }
-.rows .entry__body { text-wrap: pretty; }
+.rows .entry__body { max-width: none; text-wrap: pretty; }
 .rows--steps { counter-reset: step; }
 .rows--steps .entry__title { display: grid; grid-template-columns: 1.7em minmax(0, 1fr); counter-increment: step; }
 .rows--steps .entry__title::before { content: counter(step); }
 .rows--steps .entry__body { padding-left: calc(1.7 * var(--fs-body)); }   /* on a phone the text stands under the name of the step, not under its number */
 @media (min-width: 900px) { .rows--steps .entry__body { padding-left: 0; } }
+/* The steps have no lines between them. */
+.view .rows--steps { border-bottom: 0; }
+.view .rows--steps > .entry { border-top: 0; padding-block: 12px; }
+.view .rows--steps > .entry::before { display: none; }
+
+/* Spread: the heading on the left line, the text in columns 6 to 12, so a section fills the width of the page. */
+.spread { row-gap: clamp(56px, 6.4vw, 96px); }
+.spread .entry__body { max-width: none; }
+.spread .entry__body > p { text-wrap: pretty; }
+@media (min-width: 900px) {
+  .spread > .entry { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: baseline; }
+  .spread > .entry > .entry__title { grid-column: 1 / span 5; }
+  .spread > .entry > .entry__body { grid-column: 6 / -1; }
+}
 .rows + .entries { margin-top: clamp(56px, 7.4vw, 104px); }
 @media (min-width: 1024px) { .view--fig .wrap > .entries.rows { max-width: none; } }
 
