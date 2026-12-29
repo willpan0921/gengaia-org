@@ -26,7 +26,7 @@
      brand/            the logo
      fonts/            the two typefaces, with their licenses
 
-     HIDDEN FOR NOW (not deleted): the pages Gaia (the journal), Courses and Side quests, and the footer links to
+     HIDDEN FOR NOW (not deleted): the pages Gaia (the journal), Courses, Live classes and Side quests, and the footer links to
      YouTube and LinkedIn. Search for "hidden for now". To bring a page back, take the word hidden out of its tab,
      its row under "What we do" and its <section>, and add its id to "views" in the script below.
      ========================================================================== -->
@@ -38,7 +38,7 @@
 <script>
   (function () {
     var root = document.documentElement;
-    var views = ['home', 'field-notes', 'incubator', 'thought-circle', 'live', 'contact'];
+    var views = ['home', 'field-notes', 'incubator', 'thought-circle', 'contact'];
     var id = '';
     try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { /* a broken hash means home */ }
     /* Every other address (#about, #join, #network ...) is a place on home. */
@@ -90,7 +90,7 @@
         <li hidden><a href="#courses">Courses</a></li>   <!-- hidden for now -->
         <li><a href="#incubator">Incubator</a></li>
         <li><a href="#thought-circle">Thought Circle</a></li>
-        <li><a href="#live">Live classes</a></li>
+        <li hidden><a href="#live">Live classes</a></li>   <!-- hidden for now -->
         <li hidden><a href="#side-quests">Side quests</a></li>   <!-- hidden for now -->
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -453,7 +453,7 @@
       <div class="wrap">
         <div class="head head--stack">
           <h2 class="display" id="work-title">What we do</h2>
-          <p class="statement">We write and we teach.</p>
+          <p class="statement">We write, and we think together.</p>
         </div>
         <ul class="entries entries--ruled">
           <li class="entry">
@@ -476,7 +476,7 @@
             <h3 class="title entry__title"><a href="#thought-circle">Thought Circle</a></h3>
             <p class="entry__body">A small group that talks about one big question at a time.</p>
           </li>
-          <li class="entry">
+          <li class="entry" hidden>   <!-- hidden for now -->
             <h3 class="title entry__title"><a href="#live">Live classes</a></h3>
             <p class="entry__body">Sessions at set times, with a calendar of the ones we are going to offer.</p>
           </li>
@@ -739,8 +739,8 @@
     </svg>
   </section>
 
-  <!-- ============================== Live classes ============================== -->
-  <section class="view" id="live" data-title="Live classes — GenGaia" aria-labelledby="live-title">
+  <!-- ============================== Live classes (hidden for now) ============================== -->
+  <section hidden class="view" id="live" data-title="Live classes — GenGaia" aria-labelledby="live-title">
     <div class="wrap">
       <h1 class="display" id="live-title" tabindex="-1">Live classes</h1>
       <p class="statement lead">Sessions at set times. The calendar shows the ones we are going to offer.</p>
