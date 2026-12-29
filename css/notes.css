@@ -17,7 +17,8 @@
 .notes__intro p:first-child { font-weight: 600; }
 
 /* A list at the foot of a page: it begins under a line across the page. */
-.catalogue { min-height: 0; margin-top: clamp(72px, 8vw, 120px); padding-top: clamp(56px, 6.4vw, 96px); border-top: 1.5px solid var(--teal); }
+.catalogue { min-height: 0; }
+.catalogue, .register { margin-top: clamp(72px, 8vw, 120px); padding-top: clamp(56px, 6.4vw, 96px); border-top: 1.5px solid var(--teal); }   /* Register (Circle and Incubator) stands under the same line */
 .catalogue .notes__intro p:first-child { font-weight: 400; }
 .catalogue .notes__tools { margin-top: clamp(36px, 4vw, 56px); }
 

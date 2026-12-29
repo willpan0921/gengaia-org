@@ -33,18 +33,17 @@ Before your first change, turn on **Keep my email addresses private** (your pict
 
 ## The two forms
 
-The site has two forms: the **sign-up** (home page, "Join the mailing list") and **Have questions?** (Contact).
+The site has two kinds of form: the **sign-up** (home page, "Join the mailing list", and **Register** on the Circle and Incubator pages) and **Have questions?** (Contact).
 
-The sign-up offers four choices. The mailing list is always everyone:
+The sign-up on the home page offers three choices. The mailing list is always everyone:
 
 | The person chooses | GenGaia Circle | GenGaia Incubator | GenGaia mailing list |
 |---|---|---|---|
 | Only the mailing list | | | yes |
 | Register for The Circle | yes | | yes |
 | Register for The Incubator | | yes | yes |
-| Register for both | yes | yes | yes |
 
-Each list is a spreadsheet of its own in Google Drive, with one row for each person. Nobody is on a list twice.
+Each list is a spreadsheet of its own in Google Drive, with one row for each person. Whoever wants both registers for each. Nobody is on a list twice.
 
 Until the steps below are done, a form opens the reader's own mail program with a message to gengaia.org@gmail.com already written. After them, a sign-up goes straight into the right spreadsheets (tab Sign-ups), and a question arrives as an email at gengaia.org@gmail.com (the tab Questions of **GenGaia mailing list** notes that it came).
 
@@ -56,7 +55,7 @@ Set it up once. Do all of it signed in to the Google account that owns the sprea
 4. Click **Deploy**, **New deployment**. Click the gear next to **Select type** and choose **Web app**. Set **Execute as** to **Me** and **Who has access** to **Anyone**. Click **Deploy**.
 5. Copy the **Web app URL**. It ends in `/exec`. Open it in a private window: you should see `"ok":true` and `"ready":true`. If you see a Google sign-in page, **Who has access** is not set to **Anyone**.
 6. In `js/forms.js`, put that address between the quotes of the line `var ENDPOINT = '';` and commit.
-7. On the website, register once for both and ask one question, on a phone too. Look for the new row in all three spreadsheets and for the email. Then delete the test rows.
+7. On the website, register once for The Circle and once for The Incubator, and ask one question, on a phone too. Look for the new row in all three spreadsheets and for the email. Then delete the test rows.
 
 To change the script later: paste the new text, then **Deploy**, **Manage deployments**, the pencil, **Version: New version**, **Deploy**. The address stays the same. Never click **New deployment** a second time: that makes a new address and the website would still send to the old one.
 

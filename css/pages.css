@@ -51,9 +51,12 @@
 #about, #who, #mission, #branches, #goals, #circles, #story, #impact, #partners, #layers { scroll-margin-top: 24px; }
 
 .lead { margin-top: clamp(12px, 1.4vw, 20px); }
-/* Circle and Incubator: the title on the left, and at the top right the button that leads to the list at the foot of the page. */
+/* Circle and Incubator: the title on the left, and at the top right the buttons that lead to Register and to the list, at the foot of the page. */
 .page-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px var(--gutter); justify-items: start; }
 .page-head .lead { max-width: none; }
+.page-head__links { display: flex; flex-direction: column; align-items: stretch; gap: 12px; }
+@media (min-width: 1024px) { .page-head__links { flex-direction: row; } }
+.register .join__note { margin-top: 20px; }
 @media (max-width: 479.98px) { .page-head .btn { padding-inline: 20px; } }   /* a phone: the button keeps to one line */
 @media (min-width: 768px) { .page-head { grid-template-columns: minmax(0, 1fr) auto; align-items: start; } }
 .view :is(.lead, .page-head) + .entries { margin-top: clamp(56px, 7.4vw, 104px); }

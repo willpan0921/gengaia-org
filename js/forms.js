@@ -1,6 +1,7 @@
 /* ==========================================================================
    GenGaia: js/forms.js
-   The two forms of the site: the sign-up (home page: the mailing list, The Circle, The Incubator) and
+   The forms of the site: the sign-up (home page: the mailing list, The Circle, The Incubator),
+   Register at the foot of the Circle and Incubator pages (the same sign-up, for that one), and
    "Have questions?" (Contact).
 
    How a form is sent
@@ -157,7 +158,7 @@
 
     // Open the reader's email app with the message written and addressed. The reader sends it.
     function mail(data) {
-      var chosen = form.querySelector('input[type="radio"]:checked');
+      var chosen = form.querySelector('input[name="list"]:checked, input[name="list"][type="hidden"]');
       function said(key) { return (chosen || form).getAttribute(key); }          // the words of the choice, or of the form where there is none
       var start = 'mailto:' + ADDRESS + '?subject=' + encodeURIComponent(said('data-subject') || 'GenGaia') + '&body=';
       var lines = [], facts = [], link, href;

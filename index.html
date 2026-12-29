@@ -20,7 +20,7 @@
      css/layers.css    the four circles of the logo and the point they share, on the right of the intro
      css/motion.css    the few things that move, and high-contrast mode
      js/site.js        moving between pages, the phone menu, the Copy button
-     js/forms.js       the two forms: the mailing list (home) and "Have questions?" (Contact). Where they are sent is at the top of that file.
+     js/forms.js       the forms: the sign-up (home), Register (Circle and Incubator) and "Have questions?" (Contact). Where they are sent is at the top of that file.
      js/calendar.js    Live classes: the calendar. Add classes at the top of that file.
      js/layers.js      the four circles of the logo and the point they share, on the right of the intro
      js/globe.js       the Gaia globe
@@ -46,7 +46,7 @@
     try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { /* a broken hash means home */ }
     /* Every other address (#about, #join, #network ...) is a place on home. */
     var view = views.indexOf(id) > -1 ? id : /^note-\d+$/.test(id) ? 'field-notes' :            // #note-1 is a note on Field Notes
-      /^(sessions|session-\d+)$/.test(id) ? 'circle' : /^(repository|project-\d+)$/.test(id) ? 'incubator' : 'home';
+      /^(circle-register|sessions|session-\d+)$/.test(id) ? 'circle' : /^(incubator-register|repository|project-\d+)$/.test(id) ? 'incubator' : 'home';
     root.className += ' js';
     root.setAttribute('data-view', view);
   })();
@@ -60,8 +60,8 @@
      with an old copy of a file. -->
 <link rel="stylesheet" href="css/base.css?v=2">
 <link rel="stylesheet" href="css/home.css?v=9">
-<link rel="stylesheet" href="css/pages.css?v=8">
-<link rel="stylesheet" href="css/notes.css?v=2">
+<link rel="stylesheet" href="css/pages.css?v=9">
+<link rel="stylesheet" href="css/notes.css?v=3">
 <link rel="stylesheet" href="css/globe.css">
 <link rel="stylesheet" href="css/layers.css?v=2">
 <link rel="stylesheet" href="css/motion.css">
@@ -76,7 +76,7 @@
 <script defer src="js/calendar.js" blocking="render"></script>
 <script defer src="js/layers.js" blocking="render"></script>
 <script defer src="js/globe.js?v=2" blocking="render"></script>
-<script defer src="js/forms.js?v=2"></script>
+<script defer src="js/forms.js?v=3"></script>
 <script defer src="js/notes-words.js?v=2" blocking="render"></script>
 <script defer src="js/notes.js?v=2" blocking="render"></script>
 </head>
@@ -611,8 +611,6 @@
                        data-subject="Register for The Circle" data-body="I would like to register for The Circle. Please add me to the mailing list too."> Register for The Circle</label>
                 <label class="choice"><input type="radio" name="list" value="incubator" data-named data-word="Joining" data-say="The Incubator"
                        data-subject="Register for The Incubator" data-body="I would like to register for The Incubator. Please add me to the mailing list too."> Register for The Incubator</label>
-                <label class="choice"><input type="radio" name="list" value="both" data-named data-word="Joining" data-say="The Circle and The Incubator"
-                       data-subject="Register for The Circle and The Incubator" data-body="I would like to register for The Circle and The Incubator. Please add me to the mailing list too."> Register for both</label>
               </fieldset>
               <p class="field">
                 <label for="signup-email">Your email</label>
@@ -702,7 +700,10 @@
           <h1 class="display" id="incubator-title" tabindex="-1">Incubator</h1>
           <p class="statement lead">For students in grades 9-12.</p>
         </div>
-        <a class="btn" href="#repository">Check out the Gaia Repository!</a>
+        <div class="page-head__links">
+          <a class="btn" href="#incubator-register">Register</a>
+          <a class="btn" href="#repository">Check out the Gaia Repository!</a>
+        </div>
       </div>
 
       <div class="entries spread">
@@ -786,6 +787,44 @@
         </div>
       </div>
 
+      <!-- Register: under a line. js/forms.js sends the form. The hidden field "list" says what it is for; whoever registers is put on the mailing list too. -->
+      <section class="register" id="incubator-register" aria-labelledby="incubator-register-title">
+        <div class="entries spread">
+          <div class="entry">
+            <h2 class="display entry__title" id="incubator-register-title" tabindex="-1">Register</h2>
+            <div class="entry__body">
+              <p>Would you like to join The Incubator? Leave your first name and email, and we will write to&nbsp;you.</p>
+              <form class="form js-only" id="incubator-signup" data-form="signup" novalidate>
+                <p class="field">
+                  <label for="incubator-name">First name</label>
+                  <input id="incubator-name" name="name" type="text" dir="auto" autocomplete="given-name" maxlength="80" required data-word="First name" data-missing="Please write your first name.">
+                </p>
+                <p class="field">
+                  <label for="incubator-email">Your email</label>
+                  <input id="incubator-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="200" required
+                         data-word="Email" data-missing="Please write your email address." data-wrong="Please check your email address.">
+                </p>
+                <!-- Not for people: what the form is for, and a field that only a program fills in. -->
+                <p class="visually-hidden" aria-hidden="true">
+                  <input type="hidden" name="list" value="incubator" data-word="Joining" data-say="The Incubator"
+                         data-subject="Register for The Incubator" data-body="I would like to register for The Incubator. Please add me to the mailing list too.">
+                  <label for="incubator-trap">Leave this field empty</label>
+                  <input id="incubator-trap" name="gg-leave-empty" type="text" tabindex="-1" autocomplete="off" data-trap data-1p-ignore data-lpignore="true" data-bwignore>
+                </p>
+                <button class="btn" type="submit">Register</button>
+                <p class="form__status" role="status"
+                   data-sending="Sending."
+                   data-done="Thank you. We have your registration."
+                   data-failed="That did not work. Please try again, or write to gengaia.org@gmail.com."
+                   data-mail="Your email app should open now, with a message ready. Press send there to register. If nothing opens, write to gengaia.org@gmail.com."></p>
+              </form>
+              <p class="js-none">To register, write to <a href="mailto:gengaia.org@gmail.com?subject=Register%20for%20The%20Incubator">gengaia.org@gmail.com</a>.</p>
+              <p class="join__note">Everyone who registers is on the GenGaia mailing list too. We use your email address and first name only to write to you about what you join. If you are under 18, ask a parent or guardian first. To leave, write to <span class="whole">gengaia.org@gmail.com</span> at any time.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- Gaia Repository: under a line, a list like the one on Field Notes. Its entries are added at the top of js/notes.js,
            which also puts the search, the order and the languages in front of it. -->
       <section class="notes catalogue" id="repository" aria-labelledby="repository-title">
@@ -820,7 +859,10 @@
           <h1 class="display" id="circle-title" tabindex="-1">Circle</h1>
           <p class="statement lead">For students in grades K-8.</p>
         </div>
-        <a class="btn" href="#sessions">Check out our sessions</a>
+        <div class="page-head__links">
+          <a class="btn" href="#circle-register">Register</a>
+          <a class="btn" href="#sessions">Check out our sessions</a>
+        </div>
       </div>
 
       <div class="entries spread">
@@ -887,6 +929,44 @@
           </div>
         </div>
       </div>
+
+      <!-- Register: under a line. js/forms.js sends the form. The hidden field "list" says what it is for; whoever registers is put on the mailing list too. -->
+      <section class="register" id="circle-register" aria-labelledby="circle-register-title">
+        <div class="entries spread">
+          <div class="entry">
+            <h2 class="display entry__title" id="circle-register-title" tabindex="-1">Register</h2>
+            <div class="entry__body">
+              <p>Would you like to join The Circle? Leave your first name and email, and we will write to&nbsp;you.</p>
+              <form class="form js-only" id="circle-signup" data-form="signup" novalidate>
+                <p class="field">
+                  <label for="circle-name">First name</label>
+                  <input id="circle-name" name="name" type="text" dir="auto" autocomplete="given-name" maxlength="80" required data-word="First name" data-missing="Please write your first name.">
+                </p>
+                <p class="field">
+                  <label for="circle-email">Your email</label>
+                  <input id="circle-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="200" required
+                         data-word="Email" data-missing="Please write your email address." data-wrong="Please check your email address.">
+                </p>
+                <!-- Not for people: what the form is for, and a field that only a program fills in. -->
+                <p class="visually-hidden" aria-hidden="true">
+                  <input type="hidden" name="list" value="circle" data-word="Joining" data-say="The Circle"
+                         data-subject="Register for The Circle" data-body="I would like to register for The Circle. Please add me to the mailing list too.">
+                  <label for="circle-trap">Leave this field empty</label>
+                  <input id="circle-trap" name="gg-leave-empty" type="text" tabindex="-1" autocomplete="off" data-trap data-1p-ignore data-lpignore="true" data-bwignore>
+                </p>
+                <button class="btn" type="submit">Register</button>
+                <p class="form__status" role="status"
+                   data-sending="Sending."
+                   data-done="Thank you. We have your registration."
+                   data-failed="That did not work. Please try again, or write to gengaia.org@gmail.com."
+                   data-mail="Your email app should open now, with a message ready. Press send there to register. If nothing opens, write to gengaia.org@gmail.com."></p>
+              </form>
+              <p class="js-none">To register, write to <a href="mailto:gengaia.org@gmail.com?subject=Register%20for%20The%20Circle">gengaia.org@gmail.com</a>.</p>
+              <p class="join__note">Everyone who registers is on the GenGaia mailing list too. We use your email address and first name only to write to you about what you join. If you are under 18, ask a parent or guardian first. To leave, write to <span class="whole">gengaia.org@gmail.com</span> at any time.</p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <!-- Our sessions: under a line, a list like the one on Field Notes. Its entries are added at the top of js/notes.js,
            which also puts the search, the order and the languages in front of it. -->
