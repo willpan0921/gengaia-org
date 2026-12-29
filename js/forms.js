@@ -23,7 +23,7 @@
   'use strict';
 
   /* The address of the Apps Script web app. It ends in /exec. Empty = use the reader's email app. */
-  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbyGqRaFSn0sY5_6WI8B9JuvSjtGHisT5otDDB6XwR2I_Ngi-VObvtamWeugNquu7Zgz/exec';
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwx81dhZNV7QympBKuKq7S-Oc4Nr4Hr2JaoGfYk3J8AeeqWXoggTNJ1mVt81jvOMnfP/exec';
 
   var ADDRESS = 'gengaia.org@gmail.com';
   var WAIT = 30000;                                    // give up after this many ms
