@@ -39,7 +39,7 @@
 <script>
   (function () {
     var root = document.documentElement;
-    var views = ['home', 'field-notes', 'incubator', 'thought-circle', 'contact'];
+    var views = ['home', 'field-notes', 'incubator', 'circle', 'contact'];
     var id = '';
     try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { /* a broken hash means home */ }
     /* Every other address (#about, #join, #network ...) is a place on home. */
@@ -56,7 +56,7 @@
      them, add ?v=2 after its name here (css/base.css?v=2, next time ?v=3), so that no reader gets the new page
      with an old copy of a file. -->
 <link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/home.css?v=4">
+<link rel="stylesheet" href="css/home.css?v=5">
 <link rel="stylesheet" href="css/pages.css?v=3">
 <link rel="stylesheet" href="css/globe.css">
 <link rel="stylesheet" href="css/layers.css">
@@ -90,7 +90,7 @@
         <li hidden><a href="#gaia">Gaia</a></li>   <!-- hidden for now -->
         <li hidden><a href="#courses">Courses</a></li>   <!-- hidden for now -->
         <li><a href="#incubator">Incubator</a></li>
-        <li><a href="#thought-circle">Thought Circle</a></li>
+        <li><a href="#circle">Circle</a></li>
         <li hidden><a href="#live">Live classes</a></li>   <!-- hidden for now -->
         <li hidden><a href="#side-quests">Side quests</a></li>   <!-- hidden for now -->
         <li><a href="#contact">Contact</a></li>
@@ -407,7 +407,7 @@
             <div class="entry__body">
               <h4 class="label">The Circle (Grades K-8)</h4>
               <p>The Circle is a guided discussion group where younger students explore big questions and current events together to learn and develop curiosity about the world around them. They might ask “Who are we?” or “What is the meaning of life?” Along the way, they learn to think for themselves, listen to each other, and see the bigger picture of the world around&nbsp;them.</p>
-              <a class="link" href="#thought-circle">More about The Circle</a>
+              <a class="link" href="#circle">More about The Circle</a>
               <h4 class="label">The Incubator (Grades 9-12)</h4>
               <p>The Incubator is a free online program that works like a startup incubator for passion projects. Students bring a team or get matched with peers around the world. Mentors guide them on both the subject and the process, from finding a research question to contacting professors to registering a club. Students finish with something real, like a research paper, a club, or a community&nbsp;project.</p>
               <a class="link" href="#incubator">More about The Incubator</a>
@@ -458,7 +458,7 @@
             <h3 class="title entry__title">Our partners</h3>
             <div class="entry__body">
               <p>Partnership for Success, in Los Angeles. We are piloting a Philosophy Circle program&nbsp;there.</p>
-              <a class="link" href="#thought-circle">See Thought Circle</a>
+              <a class="link" href="#circle">See The Circle</a>
             </div>
           </div>
           <div hidden class="entry">
@@ -536,7 +536,7 @@
             <p class="entry__body">Where we will display the research and passion projects of our students.</p>
           </li>
           <li class="entry">
-            <h3 class="title entry__title"><a href="#thought-circle">Thought Circle</a></h3>
+            <h3 class="title entry__title"><a href="#circle">Circle</a></h3>
             <p class="entry__body">A small group that talks about one big question at a time.</p>
           </li>
           <li class="entry" hidden>   <!-- hidden for now -->
@@ -548,7 +548,7 @@
             <p class="entry__body">Coming soon, and that is all we can say for now.</p>
           </li>
         </ul>
-        <p class="work__join">Want to take part? <a href="#join">Join the mailing list</a>, or <a href="mailto:gengaia.org@gmail.com?subject=Register%20for%20Thought%20Circle&amp;body=I%20would%20like%20to%20register%20for%20Thought%20Circle.">register for Thought Circle</a>.</p>
+        <p class="work__join">Want to take part? <a href="#join">Join the mailing list</a>, or <a href="mailto:gengaia.org@gmail.com?subject=Register%20for%20The%20Circle&amp;body=I%20would%20like%20to%20register%20for%20The%20Circle.">register for The Circle</a>.</p>
       </div>
     </section>
 
@@ -704,10 +704,10 @@
     </svg>
   </section>
 
-  <!-- ============================= Thought Circle ============================= -->
-  <section class="view view--fig" id="thought-circle" data-title="Thought Circle — GenGaia" aria-labelledby="thought-circle-title">
+  <!-- ============================= Circle ============================= -->
+  <section class="view view--fig" id="circle" data-title="Circle — GenGaia" aria-labelledby="circle-title">
     <div class="wrap">
-      <h1 class="display" id="thought-circle-title" tabindex="-1">Thought Circle</h1>
+      <h1 class="display" id="circle-title" tabindex="-1">Circle</h1>
       <p class="statement lead">A small group that talks about one big question at a time.</p>
 
       <div class="entries entries--rows">
@@ -739,7 +739,7 @@
           <h2 class="label entry__title">Register</h2>
           <div class="entry__body">
             <p>Would you like to join a circle? Send us an email to register. If you are under 16, ask a parent or guardian first.</p>
-            <a class="link" href="mailto:gengaia.org@gmail.com?subject=Register%20for%20Thought%20Circle&amp;body=I%20would%20like%20to%20register%20for%20Thought%20Circle.">Register by email</a>
+            <a class="link" href="mailto:gengaia.org@gmail.com?subject=Register%20for%20The%20Circle&amp;body=I%20would%20like%20to%20register%20for%20The%20Circle.">Register by email</a>
           </div>
         </div>
         <div class="entry">

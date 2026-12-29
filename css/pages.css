@@ -1,6 +1,6 @@
 /* ==========================================================================
    GenGaia: css/pages.css
-   The other pages (Field Notes, Incubator, Thought Circle, Live classes, Contact, and the hidden ones),
+   The other pages (Field Notes, Incubator, Circle, Live classes, Contact, and the hidden ones),
    the calendar on Live classes, and the footer.
    The calendar is built by js/calendar.js: the classes .day and .has-session come from there.
 
@@ -54,7 +54,7 @@
 .view .lead + .entries { margin-top: clamp(56px, 7.4vw, 104px); }
 
 /* A view with a figure in its right columns. Views whose pages are still to be filled (Field Notes, Incubator,
-   Thought Circle) show the four circles as empty outlines. Contact is open, and shows them filled. */
+   Circle) show the four circles as empty outlines. Contact is open, and shows them filled. */
 .view--fig { position: relative; overflow-x: clip; }
 /* Safari 15 and older do not know overflow: clip, and the large circles would make the page scroll sideways.
    There, hide the overflow instead. */
