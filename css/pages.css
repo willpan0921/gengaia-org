@@ -75,6 +75,19 @@
   }
 }
 
+/* Circle and Incubator: a list in ruled rows across the page (the topics, the numbered steps). */
+.rows__title { margin-top: clamp(64px, 7.4vw, 104px); }
+.view .rows { row-gap: 0; margin-top: clamp(24px, 2.8vw, 40px); border-bottom: 1px solid var(--line); }
+.view .rows > .entry { row-gap: 4px; padding-block: 20px 22px; align-items: baseline; }
+.rows .entry__body { text-wrap: pretty; }
+.rows--steps { counter-reset: step; }
+.rows--steps .entry__title { display: grid; grid-template-columns: 1.7em minmax(0, 1fr); counter-increment: step; }
+.rows--steps .entry__title::before { content: counter(step); }
+.rows--steps .entry__body { padding-left: calc(1.7 * var(--fs-body)); }   /* on a phone the text stands under the name of the step, not under its number */
+@media (min-width: 900px) { .rows--steps .entry__body { padding-left: 0; } }
+.rows + .entries { margin-top: clamp(56px, 7.4vw, 104px); }
+@media (min-width: 1024px) { .view--fig .wrap > .entries.rows { max-width: none; } }
+
 /* Contact */
 .contact__mail { margin-top: clamp(32px, 4.4vw, 64px); }
 .contact__mail + .entries { margin-top: clamp(56px, 7.4vw, 104px); }
