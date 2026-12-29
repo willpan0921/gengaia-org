@@ -109,6 +109,8 @@ html:not(.js) .view + .view { border-top: 1px solid var(--teal); }
 /* In these rows the arrow says "a way in", so the underline waits for the mouse. */
 .work .entry__title a { text-decoration-color: transparent; }
 .work .entry__title a::after { content: ""; position: absolute; inset: 0 -12px; }   /* the whole row is the link, and a little of the margin on each side */
+.work__join { margin-top: clamp(28px, 3vw, 44px); font-weight: 600; }   /* under the rows: the two ways to take part */
+@media (min-width: 900px) { .work__join { margin-left: calc((100% + var(--gutter)) * 5 / 12); } }   /* on column 6, like the text of the rows */
 .work .entry__title a:focus-visible { outline: none; }
 .work .entry__title a { scroll-margin: 28px 0 164px; }   /* the keyboard brings the whole row into the window, with its ring */
 .work .entry__title a:focus-visible::after { outline: 3px solid var(--teal); outline-offset: 2px; }   /* the focus ring goes around the whole row */
