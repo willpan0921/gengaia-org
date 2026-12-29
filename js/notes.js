@@ -209,7 +209,9 @@ window.PROJECTS = (window.PROJECTS || []).concat([
       /* These stay while the language changes: an open page of the book, or a comment that is being written, is kept. */
       const P = window.GENGAIA_PARTS, series = WORDS.series[kind];
       el.parts = !P ? [] : (n.booklet ? [P.booklet(n)] : []).concat(P.cite(n, el.id, series), P.comments(n, el.id, series));
-      el.parts.forEach(function (p) { el.appendChild(p.el); });
+      const foot = make('div', 'note-page__foot');         // "Cite this" and the comments, side by side
+      el.parts.forEach(function (p, i) { (n.booklet && !i ? el : foot).appendChild(p.el); });
+      if (foot.children.length) el.appendChild(foot);
       if (n.credit) { el.credit = make('p', 'note-page__credit'); el.appendChild(el.credit); }
       reader.appendChild(el);
       return el;

@@ -210,7 +210,7 @@
       const now = Math.round(stage.clientWidth), tall = Math.round(stage.clientHeight);
       if (!now || (now === width && tall === height)) return;
       width = now; height = tall;
-      set(now >= 720);
+      set(now >= 800);
     }
     if (window.ResizeObserver) new ResizeObserver(fit).observe(stage); else window.addEventListener('resize', fit);
     if (document.fonts && document.fonts.load) {        // the pages are measured again if one of their typefaces comes late
@@ -301,7 +301,7 @@
       return { label: l, field: f };
     }
     const name = field('input', 'name', 40), message = field('textarea', 'message', 1500);
-    name.field.autocomplete = 'nickname'; name.field.setAttribute('data-word', 'Name'); message.field.rows = 4;
+    name.field.autocomplete = 'nickname'; name.field.setAttribute('data-word', 'Name'); message.field.rows = 3;
     const unseen = make('p', 'visually-hidden'), on = make('input'), trap = make('input');
     unseen.setAttribute('aria-hidden', 'true');
     on.type = 'hidden'; on.name = 'on'; on.value = address; on.setAttribute('data-word', 'Written under'); on.setAttribute('data-say', note.title.en + ' (' + SITE + '#' + address + ')');

@@ -81,10 +81,10 @@
 .note-page__text > * + * { margin-top: 0.95em; }
 .note-page__text > h2 { margin-top: 1.9em; }
 
-.note-page__credit { margin-top: clamp(32px, 4vw, 56px); font: 400 var(--fs-small)/1.45 var(--font-body); }
+.note-page__credit { margin-top: 24px; font: 400 var(--fs-small)/1.45 var(--font-body); }
 .note-page__credit a { text-decoration: underline; text-underline-offset: 0.18em; }
 
-/* A long text with large headings: each heading on the left line, its text from column 6, like "Cite this" under it. */
+/* A long text with large headings: each heading on the left line, its text from column 6. */
 .note-page__text.has-parts { max-width: none; }
 .part { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 18px; padding-top: clamp(28px, 3vw, 40px); border-top: 1px solid var(--line); }
 .note-page__text > .part + .part { margin-top: clamp(48px, 5.4vw, 76px); }
