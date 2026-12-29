@@ -34,8 +34,8 @@
   /* Orange, yellow and green are for shapes, never for words: the circles, the dots and threads of the globe,
      the curve of the Earth under it, and the olive branch. */
   --orange: #EC6A45;   /* the Earth circle */
-  --yellow: #F2C14E;   /* the Civilization circle */
-  --green: #4E9C8E;    /* the Community circle */
+  --yellow: #F2C14E;   /* the Living World circle */
+  --green: #4E9C8E;    /* the Humanity circle */
   --night: #0B2329;    /* the darkest shade: words on the cream card of the globe */
   --dusk: #103139;     /* the sky behind the globe */
   --line: rgba(20, 63, 71, 0.26);   /* a hairline between two rows */

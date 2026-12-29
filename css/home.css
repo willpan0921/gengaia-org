@@ -46,7 +46,9 @@ html:not(.js) .view + .view { border-top: 1px solid var(--teal); }
 .hero__grid { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: clamp(56px, 10vw, 96px); }
 .hero h1 { margin-right: calc(-1 * var(--gutter)); }   /* a little extra room: the wider stand-in font also keeps its three lines until Gabarito has arrived */
 .hero__line { display: block; overflow-wrap: anywhere; }   /* --fs-hero keeps each line whole. It wraps only when a reader makes the text larger or wider */
-.hero__sentence { max-width: var(--measure); margin-top: clamp(20px, 2.2vw, 32px); }
+.hero__blurb { max-width: var(--measure); margin-top: clamp(20px, 2.2vw, 32px); }
+.hero__blurb p + p { margin-top: 0.85em; }
+.hero__names { font: 700 var(--fs-body)/1.35 var(--font-head); }
 .hero .btn { margin-top: clamp(28px, 2.6vw, 40px); }
 
 @media (min-width: 1024px) {
@@ -58,14 +60,6 @@ html:not(.js) .view + .view { border-top: 1px solid var(--teal); }
   .layers--hero { grid-column: 8 / -1; }
   .layers--hero:not(.is-live) { grid-column: 1 / -1; }   /* without JavaScript the five meanings are five blocks under the words */
 }
-
-/* The two lines that frame the circles. A statement, large and light; then how to read the drawing, bold. */
-.hero__coda { margin-top: clamp(72px, 9vw, 136px); }
-.hero__within { max-width: 19em; font: 400 var(--fs-large)/1.22 var(--font-body); letter-spacing: -0.018em; }
-.hero__within span, .hero__zoom span { display: block; text-wrap: balance; }   /* one sentence to a line */
-.hero__within span + span { margin-top: 0.3em; }   /* on a phone a sentence can need two lines: a little air keeps the three apart */
-.hero__zoom { max-width: var(--measure); margin-top: clamp(28px, 3.4vw, 48px); font-weight: 600; }
-@media (min-width: 700px) { .hero__within span + span { margin-top: 0; } }
 
 /* ---- The sky and the curve of the Earth ---- */
 /* The space above and below the globe, and above the sky. */

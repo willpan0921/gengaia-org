@@ -115,14 +115,15 @@
 .layers.is-live .layers__hint { display: block; }
 .layers.is-live .layers__mini { display: none; }
 
-/* All five texts sit in the same grid cell, so the cell is always as tall as the
-   longest one and nothing below it jumps when the text changes. A text that is not
-   chosen is invisible to the eye and to screen readers alike. The text changes at
+/* Only the chosen text is there. The text of the shared point is much longer than the
+   others: a cell as tall as the longest would leave a large empty space under them. The text changes at
    once, like turning a page: only the ink in the figure eases, so the words are
    never seen half-faded. */
 .layers.is-live .layers__panels { row-gap: 0; max-width: none; margin-top: 14px; }
-.layers.is-live .layers__panel  { grid-area: 1 / 1; visibility: hidden; }
-.layers.is-live .layers__panel.is-chosen { visibility: visible; }
+.layers.is-live .layers__panel:not(.is-chosen) { display: none; }
+.layers__text + .layers__text { margin-top: 0.75em; }   /* the shared point has three paragraphs */
+.layers__lines { font-weight: 600; }
+.layers__lines span { display: block; }         /* one sentence to a line */
 .layers__panel:focus-visible { outline: 3px solid var(--teal); outline-offset: 10px; }
 
 /* ---------- 12.5 Live: the diagram ---------- */
@@ -155,7 +156,7 @@
 }
 
 /* The names. Four rows, each a quarter of the figure, so the top edge of a row is
-   level with the top of one circle. The largest circle is the tallest, so Earth
+   level with the top of one circle. The largest circle is the tallest, so Planet
    takes the top row and Individual the bottom one. The fifth row has no height: its top edge is
    level with the foot of the figure, where all four circles touch. */
 .layers__keys {

@@ -15,7 +15,7 @@
 
     const all = (selector) => Array.from(root.querySelectorAll(selector));
     const keyBox = root.querySelector('.layers__keys');
-    const keys   = all('.layers__key');               // the name buttons: Individual, Community, Civilization, Earth, Shared point
+    const keys   = all('.layers__key');               // the name buttons: Individual, Humanity, Living World, Planet, Shared Point
     const rings  = all('.layers__figure .layers__ring');   // the four circles of the large drawing
     const panels = all('.layers__panel');             // the five texts
     if (!keyBox || !keys.length || !panels.length) return;
@@ -105,7 +105,7 @@
       const at = names.indexOf(chosen);
       let to;
       switch (event.key) {
-        case 'ArrowUp':   case 'ArrowRight': to = (at + 1) % names.length; break;                 // up the figure: one circle outward. After Earth comes the shared point
+        case 'ArrowUp':   case 'ArrowRight': to = (at + 1) % names.length; break;                 // up the figure: one circle outward. After Planet comes the shared point
         case 'ArrowDown': case 'ArrowLeft':  to = (at - 1 + names.length) % names.length; break;  // down the figure: one circle inward. Under Individual lies the shared point
         case 'Home': to = 0; break;                   // the innermost circle
         case 'End':  to = names.length - 1; break;    // the shared point

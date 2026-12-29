@@ -56,10 +56,10 @@
      them, add ?v=2 after its name here (css/base.css?v=2, next time ?v=3), so that no reader gets the new page
      with an old copy of a file. -->
 <link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/home.css?v=6">
+<link rel="stylesheet" href="css/home.css?v=7">
 <link rel="stylesheet" href="css/pages.css?v=3">
 <link rel="stylesheet" href="css/globe.css">
-<link rel="stylesheet" href="css/layers.css">
+<link rel="stylesheet" href="css/layers.css?v=2">
 <link rel="stylesheet" href="css/motion.css">
 
 <!-- Scripts: five files that do not call each other. "defer" runs them in this order, once the page has been read. -->
@@ -109,12 +109,16 @@
          Choose a circle or its name (with the mouse, a tap or the keyboard) to read what it means.
          The point where all four circles touch can be chosen too.
          In the code the four circles keep their first names: self, community, world, planet.
-         On the page they are called Individual, Community, Civilization, Earth. The shared point is "point" in the code. -->
+         On the page they are called Individual, Humanity, Living World, Planet. The shared point is "point" in the code. -->
     <section class="hero" aria-labelledby="home-title">
       <div class="wrap hero__grid">
         <div class="hero__text">
           <h1 class="display" id="home-title" tabindex="-1"><span class="hero__line">Making Peace</span> <span class="hero__line">with Ourselves</span> <span class="hero__line">and Our Planet.</span></h1>
-          <p class="hero__sentence">GenGaia is a youth organization that uses philosophy to understand the world, and to work for peace among people and peace with the planet.</p>
+          <div class="hero__blurb">
+            <p class="hero__names">Gen Z. Gen Alpha. GenGaia.</p>
+            <p>GenGaia stands for Generation Gaia. In Greek mythology, Gaia is the Earth itself, the mother of all life. Scientists James Lovelock and Lynn Margulis later used her name for the Gaia hypothesis, the idea that living things and the planet work together as one connected system. Generation Gaia is named for the home we all&nbsp;share.</p>
+            <p>As our world becomes more developed, with new technology and more complex social systems, its problems are growing too. No country can solve them alone. We need to work together as citizens of the globe, beyond any border, to help ourselves and the world around us. Generation Gaia is for anyone ready to come together, unite, and become a global&nbsp;citizen.</p>
+          </div>
           <a class="btn" id="cta" href="#join">Join the mailing list</a>
         </div>
 
@@ -132,16 +136,16 @@
               <div class="layers__plate">
 
                 <!-- In the HTML the names run from the inside out, and the shared point comes last. On screen the CSS
-                     puts each name on the row of its own circle, so Earth is at the top, Individual near the bottom,
+                     puts each name on the row of its own circle, so Planet is at the top, Individual near the bottom,
                      and the shared point on the last line, under Individual.
                      js/layers.js changes role="group" to role="tablist"; the label is read out with either. -->
                 <div class="layers__keys" role="group" aria-label="The four circles and the point they share">
                   <button type="button" class="layers__key layers__key--self"      id="layers-key-self"      data-layer="self">Individual</button>
-                  <button type="button" class="layers__key layers__key--community" id="layers-key-community" data-layer="community">Community</button>
-                  <button type="button" class="layers__key layers__key--world"     id="layers-key-world"     data-layer="world">Civilization</button>
-                  <button type="button" class="layers__key layers__key--planet"    id="layers-key-planet"    data-layer="planet">Earth</button>
+                  <button type="button" class="layers__key layers__key--community" id="layers-key-community" data-layer="community">Humanity</button>
+                  <button type="button" class="layers__key layers__key--world"     id="layers-key-world"     data-layer="world">Living World</button>
+                  <button type="button" class="layers__key layers__key--planet"    id="layers-key-planet"    data-layer="planet">Planet</button>
                   <!-- layers__spot: an unseen round target over the point itself, so a click there is a click on this button. -->
-                  <button type="button" class="layers__key layers__key--point"     id="layers-key-point"     data-layer="point">Shared point<span class="layers__spot"></span></button>
+                  <button type="button" class="layers__key layers__key--point"     id="layers-key-point"     data-layer="point">Shared Point<span class="layers__spot"></span></button>
                 </div>
 
                 <!-- Geometry from the logo: radii 4 : 3 : 2 : 1, one shared bottom point (400, 800).
@@ -167,8 +171,8 @@
                   <circle class="layers__ring layers__ring--self is-chosen" cx="400" cy="700" r="100"/>
                 </svg>
                 <h3 class="layers__name">Individual</h3>
-                <p class="layers__themes">Ethics, identity, consciousness, and&nbsp;philosophy.</p>
-                <p class="layers__text">The smallest circle is one person: you. Philosophy and learning start here, with questions about how we think, who we are, and what we owe&nbsp;each&nbsp;other.</p>
+                <p class="layers__themes">One life, starting with&nbsp;you.</p>
+                <p class="layers__text">This is where curiosity and big questions begin.</p>
               </div>
 
               <div class="layers__panel" id="layers-community" data-layer="community">
@@ -178,9 +182,9 @@
                   <circle class="layers__ring layers__ring--community is-chosen" cx="400" cy="600" r="200"/>
                   <circle class="layers__ring layers__ring--self"      cx="400" cy="700" r="100"/>
                 </svg>
-                <h3 class="layers__name">Community</h3>
-                <p class="layers__themes">Human&nbsp;relationships, cooperation, and&nbsp;justice.</p>
-                <p class="layers__text">Each of us lives among other people. This circle is about belonging: people working together, treating each other fairly, and looking after one another.</p>
+                <h3 class="layers__name">Humanity</h3>
+                <p class="layers__themes">All of us together.</p>
+                <p class="layers__text">How we treat each other, what we build, and how we move from war to&nbsp;peace.</p>
               </div>
 
               <div class="layers__panel" id="layers-world" data-layer="world">
@@ -190,9 +194,9 @@
                   <circle class="layers__ring layers__ring--community" cx="400" cy="600" r="200"/>
                   <circle class="layers__ring layers__ring--self"      cx="400" cy="700" r="100"/>
                 </svg>
-                <h3 class="layers__name">Civilization</h3>
-                <p class="layers__themes">War, peace, technology, and collective&nbsp;progress.</p>
-                <p class="layers__text">Every community shares the world with others. Here we ask why wars begin, how peace and friendship can cross borders, and what technology should do for everyone.</p>
+                <h3 class="layers__name">Living World</h3>
+                <p class="layers__themes">Every living thing, from microbes to&nbsp;whales.</p>
+                <p class="layers__text">Humans are one species among millions.</p>
               </div>
 
               <div class="layers__panel" id="layers-planet" data-layer="planet">
@@ -202,9 +206,9 @@
                   <circle class="layers__ring layers__ring--community" cx="400" cy="600" r="200"/>
                   <circle class="layers__ring layers__ring--self"      cx="400" cy="700" r="100"/>
                 </svg>
-                <h3 class="layers__name">Earth</h3>
-                <p class="layers__themes">Ecology, environmental&nbsp;responsibility, and our&nbsp;shared&nbsp;future.</p>
-                <p class="layers__text">The largest circle holds all the others. It asks us to care for the living Earth, to build technology that serves life, and to protect the future we share.</p>
+                <h3 class="layers__name">Planet</h3>
+                <p class="layers__themes">The air, water, soil, and climate that all life depends&nbsp;on.</p>
+                <p class="layers__text">It holds everything else.</p>
               </div>
 
               <div class="layers__panel" id="layers-point" data-layer="point">
@@ -215,9 +219,13 @@
                   <circle class="layers__ring layers__ring--self is-chosen"      cx="400" cy="700" r="100"/>
                   <circle class="layers__dot" cx="400" cy="800" r="44"/>
                 </svg>
-                <h3 class="layers__name">The shared point</h3>
-                <p class="layers__themes">A shared foundation.</p>
-                <p class="layers__text">All four circles touch here. They are nested, not separate: each one is part of something larger, and all of them stand on the same&nbsp;ground.</p>
+                <h3 class="layers__name">The Shared Point</h3>
+                <p class="layers__themes">All four circles touch at one point of&nbsp;tangency.</p>
+                <p class="layers__text">At that point, you are on every circle at once, just as each of us is an individual, a human, a living being, and a part of the planet, all at the same&nbsp;time.</p>
+                <p class="layers__text">Themes of environment, technology, geopolitics, and peace are all woven through these circles, from the choices one person makes to the health of the whole planet. This is our shared foundation, and it means that what happens at one scale reaches all the&nbsp;others.</p>
+                <p class="layers__text">Together, the circles show the interconnectedness of existence across different scales, and how they are all nested rather than independent. They reflect GenGaia’s ambition to understand humanity’s relationship with itself, the planet, and the&nbsp;future.</p>
+                <p class="layers__text layers__lines"><span>The individual within the collective.</span> <span>Humanity within nature.</span> <span>The present within the future.</span></p>
+                <p class="layers__text layers__lines"><span>Zoom in, and every individual matters.</span> <span>Zoom out, and everything is connected.</span></p>
               </div>
 
             </div>
@@ -225,11 +233,6 @@
         </section>
       </div>
 
-      <!-- The two lines that frame the circles. -->
-      <div class="wrap hero__coda">
-        <p class="hero__within"><span>The individual within the collective.</span> <span>Humanity within nature.</span> <span>The present within the future.</span></p>
-        <p class="hero__zoom"><span>Zoom in, and every individual matters.</span> <span>Zoom out, and everything is connected.</span></p>
-      </div>
     </section>
 
     <!-- The night sky: the ground of part 2, the globe. At its foot lies the curve of the Earth. -->
