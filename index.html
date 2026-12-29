@@ -64,7 +64,7 @@
 <link rel="stylesheet" href="css/base.css?v=2">
 <link rel="stylesheet" href="css/home.css?v=10">
 <link rel="stylesheet" href="css/pages.css?v=9">
-<link rel="stylesheet" href="css/notes.css?v=8">
+<link rel="stylesheet" href="css/notes.css?v=9">
 <link rel="stylesheet" href="css/booklet.css?v=3">
 <link rel="stylesheet" href="css/globe.css">
 <link rel="stylesheet" href="css/layers.css?v=2">
@@ -733,90 +733,107 @@
         </div>
         <div class="page-head__links">
           <a class="btn" href="#incubator-register">Register</a>
-          <a class="btn" href="#repository">Check out the Gaia Repository!</a>
+          <a hidden class="btn" href="#repository">Check out the Gaia Repository!</a>   <!-- hidden for now: the list stands right below -->
         </div>
       </div>
 
-      <div class="entries spread">
-        <div class="entry">
-          <h2 class="title entry__title">What it is</h2>
-          <div class="entry__body">
-            <p>The Incubator is a free online program that works like a startup incubator for passion projects. High schoolers team up with students around the world and turn an idea they care about into something real. Specialized mentors teach the content and guide the process in philosophy, economics, political science, environmental studies, STEM, and&nbsp;more.</p>
-            <p>We give young people a space in the global community where they can make their voices count and build a network that lasts beyond their&nbsp;project.</p>
+      <!-- What it is about: closed until somebody opens it. To have it open from the start, write <details open class="fold">. -->
+      <details class="fold">
+        <summary class="title fold__summary">See what The Incubator is about</summary>
+        <div class="fold__body">
+        <div class="entries spread">
+          <div class="entry">
+            <h2 class="title entry__title">What it is</h2>
+            <div class="entry__body">
+              <p>The Incubator is a free online program that works like a startup incubator for passion projects. High schoolers team up with students around the world and turn an idea they care about into something real. Specialized mentors teach the content and guide the process in philosophy, economics, political science, environmental studies, STEM, and&nbsp;more.</p>
+              <p>We give young people a space in the global community where they can make their voices count and build a network that lasts beyond their&nbsp;project.</p>
+            </div>
           </div>
         </div>
-      </div>
 
-      <h2 class="title rows__title" id="incubator-steps">How it works</h2>
-      <ol class="entries entries--ruled rows rows--steps" role="list" aria-labelledby="incubator-steps">
-        <li class="entry">
-          <h3 class="label entry__title">Enroll</h3>
-          <p class="entry__body">Tell us what you care about and what you hope to make. If you’re under 18, a parent or guardian signs off&nbsp;too.</p>
-        </li>
-        <li class="entry">
-          <h3 class="label entry__title">Choose an idea</h3>
-          <p class="entry__body">Pick a topic and the final product you want to create.</p>
-        </li>
-        <li class="entry">
-          <h3 class="label entry__title">Build your team</h3>
-          <p class="entry__body">Bring your own team or get matched with students who share your&nbsp;interests.</p>
-        </li>
-        <li class="entry">
-          <h3 class="label entry__title">Make a plan</h3>
-          <p class="entry__body">Fine-tune your research question or goal with your mentor, then create a roadmap and&nbsp;outline.</p>
-        </li>
-        <li class="entry">
-          <h3 class="label entry__title">Make connections</h3>
-          <p class="entry__body">Use our network and resources to reach archives, organizations, and professors in your&nbsp;field.</p>
-        </li>
-        <li class="entry">
-          <h3 class="label entry__title">Research and develop</h3>
-          <p class="entry__body">Build your project over several months with regular mentor check-ins.</p>
-        </li>
-        <li class="entry">
-          <h3 class="label entry__title">Get feedback</h3>
-          <p class="entry__body">Share your draft with mentors and other teams, then make it&nbsp;stronger.</p>
-        </li>
-        <li class="entry">
-          <h3 class="label entry__title">Present and launch</h3>
-          <p class="entry__body">Present to the GenGaia community, then publish your work, enter a competition, or launch it where you&nbsp;live.</p>
-        </li>
-        <li class="entry">
-          <h3 class="label entry__title">Pass it on</h3>
-          <p class="entry__body">Come back as a mentor and help the next team.</p>
-        </li>
-      </ol>
+        <h2 class="title rows__title" id="incubator-steps">How it works</h2>
+        <ol class="entries entries--ruled rows rows--steps" role="list" aria-labelledby="incubator-steps">
+          <li class="entry">
+            <h3 class="label entry__title">Enroll</h3>
+            <p class="entry__body">Tell us what you care about and what you hope to make. If you’re under 18, a parent or guardian signs off&nbsp;too.</p>
+          </li>
+          <li class="entry">
+            <h3 class="label entry__title">Choose an idea</h3>
+            <p class="entry__body">Pick a topic and the final product you want to create.</p>
+          </li>
+          <li class="entry">
+            <h3 class="label entry__title">Build your team</h3>
+            <p class="entry__body">Bring your own team or get matched with students who share your&nbsp;interests.</p>
+          </li>
+          <li class="entry">
+            <h3 class="label entry__title">Make a plan</h3>
+            <p class="entry__body">Fine-tune your research question or goal with your mentor, then create a roadmap and&nbsp;outline.</p>
+          </li>
+          <li class="entry">
+            <h3 class="label entry__title">Make connections</h3>
+            <p class="entry__body">Use our network and resources to reach archives, organizations, and professors in your&nbsp;field.</p>
+          </li>
+          <li class="entry">
+            <h3 class="label entry__title">Research and develop</h3>
+            <p class="entry__body">Build your project over several months with regular mentor check-ins.</p>
+          </li>
+          <li class="entry">
+            <h3 class="label entry__title">Get feedback</h3>
+            <p class="entry__body">Share your draft with mentors and other teams, then make it&nbsp;stronger.</p>
+          </li>
+          <li class="entry">
+            <h3 class="label entry__title">Present and launch</h3>
+            <p class="entry__body">Present to the GenGaia community, then publish your work, enter a competition, or launch it where you&nbsp;live.</p>
+          </li>
+          <li class="entry">
+            <h3 class="label entry__title">Pass it on</h3>
+            <p class="entry__body">Come back as a mentor and help the next team.</p>
+          </li>
+        </ol>
 
-      <div class="entries spread">
-        <div class="entry">
-          <h2 class="title entry__title">Final results</h2>
-          <div class="entry__body">
-            <p class="statement">Teams finish with a research paper, a club, a business idea, an advocacy initiative, or another passion project of their&nbsp;own.</p>
+        <div class="entries spread">
+          <div class="entry">
+            <h2 class="title entry__title">Final results</h2>
+            <div class="entry__body">
+              <p class="statement">Teams finish with a research paper, a club, a business idea, an advocacy initiative, or another passion project of their&nbsp;own.</p>
+            </div>
+          </div>
+          <div hidden class="entry" id="projects">   <!-- hidden for now: its sentence stands at the Gaia Repository, below -->
+            <h2 class="title entry__title">Our projects</h2>
+            <div class="entry__body">
+              <p class="statement">This is where we will display the research and passion projects that our students&nbsp;conduct.</p>
+              <!-- Hidden for now: there is no project to show yet. When there is one, put its address in href and take out hidden. -->
+              <p hidden><a href="#">Check out some of our projects here!</a></p>
+            </div>
+          </div>
+          <div hidden class="entry">   <!-- hidden for now -->
+            <h2 class="title entry__title">Register</h2>
+            <div class="entry__body">
+              <p>Do you want to take part? Tell us what you care about and what you hope to&nbsp;make.</p>
+              <a class="link" href="mailto:gengaia.org@gmail.com?subject=Register%20for%20The%20Incubator&amp;body=I%20would%20like%20to%20register%20for%20The%20Incubator.%0A%0AWhat%20I%20care%20about%3A%20%0AWhat%20I%20hope%20to%20make%3A%20">Register by email</a>
+            </div>
+          </div>
+          <div hidden class="entry">   <!-- hidden for now -->
+            <h2 class="title entry__title">Mailing list</h2>
+            <div class="entry__body">
+              <p>News from GenGaia, by email. Only when there is something new.</p>
+              <a class="link" href="#join">Join the mailing list</a>
+            </div>
           </div>
         </div>
-        <div hidden class="entry" id="projects">   <!-- hidden for now: its sentence stands at the Gaia Repository, below -->
-          <h2 class="title entry__title">Our projects</h2>
-          <div class="entry__body">
-            <p class="statement">This is where we will display the research and passion projects that our students&nbsp;conduct.</p>
-            <!-- Hidden for now: there is no project to show yet. When there is one, put its address in href and take out hidden. -->
-            <p hidden><a href="#">Check out some of our projects here!</a></p>
-          </div>
         </div>
-        <div hidden class="entry">   <!-- hidden for now -->
-          <h2 class="title entry__title">Register</h2>
-          <div class="entry__body">
-            <p>Do you want to take part? Tell us what you care about and what you hope to&nbsp;make.</p>
-            <a class="link" href="mailto:gengaia.org@gmail.com?subject=Register%20for%20The%20Incubator&amp;body=I%20would%20like%20to%20register%20for%20The%20Incubator.%0A%0AWhat%20I%20care%20about%3A%20%0AWhat%20I%20hope%20to%20make%3A%20">Register by email</a>
-          </div>
+      </details>
+
+      <!-- Gaia Repository: right below, a list like the one on Field Notes. Its entries are added at the top of js/notes.js,
+           which also puts the search, the order and the languages in front of it. -->
+      <section class="notes catalogue" id="repository" aria-labelledby="repository-title">
+        <div class="notes__head">
+          <h2 class="display notes__title" id="repository-title" tabindex="-1">Gaia Repository</h2>
+          <div class="notes__intro"><p>This is where we will display the research and passion projects that our students&nbsp;conduct.</p></div>
         </div>
-        <div hidden class="entry">   <!-- hidden for now -->
-          <h2 class="title entry__title">Mailing list</h2>
-          <div class="entry__body">
-            <p>News from GenGaia, by email. Only when there is something new.</p>
-            <a class="link" href="#join">Join the mailing list</a>
-          </div>
-        </div>
-      </div>
+        <p class="notes__status" role="status">The first project will appear here.</p>
+        <ul class="notes__list" role="list" hidden></ul>
+      </section>
 
       <!-- Register: under a line. js/forms.js sends the form. The hidden field "list" says what it is for; whoever registers is put on the mailing list too. -->
       <section class="register" id="incubator-register" aria-labelledby="incubator-register-title">
@@ -855,17 +872,6 @@
           </div>
         </div>
       </section>
-
-      <!-- Gaia Repository: under a line, a list like the one on Field Notes. Its entries are added at the top of js/notes.js,
-           which also puts the search, the order and the languages in front of it. -->
-      <section class="notes catalogue" id="repository" aria-labelledby="repository-title">
-        <div class="notes__head">
-          <h2 class="display notes__title" id="repository-title" tabindex="-1">Gaia Repository</h2>
-          <div class="notes__intro"><p>This is where we will display the research and passion projects that our students&nbsp;conduct.</p></div>
-        </div>
-        <p class="notes__status" role="status">The first project will appear here.</p>
-        <ul class="notes__list" role="list" hidden></ul>
-      </section>
       </div>
       <!-- One entry at a time stands here. -->
       <div class="notes notes__reader" hidden>
@@ -892,74 +898,91 @@
         </div>
         <div class="page-head__links">
           <a class="btn" href="#circle-register">Register</a>
-          <a class="btn" href="#sessions">Check out our sessions</a>
+          <a hidden class="btn" href="#sessions">Check out our sessions</a>   <!-- hidden for now: the list stands right below -->
         </div>
       </div>
 
-      <div class="entries spread">
-        <div class="entry">
-          <h2 class="title entry__title">What it is</h2>
-          <div class="entry__body">
-            <p>About 2,400 years ago, Socrates walked around Athens asking people big questions. What is a good life? What is fair? How do you know? His student Plato turned those conversations into books we still read today, and Socratic seminars still use the same idea. Sit in a circle, ask a big question, and think it through&nbsp;together.</p>
-            <p>Kids aged 5 to 14 are learning to think for themselves. They begin to wonder about big questions like “Who am I?”, “What is the meaning of life?”, “What if life is a simulation?”, and “How does the world work?” In the world, most students don’t study philosophy until college because there are no accessible programs provided, so many kids never get a place to explore those&nbsp;questions.</p>
-            <p>The Circle gives them that place. In guided discussions, students talk through big ideas in a structured and simplified way with other curious kids. They practice asking better questions, explaining their thinking, listening closely, and disagreeing with respect. They’ll use those skills in class, with friends, and for the rest of their&nbsp;lives.</p>
+      <!-- What it is about: closed until somebody opens it. To have it open from the start, write <details open class="fold">. -->
+      <details class="fold">
+        <summary class="title fold__summary">See what The Circle is about</summary>
+        <div class="fold__body">
+        <div class="entries spread">
+          <div class="entry">
+            <h2 class="title entry__title">What it is</h2>
+            <div class="entry__body">
+              <p>About 2,400 years ago, Socrates walked around Athens asking people big questions. What is a good life? What is fair? How do you know? His student Plato turned those conversations into books we still read today, and Socratic seminars still use the same idea. Sit in a circle, ask a big question, and think it through&nbsp;together.</p>
+              <p>Kids aged 5 to 14 are learning to think for themselves. They begin to wonder about big questions like “Who am I?”, “What is the meaning of life?”, “What if life is a simulation?”, and “How does the world work?” In the world, most students don’t study philosophy until college because there are no accessible programs provided, so many kids never get a place to explore those&nbsp;questions.</p>
+              <p>The Circle gives them that place. In guided discussions, students talk through big ideas in a structured and simplified way with other curious kids. They practice asking better questions, explaining their thinking, listening closely, and disagreeing with respect. They’ll use those skills in class, with friends, and for the rest of their&nbsp;lives.</p>
+            </div>
           </div>
         </div>
-      </div>
 
-      <h2 class="title rows__title" id="circle-explore">What we explore</h2>
-      <ul class="entries entries--ruled rows" role="list" aria-labelledby="circle-explore">
-        <li class="entry">
-          <h3 class="label entry__title">Big Questions</h3>
-          <p class="entry__body">Who am I? How do we know what is real?</p>
-        </li>
-        <li class="entry">
-          <h3 class="label entry__title">Philosophy of the Good Life</h3>
-          <p class="entry__body">What makes a life happy or meaningful?</p>
-        </li>
-        <li class="entry">
-          <h3 class="label entry__title">Environmental Philosophy</h3>
-          <p class="entry__body">What do we owe animals, nature, and future generations?</p>
-        </li>
-        <li class="entry">
-          <h3 class="label entry__title">Philosophy of Technology</h3>
-          <p class="entry__body">Can AI think? Should we build everything we&nbsp;can?</p>
-        </li>
-        <li class="entry">
-          <h3 class="label entry__title">Political Philosophy</h3>
-          <p class="entry__body">What are peace and justice? What is fair? Why do wars start, and how do we make&nbsp;peace?</p>
-        </li>
-      </ul>
+        <h2 class="title rows__title" id="circle-explore">What we explore</h2>
+        <ul class="entries entries--ruled rows" role="list" aria-labelledby="circle-explore">
+          <li class="entry">
+            <h3 class="label entry__title">Big Questions</h3>
+            <p class="entry__body">Who am I? How do we know what is real?</p>
+          </li>
+          <li class="entry">
+            <h3 class="label entry__title">Philosophy of the Good Life</h3>
+            <p class="entry__body">What makes a life happy or meaningful?</p>
+          </li>
+          <li class="entry">
+            <h3 class="label entry__title">Environmental Philosophy</h3>
+            <p class="entry__body">What do we owe animals, nature, and future generations?</p>
+          </li>
+          <li class="entry">
+            <h3 class="label entry__title">Philosophy of Technology</h3>
+            <p class="entry__body">Can AI think? Should we build everything we&nbsp;can?</p>
+          </li>
+          <li class="entry">
+            <h3 class="label entry__title">Political Philosophy</h3>
+            <p class="entry__body">What are peace and justice? What is fair? Why do wars start, and how do we make&nbsp;peace?</p>
+          </li>
+        </ul>
 
-      <div hidden class="entries spread">   <!-- all four are hidden for now. To show one, take out hidden here and in front of it -->
-        <div hidden class="entry">   <!-- hidden for now -->
-          <h2 class="title entry__title">Where it is starting</h2>
-          <div class="entry__body">
-            <p class="statement">We are piloting a Philosophy Circle program with our partner, Partnership for Success, in Los&nbsp;Angeles.</p>
+        <div hidden class="entries spread">   <!-- all four are hidden for now. To show one, take out hidden here and in front of it -->
+          <div hidden class="entry">   <!-- hidden for now -->
+            <h2 class="title entry__title">Where it is starting</h2>
+            <div class="entry__body">
+              <p class="statement">We are piloting a Philosophy Circle program with our partner, Partnership for Success, in Los&nbsp;Angeles.</p>
+            </div>
+          </div>
+          <div hidden class="entry">   <!-- hidden for now -->
+            <h2 class="title entry__title">Register</h2>
+            <div class="entry__body">
+              <p>Would you like to join a circle? Send us an email to register. If you are under 18, ask a parent or guardian first.</p>
+              <a class="link" href="mailto:gengaia.org@gmail.com?subject=Register%20for%20The%20Circle&amp;body=I%20would%20like%20to%20register%20for%20The%20Circle.">Register by email</a>
+            </div>
+          </div>
+          <div hidden class="entry">   <!-- hidden for now -->
+            <h2 class="title entry__title">Ask about it</h2>
+            <div class="entry__body">
+              <p class="statement">Do you want to know more, or start a circle where you&nbsp;are?</p>
+              <a class="link" href="#contact">Contact us</a>
+            </div>
+          </div>
+          <div hidden class="entry">   <!-- hidden for now -->
+            <h2 class="title entry__title">Mailing list</h2>
+            <div class="entry__body">
+              <p>News from GenGaia, by email. Only when there is something new.</p>
+              <a class="link" href="#join">Join the mailing list</a>
+            </div>
           </div>
         </div>
-        <div hidden class="entry">   <!-- hidden for now -->
-          <h2 class="title entry__title">Register</h2>
-          <div class="entry__body">
-            <p>Would you like to join a circle? Send us an email to register. If you are under 18, ask a parent or guardian first.</p>
-            <a class="link" href="mailto:gengaia.org@gmail.com?subject=Register%20for%20The%20Circle&amp;body=I%20would%20like%20to%20register%20for%20The%20Circle.">Register by email</a>
-          </div>
         </div>
-        <div hidden class="entry">   <!-- hidden for now -->
-          <h2 class="title entry__title">Ask about it</h2>
-          <div class="entry__body">
-            <p class="statement">Do you want to know more, or start a circle where you&nbsp;are?</p>
-            <a class="link" href="#contact">Contact us</a>
-          </div>
+      </details>
+
+      <!-- Our sessions: right below, a list like the one on Field Notes. Its entries are added at the top of js/notes.js,
+           which also puts the search, the order and the languages in front of it. -->
+      <section class="notes catalogue" id="sessions" aria-labelledby="sessions-title">
+        <div class="notes__head">
+          <h2 class="display notes__title" id="sessions-title" tabindex="-1">Our sessions</h2>
+          <div class="notes__intro"><p>This is where we will display the sessions of The&nbsp;Circle.</p></div>
         </div>
-        <div hidden class="entry">   <!-- hidden for now -->
-          <h2 class="title entry__title">Mailing list</h2>
-          <div class="entry__body">
-            <p>News from GenGaia, by email. Only when there is something new.</p>
-            <a class="link" href="#join">Join the mailing list</a>
-          </div>
-        </div>
-      </div>
+        <p class="notes__status" role="status">The first session will appear here.</p>
+        <ul class="notes__list" role="list" hidden></ul>
+      </section>
 
       <!-- Register: under a line. js/forms.js sends the form. The hidden field "list" says what it is for; whoever registers is put on the mailing list too. -->
       <section class="register" id="circle-register" aria-labelledby="circle-register-title">
@@ -997,17 +1020,6 @@
             </div>
           </div>
         </div>
-      </section>
-
-      <!-- Our sessions: under a line, a list like the one on Field Notes. Its entries are added at the top of js/notes.js,
-           which also puts the search, the order and the languages in front of it. -->
-      <section class="notes catalogue" id="sessions" aria-labelledby="sessions-title">
-        <div class="notes__head">
-          <h2 class="display notes__title" id="sessions-title" tabindex="-1">Our sessions</h2>
-          <div class="notes__intro"><p>This is where we will display the sessions of The&nbsp;Circle.</p></div>
-        </div>
-        <p class="notes__status" role="status">The first session will appear here.</p>
-        <ul class="notes__list" role="list" hidden></ul>
       </section>
       </div>
       <!-- One entry at a time stands here. -->

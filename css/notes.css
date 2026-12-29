@@ -19,6 +19,17 @@
 /* A list at the foot of a page: it begins under a line across the page. */
 .catalogue { min-height: 0; }
 .catalogue, .register { margin-top: clamp(72px, 8vw, 120px); padding-top: clamp(56px, 6.4vw, 96px); border-top: 1.5px solid var(--teal); }   /* Register (Circle and Incubator) stands under the same line */
+/* "See what it is about", at the top of Circle and Incubator: one row that opens. The list begins right under it. */
+.fold { margin-top: clamp(32px, 3.6vw, 52px); border-block: 1px solid var(--line); }
+.fold__summary { position: relative; padding: 20px 48px 20px 0; cursor: pointer; list-style: none; }
+.fold__summary::-webkit-details-marker { display: none; }
+.fold__summary::before, .fold__summary::after { content: ""; position: absolute; top: 50%; right: 4px; width: 22px; height: 3px; margin-top: -1.5px; background: currentColor; }   /* a plus; open, a minus */
+.fold__summary::after { transform: rotate(90deg); }
+.fold[open] .fold__summary::after { display: none; }
+@media (hover: hover) { .fold__summary:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; } }
+@media (forced-colors: active) { .fold__summary::before, .fold__summary::after { background: CanvasText; } }
+.fold__body { padding-block: clamp(20px, 2.4vw, 36px) clamp(48px, 5.4vw, 76px); }
+.fold + .catalogue { margin-top: 0; padding-top: clamp(40px, 4.4vw, 64px); border-top: 0; }
 .catalogue .notes__intro p:first-child { font-weight: 400; }
 .catalogue .notes__tools { margin-top: clamp(36px, 4vw, 56px); }
 
