@@ -64,7 +64,7 @@
 <link rel="stylesheet" href="css/base.css?v=2">
 <link rel="stylesheet" href="css/home.css?v=10">
 <link rel="stylesheet" href="css/pages.css?v=9">
-<link rel="stylesheet" href="css/notes.css?v=7">
+<link rel="stylesheet" href="css/notes.css?v=8">
 <link rel="stylesheet" href="css/booklet.css?v=3">
 <link rel="stylesheet" href="css/globe.css">
 <link rel="stylesheet" href="css/layers.css?v=2">
@@ -84,8 +84,9 @@
 <script defer src="js/notes-words.js?v=4" blocking="render"></script>
 <script defer src="js/booklet.js?v=4" blocking="render"></script>
 <script defer src="field-notes/note-2.js?v=2" blocking="render"></script>   <!-- a note with a file of its own -->
-<script defer src="incubator/project-1.js?v=2" blocking="render"></script>   <!-- a project with a file of its own -->
-<script defer src="js/notes.js?v=6" blocking="render"></script>
+<script defer src="circle/session-1.js" blocking="render"></script>   <!-- a session with a file of its own -->
+<script defer src="incubator/project-1.js?v=3" blocking="render"></script>   <!-- a project with a file of its own -->
+<script defer src="js/notes.js?v=7" blocking="render"></script>
 </head>
 
 <body>
@@ -930,8 +931,8 @@
         </li>
       </ul>
 
-      <div class="entries spread">
-        <div class="entry">
+      <div hidden class="entries spread">   <!-- all four are hidden for now. To show one, take out hidden here and in front of it -->
+        <div hidden class="entry">   <!-- hidden for now -->
           <h2 class="title entry__title">Where it is starting</h2>
           <div class="entry__body">
             <p class="statement">We are piloting a Philosophy Circle program with our partner, Partnership for Success, in Los&nbsp;Angeles.</p>
@@ -944,7 +945,7 @@
             <a class="link" href="mailto:gengaia.org@gmail.com?subject=Register%20for%20The%20Circle&amp;body=I%20would%20like%20to%20register%20for%20The%20Circle.">Register by email</a>
           </div>
         </div>
-        <div class="entry">
+        <div hidden class="entry">   <!-- hidden for now -->
           <h2 class="title entry__title">Ask about it</h2>
           <div class="entry__body">
             <p class="statement">Do you want to know more, or start a circle where you&nbsp;are?</p>

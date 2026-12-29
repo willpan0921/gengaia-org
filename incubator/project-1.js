@@ -8,7 +8,7 @@ window.PROJECTS = window.PROJECTS || [];
 window.PROJECTS.push({
   number: 1,
   date: '2026-12-28',
-  listImage: 'incubator/cool-roofs/white-roof.jpg',
+  listImage: 'incubator/cool-roofs/white-roofs-from-above.jpg',
   places: { en: 'Pasadena, California', zh: '加利福尼亚州帕萨迪纳', es: 'Pasadena, California', fr: 'Pasadena, Californie', ar: 'باسادينا، كاليفورنيا' },
   themes: { en: 'cool roofs, white roofs, heat, urban heat, climate, inequality, energy, cities, policy, Harvard, Stanford, Shenzhen, United Nations, UN, ECOSOC Youth Forum, Learning Planet, SDG 10, SDG 11, SDG 13' },
   title: {
@@ -27,17 +27,20 @@ window.PROJECTS.push({
     ar: 'مشروع Cool Roofs Advocacy هو أول مشروع لـ GenGaia عن الحر وعن الناس الذين عليهم أن يعيشوا معه. ندعو إلى أسطح بيضاء وعاكسة في الأحياء الأشد حراً، بدءاً من باسادينا في كاليفورنيا. منذ عام 2025 انتقلت الفكرة من قمة في هارفارد إلى مقر الأمم المتحدة، ثم عادت إلى موطنها، إلى عضو في مجلس مدينة باسادينا. وفي الطريق سألنا أشخاصاً حول العالم كيف يشعرون بالحر حيث يعيشون. (النص بالإنجليزية.)'
   },
   by: 'William Pan',
+  /* The picture before this one was white-roof.jpg: "Bermuda roof" by Acroterion, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Bermuda_roof.jpg (this line must come back with it). */
   credit: {
-    en: 'Photo in the list: [White roof in Bermuda](https://commons.wikimedia.org/wiki/File:Bermuda_roof.jpg), by Acroterion, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), cropped.',
-    zh: '列表图片：[百慕大的白色屋顶](https://commons.wikimedia.org/wiki/File:Bermuda_roof.jpg)，Acroterion 摄， [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)，经裁剪。',
-    es: 'Foto de la lista: [Techo blanco en Bermudas](https://commons.wikimedia.org/wiki/File:Bermuda_roof.jpg), de Acroterion, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), recortada.',
-    fr: 'Photo de la liste : [Toit blanc aux Bermudes](https://commons.wikimedia.org/wiki/File:Bermuda_roof.jpg), par Acroterion, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), recadrée.',
-    ar: 'صورة القائمة: [سقف أبيض في برمودا](https://commons.wikimedia.org/wiki/File:Bermuda_roof.jpg)، بعدسة Acroterion، [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)، مقصوصة.'
+    en: 'Photo in the list: white-roofed homes in St. Petersburg, Florida. Credit: Shutterstock, from [Berkeley Lab](https://newscenter.lbl.gov/2019/08/14/cool-roofs-can-help-shield-californias-cities-against-heat-waves/), 2019.',
+    zh: '列表图片：佛罗里达州圣彼得堡的白色屋顶住宅。图片来源：Shutterstock，取自[伯克利实验室](https://newscenter.lbl.gov/2019/08/14/cool-roofs-can-help-shield-californias-cities-against-heat-waves/)，2019 年。',
+    es: 'Foto de la lista: casas de techo blanco en St. Petersburg, Florida. Crédito: Shutterstock, tomada de [Berkeley Lab](https://newscenter.lbl.gov/2019/08/14/cool-roofs-can-help-shield-californias-cities-against-heat-waves/), 2019.',
+    fr: 'Photo de la liste : maisons aux toits blancs à St. Petersburg, en Floride. Crédit : Shutterstock, tirée de [Berkeley Lab](https://newscenter.lbl.gov/2019/08/14/cool-roofs-can-help-shield-californias-cities-against-heat-waves/), 2019.',
+    ar: 'صورة القائمة: منازل ذات أسقف بيضاء في سانت بطرسبرغ، فلوريدا. المصدر: Shutterstock، من [مختبر بيركلي](https://newscenter.lbl.gov/2019/08/14/cool-roofs-can-help-shield-californias-cities-against-heat-waves/)، 2019.'
   },
   text: { en: `
 # What is this?
 
 A cool roof reflects sunlight instead of absorbing it, so less heat gets into the rooms below. The gap between a dark roof and a reflective one can pass 50°F when a summer afternoon pushes the dark one to 150°F, according to the [U.S. Department of Energy](https://web.archive.org/web/20260529055435/https://www.energy.gov/energysaver/cool-roofs). The [EPA](https://www.epa.gov/heatislands/using-cool-roofs-reduce-heat-islands) puts the payoff at 11 to 27 percent less peak cooling demand in homes with air conditioning, and peak indoor temperatures about 2 to 6°F lower in homes without it.
+
+![A drawing of one building under the sun, split in two. On the left, a dark warm roof reflects 20 percent of the sunlight and the room below is red. On the right, a white cool roof reflects 80 percent and the room below stays pale.](incubator/cool-roofs/warm-roof-cool-roof.jpg 696x332) A warm roof and a cool roof. Image: Heat Island Group, Lawrence Berkeley National Laboratory, from [Cool Roofs FAQs](https://www.nrdc.org/sites/default/files/india-cool-roofs-faq-20200527.pdf), NRDC, May 2020.
 
 We care about this because heat is a social inequality problem. Heat killed about 489,000 people a year between 2000 and 2019, by the [World Health Organization’s](https://www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health) count, and poor families without cooling are among the most exposed. Neighborhoods with dark roofs, heavy asphalt, and few trees trap more heat than the ones around them. The people who live there face bigger health risks, higher energy bills, and fewer ways to cool down.
 
@@ -220,6 +223,7 @@ The next step is a first test roof. It needs the right building, a coating match
 
 - [Cool Roofs](https://web.archive.org/web/20260529055435/https://www.energy.gov/energysaver/cool-roofs), U.S. Department of Energy
 - [Using Cool Roofs to Reduce Heat Islands](https://www.epa.gov/heatislands/using-cool-roofs-reduce-heat-islands), U.S. Environmental Protection Agency
+- [Frequently Asked Questions: Cool Roofs](https://www.nrdc.org/sites/default/files/india-cool-roofs-faq-20200527.pdf), Natural Resources Defense Council, May 2020. Figure 1 by the Heat Island Group, Lawrence Berkeley National Laboratory
 - [Heat and health](https://www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health), World Health Organization
 - [Youth shape the road to 2030](https://news.un.org/en/story/2026/04/1167306), UN News, April 2026
 - [Kickoff event page](https://www.learning-planet.org/event/paint-it-white-cool-the-fight-gengaia-global-kickoff-networking/), Learning Planet Festival 2026

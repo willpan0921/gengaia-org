@@ -18,6 +18,7 @@ Click **Code**, then **Download ZIP**. Unzip it and open `index.html` in a brows
 | Field Notes No 002, the poems | `field-notes/note-2.js`. Any note can be a small book like it: give it `booklet` in place of `text`. Its photos: `field-notes/earthrise.jpg` (the list) and `field-notes/earthrise-cover.jpg` (NASA). |
 | Circle: add a session | `SESSIONS`, at the same place, in the same way |
 | Incubator: add a project to the Gaia Repository | `PROJECTS`, at the same place, in the same way |
+| Our sessions No 001, A Conversation with Myself | `circle/session-1.js`. Its picture is in the same folder. |
 | Gaia Repository No 001, Cool Roofs | `incubator/project-1.js`. Its pictures are in `incubator/cool-roofs/`. |
 | The words of these three lists in the five languages | `js/notes-words.js` |
 | Dates of live classes (that page is hidden for now) | `SESSIONS` at the top of `js/calendar.js` |

@@ -88,6 +88,7 @@
 .note-page__text.has-parts { max-width: none; }
 .part { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 18px; padding-top: clamp(28px, 3vw, 40px); border-top: 1px solid var(--line); }
 .note-page__text > .part + .part { margin-top: clamp(48px, 5.4vw, 76px); }
+.part__body--first + .part { margin-top: clamp(48px, 5.4vw, 76px); }
 .part__title { text-wrap: balance; }
 .part__body > * + * { margin-top: 0.95em; }
 .part__body > * + .label { margin-top: 2.2em; }
@@ -95,6 +96,18 @@
 .note-page__text em { font-style: italic; }
 .note-page__text a { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.18em; overflow-wrap: break-word; }
 @media (hover: hover) { .note-page__text a:hover { text-decoration-thickness: 3px; } }
+.pause { height: 0; margin: 0; border: 0; border-top: 1px solid var(--line); }
+.note-page__text .part__body > .pause, .note-page__text .part__body > .pause + * { margin-top: clamp(32px, 3.4vw, 48px); }
+
+/* A conversation: a colored circle and the name, then the words. On a wide page the names stand in the space beside the text. */
+.says { --voice: var(--orange); position: relative; }
+.says--2 { --voice: var(--green); }
+.says--3 { --voice: var(--yellow); }
+.says__who { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.says__who::before { content: ""; flex: none; width: 13px; height: 13px; border-radius: 50%; background: var(--voice); }
+@media (min-width: 900px) {
+  .says__who { position: absolute; top: 0; inset-inline-end: calc(100% + 28px); flex-direction: row-reverse; }
+}
 .points { padding-inline-start: 1.25em; }
 ul.points { list-style: disc; }
 ol.points { list-style: decimal; }
@@ -134,4 +147,5 @@ ol.points { list-style: decimal; }
   .part { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
   .part__title { grid-column: 1 / span 5; }
   .part__body { grid-column: 6 / -1; }
+  .part__body--first { margin-inline-start: calc((100% + var(--gutter)) * 5 / 12); }
 }

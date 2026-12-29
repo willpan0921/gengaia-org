@@ -15,7 +15,7 @@
      by        the writer. Several writers: a comma between them. "Cite this" is made from this, the title, the date and the number.
      apa       only if you want it: the title for the APA style, with small letters ('The title of a note')
      booklet   a small book in place of the text, for a set of poems for example. See field-notes/note-2.js.
-     A long note may have a file of its own, like field-notes/note-2.js or incubator/project-1.js. Name that file in index.html, above js/notes.js.
+     A long note may have a file of its own, like field-notes/note-2.js, circle/session-1.js or incubator/project-1.js. Name that file in index.html, above js/notes.js.
      listImage a picture that stands only in the list, not at the top of the page (wide, 5:3)
      credit    who made that picture, at the foot of the page: { en: 'Photo: [the name](https://...)' }
      text      leave an empty line between two paragraphs. A line that starts with ## is a small heading, with # a large one.
@@ -24,6 +24,8 @@
                | one | two |  is a row of a table. The first row is its heading.
                ![what the picture shows](folder/picture.jpg 1200x800) The caption.     1200x800: its width and height.
                Pictures on lines right under each other stand side by side.
+               Will, 7 :: Who are you?     is spoken: the name, two colons, the words. See circle/session-1.js.
+               ---     alone on a line is a line across.
 
        {
          number: 1,
@@ -87,7 +89,12 @@ window.PROJECTS = (window.PROJECTS || []).concat([
     }
     /* **bold**, *slanted* and [links](address) inside a line. The text is never read as HTML. */
     function unbroken(el, s) {                             // a name such as C-CHANGE or Co-Lab stays on one line
-      s.split(/(\b[A-Z][a-z]?-[A-Z]\w+)/).forEach(function (t, i) { if (t) el.appendChild(i % 2 ? make('span', 'whole', t) : document.createTextNode(t)); });
+      s.split(/(\b[A-Z][a-z]?-[A-Z]\w+|[\u4e00-\u9fff]+)/).forEach(function (t, i) {
+        if (!t) return;
+        const part = i % 2 ? make('span', 'whole', t) : document.createTextNode(t);
+        if (i % 2 && /[\u4e00-\u9fff]/.test(t)) { part.lang = 'zh'; part.className = ''; }      // Chinese words in a text: read aloud as Chinese
+        el.appendChild(part);
+      });
       return el;
     }
     function inline(el, s) {
@@ -103,9 +110,12 @@ window.PROJECTS = (window.PROJECTS || []).concat([
     }
     /* The text of a note: headings, paragraphs, lists, tables and pictures. Each large heading (#) begins a part of the page. */
     function write(box, source) {
-      const large = /^# /m.test(source);
+      const large = /^# /m.test(source), voices = [];
       let into = box;
-      if (large) box.classList.add('has-parts');
+      if (large) {
+        box.classList.add('has-parts');
+        if (!/^\s*# /.test(source)) { into = make('div', 'part__body part__body--first'); box.appendChild(into); }   // what stands before the first large heading
+      }
       source.split(/\n\s*\n/).forEach(function (part) {
         const lines = part.trim().split(/\s*\n\s*/), first = lines[0];
         if (!first) return;
@@ -140,6 +150,12 @@ window.PROJECTS = (window.PROJECTS || []).concat([
           });
           if (lines.length > 1) row.classList.add('photos--row');
           into.appendChild(row);
+        } else if (first === '---') into.appendChild(make('hr', 'pause'));
+        else if (/^[^:]{1,40} :: /.test(first)) {             // somebody speaks. The first speaker is orange, the second green
+          const said = lines.join(' '), at = said.indexOf(' :: '), who = said.slice(0, at), p = make('p', 'says');
+          if (voices.indexOf(who) < 0) voices.push(who);
+          p.classList.add('says--' + (voices.indexOf(who) % 3 + 1));
+          p.append(make('strong', 'says__who', who), ' '); into.appendChild(inline(p, said.slice(at + 4)));
         } else into.appendChild(inline(make('p'), lines.join(' ')));
       });
     }
