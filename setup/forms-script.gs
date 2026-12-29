@@ -3,7 +3,13 @@
  *
  * This script lives inside the spreadsheet "GenGaia mailing list" (Extensions > Apps Script).
  * The website sends it two kinds of form:
- *   a sign-up for the mailing list   ->  one new row on the tab "Sign-ups"
+ *   a sign-up                        ->  one new row on the tab "Sign-ups" of each list it belongs to:
+ *        only the mailing list       ->  GenGaia mailing list
+ *        register for The Circle     ->  GenGaia Circle     and GenGaia mailing list
+ *        register for The Incubator  ->  GenGaia Incubator  and GenGaia mailing list
+ *        register for both           ->  all three
+ *      So the mailing list is always everyone: Circle + Incubator + those who only want the mailing list.
+ *      Nobody is on a list twice.
  *   a question from the Contact page ->  one email to GenGaia, and one new row on the tab "Questions"
  *                                        (the row keeps the question itself only if the email could not be sent)
  *
@@ -17,6 +23,10 @@
 var TO = 'gengaia.org@gmail.com';   // where a question is sent
 var SIGNUPS = 'Sign-ups';           // the names of the two tabs. Row 1 of each tab holds the headings
 var QUESTIONS = 'Questions';
+var LISTS = 'Lists';                // which spreadsheet belongs to The Circle and which to The Incubator: name in A, link in B
+
+/* What the website sends as "list", and the lists it means besides the mailing list. */
+var REGISTERS = { mailing: [], circle: ['Circle'], incubator: ['Incubator'], both: ['Circle', 'Incubator'] };
 
 /* Limits. The address of this web app is public, so anybody can send it forms. These numbers keep a
    stranger from filling the spreadsheet or the inbox. A free Google account may send about 100 emails
@@ -45,10 +55,10 @@ function doPost(e) {
   return reply(answer);
 }
 
-/** Opening the address in a browser shows that the script is online, and whether it finds the two tabs. */
+/** Opening the address in a browser shows that the script is online, and whether it finds all the lists. */
 function doGet() {
   var ready = false;
-  try { tab(SIGNUPS); tab(QUESTIONS); ready = true; } catch (err) { console.error(String(err && err.message)); }
+  try { tab(SIGNUPS); tab(QUESTIONS); REGISTERS.both.forEach(book); ready = true; } catch (err) { console.error(String(err && err.message)); }
   return reply({ ok: true, what: 'GenGaia forms', ready: ready });
 }
 
@@ -67,7 +77,8 @@ function take(form) {
 }
 
 function signUp(form) {
-  var email = one(form.email, 200).toLowerCase(), name = one(form.name, 80), page = one(form.page, 40);
+  var email = one(form.email, 200).toLowerCase(), name = one(form.name, 80), list = one(form.list, 20) || 'mailing';
+  if (!REGISTERS.hasOwnProperty(list)) return { ok: false, why: 'not understood' };
   if (!EMAIL.test(email)) return { ok: false, why: 'email' };
   var lock = LockService.getScriptLock();
   lock.waitLock(8000);
@@ -75,17 +86,36 @@ function signUp(form) {
     /* Counted before the list is looked at: on a full day a known and an unknown address get the same answer,
        so nobody can find out from the answers who is on the list. */
     if (!count('signups', MAX_SIGNUPS_A_DAY)) return { ok: false, why: 'full' };
-    var sheet = tab(SIGNUPS), last = sheet.getLastRow(), i;
-    if (last > 1) {                                   // already on the list: nothing to add
-      var have = sheet.getRange(2, 2, last - 1, 1).getValues();
-      for (i = 0; i < have.length; i++) if (String(have[i][0]).replace(/^'/, '').toLowerCase().trim() === email) return { ok: true };
+    /* All sheets are opened before anything is written: if one is missing, nobody ends up on half of the lists. */
+    var everyone = tab(SIGNUPS), own = REGISTERS[list].map(book), row, cell, now = [];
+    own.forEach(function (sheet) {
+      if (!find(sheet, email)) add(sheet, [new Date(), text(email), text(name)]);
+    });
+    row = find(everyone, email);
+    if (!row) add(everyone, [new Date(), text(email), text(name), text(REGISTERS[list].join(', ') || 'Mailing list')]);
+    else if (own.length) {                            // on the mailing list already, and registering now: note it in "Signed up for"
+      cell = everyone.getRange(row, 4);
+      now = plain(cell.getValue()).split(', ').concat(REGISTERS[list]);
+      cell.setValue(text(REGISTERS.both.filter(function (name) { return now.indexOf(name) !== -1; }).join(', ')));
     }
-    sheet.appendRow([new Date(), text(email), text(name), text(page), false]);
-    sheet.getRange(sheet.getLastRow(), 5).insertCheckboxes();   // "Added to group": tick it when the person is in the Google Group
   } finally {
     lock.releaseLock();
   }
   return { ok: true };
+}
+
+/** The row of this address on a list, or 0. The address is in column B. */
+function find(sheet, email) {
+  var last = sheet.getLastRow(), have, i;
+  if (last < 2) return 0;
+  have = sheet.getRange(2, 2, last - 1, 1).getValues();
+  for (i = 0; i < have.length; i++) if (plain(have[i][0]).toLowerCase().trim() === email) return i + 2;
+  return 0;
+}
+/** One new row, with the tick box "Added to group" at its end: tick it when the person is in the Google Group. */
+function add(sheet, cells) {
+  sheet.appendRow(cells.concat(false));
+  sheet.getRange(sheet.getLastRow(), cells.length + 1).insertCheckboxes();
 }
 
 function question(form) {
@@ -131,6 +161,14 @@ function tab(name) {
   return sheet;
 }
 
+/** The tab "Sign-ups" of the spreadsheet of The Circle or The Incubator. setUp noted which spreadsheet that is. */
+function book(name) {
+  var id = PropertiesService.getScriptProperties().getProperty('list ' + name);
+  var sheet = id ? SpreadsheetApp.openById(id).getSheetByName(SIGNUPS) : null;
+  if (!sheet) throw new Error('The spreadsheet of "' + name + '" was not found. Look at the tab "' + LISTS + '", then run setUp again.');
+  return sheet;
+}
+
 /** Count one more of this kind today. False when today's limit is reached. Counts of earlier days are forgotten. */
 function count(kind, most) {
   var store = PropertiesService.getScriptProperties();
@@ -163,13 +201,24 @@ function text(value) {
   return value === '' ? '' : "'" + value;
 }
 
+/** What a cell says, without that apostrophe. */
+function plain(value) {
+  return String(value).replace(/^'/, '');
+}
+
 /**
  * Run this once, by hand (choose "setUp" at the top of the editor and press Run).
  * Google asks for permission to use the spreadsheet and to send email as you: allow all of it.
- * It checks that the two tabs are there, notes which spreadsheet this is, and sends one test email to GenGaia.
+ * It notes which spreadsheets the three lists are in, checks that they open, and sends one test email to GenGaia.
+ * Run it again if a link on the tab "Lists" changes.
  */
 function setUp() {
   PropertiesService.getScriptProperties().setProperty('sheet', SpreadsheetApp.getActiveSpreadsheet().getId());
   tab(SIGNUPS); tab(QUESTIONS);
+  tab(LISTS).getDataRange().getValues().slice(1).forEach(function (row) {
+    var id = /\/d\/([\w-]+)/.exec(String(row[1]));
+    if (id) PropertiesService.getScriptProperties().setProperty('list ' + String(row[0]).trim(), id[1]);
+  });
+  REGISTERS.both.forEach(book);
   MailApp.sendEmail({ to: TO, name: 'GenGaia website', subject: 'The website forms are set up', body: 'This is a test from the script behind the forms of the GenGaia website. Nothing else to do.' });
 }

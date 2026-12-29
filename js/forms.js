@@ -1,12 +1,13 @@
 /* ==========================================================================
    GenGaia: js/forms.js
-   The two forms of the site: the mailing list (home page, "Join the mailing list") and
+   The two forms of the site: the sign-up (home page: the mailing list, The Circle, The Incubator) and
    "Have questions?" (Contact).
 
    How a form is sent
    ENDPOINT, just below, is the address of a small Google Apps Script web app that belongs to
    GenGaia (README.md, "The two forms", says how to set it up). It writes a sign-up into the
-   mailing list spreadsheet, and it sends a question as an email to gengaia.org@gmail.com.
+   spreadsheets (whoever registers for The Circle or The Incubator goes on the mailing list too),
+   and it sends a question as an email to gengaia.org@gmail.com.
    While ENDPOINT is empty, or in a browser too old to reach it, a form opens the reader's own
    email app instead, with the message already written and addressed.
 
@@ -44,7 +45,7 @@
     }
     function words(key) { return status.getAttribute('data-' + key) || ''; }
     function fields() {
-      return Array.prototype.filter.call(form.elements, function (f) { return f.name && f.type !== 'submit'; });
+      return Array.prototype.filter.call(form.elements, function (f) { return f.name && f.type !== 'submit' && (f.type !== 'radio' || f.checked); });   // of the choices, only the chosen one
     }
     function clean(f) {                                // one line for a field, the lines as they are for a message
       var v = f.value.replace(/\r\n?/g, '\n');
@@ -84,6 +85,17 @@
     form.addEventListener('input', function (e) {       // a marked field is being put right: its mark and its sentence go
       if (e.target.getAttribute && e.target.getAttribute('aria-invalid')) unmark(e.target);
     });
+
+    /* A first name is needed to register, and optional for the mailing list alone (data-named on the choice). */
+    function choose() {
+      var name = form.elements.name, hint = form.querySelector('[data-optional]'), chosen = form.querySelector('input[type="radio"]:checked');
+      if (!hint || !chosen) return;
+      name.required = hint.hidden = chosen.hasAttribute('data-named');
+      if (!name.required) unmark(name);
+    }
+    form.addEventListener('change', choose);
+    form.addEventListener('reset', function () { setTimeout(choose, 0); });      // after the fields are empty again
+    choose();                                          // a browser may bring back an earlier choice
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -145,12 +157,14 @@
 
     // Open the reader's email app with the message written and addressed. The reader sends it.
     function mail(data) {
-      var start = 'mailto:' + ADDRESS + '?subject=' + encodeURIComponent(form.getAttribute('data-subject') || 'GenGaia') + '&body=';
+      var chosen = form.querySelector('input[type="radio"]:checked');
+      function said(key) { return (chosen || form).getAttribute(key); }          // the words of the choice, or of the form where there is none
+      var start = 'mailto:' + ADDRESS + '?subject=' + encodeURIComponent(said('data-subject') || 'GenGaia') + '&body=';
       var lines = [], facts = [], link, href;
-      if (form.getAttribute('data-body')) lines.push(form.getAttribute('data-body'), '');
+      if (said('data-body')) lines.push(said('data-body'), '');
       fields().forEach(function (f) {
         if (f.tagName === 'TEXTAREA' || f.hasAttribute('data-trap') || !data[f.name]) return;
-        facts.push((f.getAttribute('data-word') || f.name) + ': ' + data[f.name]);
+        facts.push((f.getAttribute('data-word') || f.name) + ': ' + (f.getAttribute('data-say') || data[f.name]));
       });
       href = start + encodeURIComponent(lines.concat(data.message ? [data.message.replace(/\n/g, '\r\n'), ''] : [], facts).join('\r\n'));   // an email wants its lines to end this way
       if (href.length > LONGEST && data.message) {     // too long for some email apps: the reader copies the question in

@@ -176,8 +176,6 @@ html:not(.js) .view + .view { border-top: 1px solid var(--teal); }
 /* ---- Join ---- */
 .join { padding-block: var(--section); }
 .join__actions { display: grid; row-gap: 20px; justify-items: start; margin-top: clamp(14px, 1.6vw, 24px); }
-.join__register { max-width: var(--measure); margin-top: 28px; }
-.join__register > .link { margin-top: 0.6em; }
 .join__note { max-width: calc(26 * var(--fs-body)); font-size: var(--fs-small); }   /* as wide as the fields */
 
 @media (min-width: 900px) {

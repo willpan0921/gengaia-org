@@ -58,8 +58,8 @@
      them, add ?v=2 after its name here (css/base.css?v=2, next time ?v=3), so that no reader gets the new page
      with an old copy of a file. -->
 <link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/home.css?v=7">
-<link rel="stylesheet" href="css/pages.css?v=5">
+<link rel="stylesheet" href="css/home.css?v=8">
+<link rel="stylesheet" href="css/pages.css?v=6">
 <link rel="stylesheet" href="css/notes.css">
 <link rel="stylesheet" href="css/globe.css">
 <link rel="stylesheet" href="css/layers.css?v=2">
@@ -75,7 +75,7 @@
 <script defer src="js/calendar.js" blocking="render"></script>
 <script defer src="js/layers.js" blocking="render"></script>
 <script defer src="js/globe.js?v=2" blocking="render"></script>
-<script defer src="js/forms.js"></script>
+<script defer src="js/forms.js?v=2"></script>
 <script defer src="js/notes-words.js" blocking="render"></script>
 <script defer src="js/notes.js" blocking="render"></script>
 </head>
@@ -599,16 +599,28 @@
           <h2 class="display" id="join-title">Join the mailing list</h2>
           <p class="statement"><span class="line">News from GenGaia, by email.</span> <span class="line">Only when there is something new.</span></p>
           <div class="join__actions">
-            <form class="form js-only" id="signup" data-form="signup" novalidate
-                  data-subject="Mailing list" data-body="Please add me to the GenGaia mailing list.">
+            <form class="form js-only" id="signup" data-form="signup" novalidate>
+              <!-- What the person signs up for. Everybody who registers is put on the mailing list too (setup/forms-script.gs).
+                   data-say, data-subject and data-body: the words of the email, while the form opens an email app. -->
+              <fieldset class="choices">
+                <legend>What would you like to join?</legend>
+                <label class="choice"><input type="radio" name="list" value="mailing" checked data-word="Joining" data-say="Mailing list"
+                       data-subject="Mailing list" data-body="Please add me to the GenGaia mailing list."> Only the mailing list</label>
+                <label class="choice"><input type="radio" name="list" value="circle" data-named data-word="Joining" data-say="The Circle"
+                       data-subject="Register for The Circle" data-body="I would like to register for The Circle. Please add me to the mailing list too."> Register for The Circle</label>
+                <label class="choice"><input type="radio" name="list" value="incubator" data-named data-word="Joining" data-say="The Incubator"
+                       data-subject="Register for The Incubator" data-body="I would like to register for The Incubator. Please add me to the mailing list too."> Register for The Incubator</label>
+                <label class="choice"><input type="radio" name="list" value="both" data-named data-word="Joining" data-say="The Circle and The Incubator"
+                       data-subject="Register for The Circle and The Incubator" data-body="I would like to register for The Circle and The Incubator. Please add me to the mailing list too."> Register for both</label>
+              </fieldset>
               <p class="field">
                 <label for="signup-email">Your email</label>
                 <input id="signup-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="200" required
                        data-word="Email" data-missing="Please write your email address." data-wrong="Please check your email address.">
               </p>
               <p class="field">
-                <label for="signup-name">First name <span class="field__hint">(optional)</span></label>
-                <input id="signup-name" name="name" type="text" dir="auto" autocomplete="given-name" maxlength="80" data-word="First name">
+                <label for="signup-name">First name <span class="field__hint" data-optional>(optional)</span></label>
+                <input id="signup-name" name="name" type="text" dir="auto" autocomplete="given-name" maxlength="80" data-word="First name" data-missing="Please write your first name.">
               </p>
               <!-- Not for people: a field that only a program fills in. What it catches is not added to the list. -->
               <p class="visually-hidden" aria-hidden="true">
@@ -618,17 +630,12 @@
               <button class="btn" type="submit">Sign up</button>
               <p class="form__status" id="signup-status" role="status"
                  data-sending="Sending."
-                 data-done="Thank you. We have your address."
+                 data-done="Thank you. We have your sign-up."
                  data-failed="That did not work. Please try again, or write to gengaia.org@gmail.com."
-                 data-mail="Your email app should open now, with a message ready. Press send there to join. If nothing opens, write to gengaia.org@gmail.com."></p>
+                 data-mail="Your email app should open now, with a message ready. Press send there to sign up. If nothing opens, write to gengaia.org@gmail.com."></p>
             </form>
-            <p class="js-none">To join, write to <a href="mailto:gengaia.org@gmail.com?subject=Mailing%20list">gengaia.org@gmail.com</a>.</p>
-            <p class="join__note">We use your email address, and your first name if you give it, only to send you GenGaia news. If you are under 16, ask a parent or guardian first. To leave the list, write to <span class="whole">gengaia.org@gmail.com</span> at any time.</p>
-            <div class="join__register" id="register">
-              <h3 class="label">Register</h3>
-              <p>Would you like to join The Circle or The Incubator? Send us an email to register. If you are under 18, ask a parent or guardian first.</p>
-              <a class="link" href="mailto:gengaia.org@gmail.com?subject=Register%20for%20GenGaia&amp;body=I%20would%20like%20to%20register%20for%20(The%20Circle%20or%20The%20Incubator)%3A%20">Register by email</a>
-            </div>
+            <p class="js-none">To join the mailing list, or to register for The Circle or The Incubator, write to <a href="mailto:gengaia.org@gmail.com?subject=Sign%20up">gengaia.org@gmail.com</a>.</p>
+            <p class="join__note">Everyone who registers for The Circle or The Incubator is on the mailing list too. We use your email address and first name only to write to you about what you join. If you are under 18, ask a parent or guardian first. To leave, write to <span class="whole">gengaia.org@gmail.com</span> at any time.</p>
           </div>
         </div>
       </div>

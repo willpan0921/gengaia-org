@@ -48,7 +48,7 @@
 }
 
 /* An inner address of the home page stops a little below the window edge, so the heading has air above it and its focus ring is whole. */
-#about, #who, #mission, #branches, #goals, #register, #circles, #story, #impact, #partners, #layers { scroll-margin-top: 24px; }
+#about, #who, #mission, #branches, #goals, #circles, #story, #impact, #partners, #layers { scroll-margin-top: 24px; }
 
 .lead { margin-top: clamp(24px, 3vw, 40px); }
 .view .lead + .entries { margin-top: clamp(56px, 7.4vw, 104px); }
@@ -125,6 +125,10 @@
 }
 .field textarea { min-height: 9.2em; resize: vertical; }
 .field :is(input, textarea)[aria-invalid="true"] { border-width: 3px; padding: 10.5px 14.5px; }   /* a field to put right: a thicker outline, and a sentence under it says what is missing */
+.choices { display: grid; row-gap: 2px; width: 100%; margin: 0; padding: 0; border: 0; }   /* what to sign up for: one line for each choice, 44px high for a finger */
+.choices legend { padding: 0; margin-bottom: 4px; font: 600 var(--fs-small)/1.35 var(--font-body); }
+.choice { display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; }
+.choice input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--teal); cursor: pointer; }
 .field__error { font: 600 var(--fs-small)/1.45 var(--font-body); }
 .field__error:empty { display: none; }
 .form [data-trap] { display: block; width: 1px; padding: 0; border: 0; }   /* the unseen field for programs that fill in every field: it takes no room */
