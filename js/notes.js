@@ -15,8 +15,14 @@
      by        the writer. Several writers: a comma between them. "Cite this" is made from this, the title, the date and the number.
      apa       only if you want it: the title for the APA style, with small letters ('The title of a note')
      booklet   a small book in place of the text, for a set of poems for example. See field-notes/note-2.js.
-     A long note may have a file of its own, like field-notes/note-2.js. Name that file in index.html, above js/notes.js.
-     text      leave an empty line between two paragraphs. A line that starts with ## is a small heading.
+     A long note may have a file of its own, like field-notes/note-2.js or incubator/project-1.js. Name that file in index.html, above js/notes.js.
+     listImage a picture that stands only in the list, not at the top of the page (wide, 5:3)
+     text      leave an empty line between two paragraphs. A line that starts with ## is a small heading, with # a large one.
+               **bold**   *slanted*   [the words of a link](https://...)
+               A line that starts with "- " is a point in a list, with "1. " a point with a number.
+               | one | two |  is a row of a table. The first row is its heading.
+               ![what the picture shows](folder/picture.jpg 1200x800) The caption.     1200x800: its width and height.
+               Pictures on lines right under each other stand side by side.
 
        {
          number: 1,
@@ -78,6 +84,64 @@ window.PROJECTS = (window.PROJECTS || []).concat([
       if (text) el.textContent = text;
       return el;
     }
+    /* **bold**, *slanted* and [links](address) inside a line. The text is never read as HTML. */
+    function unbroken(el, s) {                             // a name such as C-CHANGE or Co-Lab stays on one line
+      s.split(/(\b[A-Z][a-z]?-[A-Z]\w+)/).forEach(function (t, i) { if (t) el.appendChild(i % 2 ? make('span', 'whole', t) : document.createTextNode(t)); });
+      return el;
+    }
+    function inline(el, s) {
+      const mark = /\*\*(.+?)\*\*|\*(.+?)\*|\[([^\]]+)\]\(([^)\s]+)\)/g;
+      let at = 0, m;
+      while ((m = mark.exec(s))) {
+        unbroken(el, s.slice(at, m.index));
+        const a = make(m[1] ? 'strong' : m[2] ? 'em' : 'a', '', m[1] || m[2] || m[3]);
+        if (m[4]) { if (/^(https?:|mailto:|#)/.test(m[4])) a.href = m[4]; }
+        el.appendChild(a); at = mark.lastIndex;
+      }
+      return unbroken(el, s.slice(at));
+    }
+    /* The text of a note: headings, paragraphs, lists, tables and pictures. Each large heading (#) begins a part of the page. */
+    function write(box, source) {
+      const large = /^# /m.test(source);
+      let into = box;
+      if (large) box.classList.add('has-parts');
+      source.split(/\n\s*\n/).forEach(function (part) {
+        const lines = part.trim().split(/\s*\n\s*/), first = lines[0];
+        if (!first) return;
+        const all = function (r) { return lines.every(function (l) { return r.test(l); }); };
+        if (/^# /.test(first)) {
+          const s = make('section', 'part'); into = make('div', 'part__body');
+          s.append(unbroken(make('h2', 'title part__title'), lines.join(' ').slice(2)), into); box.appendChild(s);
+        } else if (/^## /.test(first)) into.appendChild(unbroken(make(large ? 'h3' : 'h2', 'label'), lines.join(' ').slice(3)));
+        else if (all(/^- /) || all(/^\d+\. /)) {
+          const l = make(first.charAt(0) === '-' ? 'ul' : 'ol', 'points');
+          lines.forEach(function (t) { l.appendChild(inline(make('li'), t.replace(/^(-|\d+\.) /, ''))); });
+          into.appendChild(l);
+        } else if (all(/^\|.*\|$/)) {
+          const t = make('table', 'facts'), body = make('tbody');
+          lines.forEach(function (line, i) {
+            const row = make('tr');
+            line.slice(1, -1).split('|').forEach(function (c) { const cell = make(i ? 'td' : 'th'); if (!i) cell.scope = 'col'; row.appendChild(inline(cell, c.trim())); });
+            if (i) body.appendChild(row); else { const h = make('thead'); h.appendChild(row); t.appendChild(h); }
+          });
+          t.classList.add('facts--' + t.rows[0].cells.length);
+          t.appendChild(body); into.appendChild(t);
+        } else if (all(/^!\[/)) {
+          const row = make('div', 'photos');
+          lines.forEach(function (line) {
+            const m = /^!\[([^\]]*)\]\((\S+)(?: (\d+)x(\d+))?\)\s*(.*)$/.exec(line); if (!m) return;
+            const f = make('figure'), img = make('img');
+            img.loading = 'lazy'; img.alt = m[1];
+            if (m[3]) { img.width = m[3]; img.height = m[4]; f.style.setProperty('--shape', (m[3] / m[4]).toFixed(3)); if (+m[4] > +m[3]) f.className = 'is-tall'; }
+            img.src = m[2]; f.appendChild(img);
+            if (m[5]) f.appendChild(inline(make('figcaption'), m[5]));
+            row.appendChild(f);
+          });
+          if (lines.length > 1) row.classList.add('photos--row');
+          into.appendChild(row);
+        } else into.appendChild(inline(make('p'), lines.join(' ')));
+      });
+    }
     /* The words of a note in the chosen language, or in English when that language is missing. */
     function say(el, part) {
       if (!part) return el;
@@ -105,8 +169,9 @@ window.PROJECTS = (window.PROJECTS || []).concat([
     }
     function picture(note, inList) {
       const box = make('div', 'note__picture');
-      if (note.image) {
-        const img = make('img'); img.src = note.image; img.loading = 'lazy';
+      const file = inList && note.listImage || note.image;
+      if (file) {
+        const img = make('img'); img.src = file; img.loading = 'lazy';
         img.alt = inList || !note.alt ? '' : note.alt[lang] || note.alt.en || '';
         box.appendChild(img);
       } else if (inList) box.appendChild(document.getElementById('notes-rings').content.cloneNode(true));
@@ -157,10 +222,7 @@ window.PROJECTS = (window.PROJECTS || []).concat([
         if (n.image) el.appendChild(picture(n, false));
         const text = make('div', 'note-page__text'), source = n.text && (n.text[lang] || n.text.en) || '';
         if (n.text && !n.text[lang] && lang !== 'en') { text.lang = 'en'; text.dir = 'ltr'; }
-        source.split(/\n\s*\n/).forEach(function (part) {
-          part = part.trim().replace(/\s*\n\s*/g, ' ');
-          if (part) text.appendChild(part.indexOf('## ') === 0 ? make('h2', 'label', part.slice(3)) : make('p', '', part));
-        });
+        write(text, source);
         if (source) el.appendChild(text);
         articles[i].parts.forEach(function (p) { p.words(words[lang], lang); });
       });
