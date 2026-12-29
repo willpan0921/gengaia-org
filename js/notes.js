@@ -26,6 +26,7 @@
                Pictures on lines right under each other stand side by side.
                Will, 7 :: Who are you?     is spoken: the name, two colons, the words. See circle/session-1.js.
                ---     alone on a line is a line across.
+               ===     alone on a line, in a text with large headings: what comes after it stands at the very left, for the last words.
 
        {
          number: 1,
@@ -150,12 +151,13 @@ window.PROJECTS = (window.PROJECTS || []).concat([
           });
           if (lines.length > 1) row.classList.add('photos--row');
           into.appendChild(row);
-        } else if (first === '---') into.appendChild(make('hr', 'pause'));
+        } else if (first === '===' && large) { into = make('div', 'part__body part__body--last'); box.appendChild(into); }
+        else if (first === '---') into.appendChild(make('hr', 'pause'));
         else if (/^[^:]{1,40} :: /.test(first)) {             // somebody speaks. The first speaker is orange, the second green
           const said = lines.join(' '), at = said.indexOf(' :: '), who = said.slice(0, at), p = make('p', 'says');
           if (voices.indexOf(who) < 0) voices.push(who);
           p.classList.add('says--' + (voices.indexOf(who) % 3 + 1));
-          p.append(make('strong', 'says__who', who), ' '); into.appendChild(inline(p, said.slice(at + 4)));
+          p.append(make('strong', 'says__who', who), ' '); into.classList.add('has-voices'); into.appendChild(inline(p, said.slice(at + 4)));
         } else into.appendChild(inline(make('p'), lines.join(' ')));
       });
     }

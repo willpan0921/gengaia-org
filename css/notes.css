@@ -99,7 +99,8 @@
 .note-page__text.has-parts { max-width: none; }
 .part { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 18px; padding-top: clamp(28px, 3vw, 40px); border-top: 1px solid var(--line); }
 .note-page__text > .part + .part { margin-top: clamp(48px, 5.4vw, 76px); }
-.part__body--first + .part { margin-top: clamp(48px, 5.4vw, 76px); }
+.part__body--first + .part, .note-page__text > .part__body--last { margin-top: clamp(48px, 5.4vw, 76px); }
+.part__body--last { padding-top: clamp(28px, 3vw, 40px); border-top: 1px solid var(--line); }
 .part__title { text-wrap: balance; }
 .part__body > * + * { margin-top: 0.95em; }
 .part__body > * + .label { margin-top: 2.2em; }
@@ -158,5 +159,5 @@ ol.points { list-style: decimal; }
   .part { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
   .part__title { grid-column: 1 / span 5; }
   .part__body { grid-column: 6 / -1; }
-  .part__body--first { margin-inline-start: calc((100% + var(--gutter)) * 5 / 12); }
+  .part__body--first.has-voices { margin-inline-start: calc((100% + var(--gutter)) * 5 / 12); }
 }

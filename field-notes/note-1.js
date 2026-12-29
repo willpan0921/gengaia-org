@@ -23,13 +23,6 @@ window.NOTES.push({
     fr: 'Vivre ancré, vivre en équilibre, continuer à vivre',
     ar: 'عِش متجذّرًا، عِش متوازنًا، وواصل العيش'
   },
-  summary: {
-    en: 'We keep building something new to fix the last thing we built. The first Field Note starts with us: a motto for staying human in the middle of technology, climate change, and war.',
-    zh: '我们不断造出新的东西，去修补上一个造出来的东西。第一篇田野笔记从我们自己开始：在技术、气候变化和战争之中，一句关于如何保持人性的座右铭。（正文为英文。）',
-    es: 'Seguimos construyendo algo nuevo para arreglar lo último que construimos. La primera nota de campo empieza por nosotros: un lema para seguir siendo humanos en medio de la tecnología, el cambio climático y la guerra. (El texto está en inglés.)',
-    fr: 'Nous construisons sans cesse du nouveau pour réparer ce que nous venons de construire. La première note de terrain commence par nous : une devise pour rester humains au milieu de la technologie, du changement climatique et de la guerre. (Le texte est en anglais.)',
-    ar: 'نبني دائمًا شيئًا جديدًا لنصلح آخر ما بنيناه. تبدأ أول ملاحظة ميدانية بنا نحن: شعار للبقاء بشرًا وسط التكنولوجيا وتغيّر المناخ والحرب. (النص بالإنجليزية.)'
-  },
   by: 'William Pan',
   credit: {
     en: 'Photo: [Earthrise](https://images.nasa.gov/details/as08-14-2383), taken from Apollo 8 on December 24, 1968. NASA.',
@@ -96,6 +89,8 @@ So every single time we want to invent a tool, I want us to ask the rudimentary 
 The loop keeps going as long as we only ask what to build next. I want to start with who we are.
 
 That’s what Field Notes is for. I want to use philosophy on real humanitarian problems in the international community like the climate, technology, and war, and help us make peace with ourselves and our world—both living and nonliving.
+
+===
 
 Live grounded, because everything we’ll ever build comes out of the same ground.
 
