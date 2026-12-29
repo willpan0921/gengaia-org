@@ -36,10 +36,8 @@ html:not(.js) .view + .view { border-top: 1px solid var(--teal); }
    6.55 times the type size wide. --fs-hero is the site's headline size, or smaller where that line would
    not fit the room it has. The two numbers beside the globe use the same size (css/globe.css). */
 #home { --fs-hero: min(var(--fs-display), calc((100vw - 2 * var(--pad)) / 6.75)); }
-/* The first headings of the parts under the globe have the size of the headline, and the large size is a little
-   smaller here than on the other pages: so the home page keeps four sizes of type. */
+/* The first headings of the parts under the globe have the size of the headline. */
 #home .display { font-size: var(--fs-hero); }
-#home { --fs-large: clamp(1.625rem, 1.2125rem + 1.4vw, 2.5rem); }
 
 /* The intro: the words on the left line, the four circles of the logo on the right. */
 .hero { padding-top: var(--view-top); }

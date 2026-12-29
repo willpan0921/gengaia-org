@@ -50,7 +50,7 @@
 /* An inner address of the home page stops a little below the window edge, so the heading has air above it and its focus ring is whole. */
 #about, #who, #mission, #branches, #goals, #circles, #story, #impact, #partners, #layers { scroll-margin-top: 24px; }
 
-.lead { margin-top: clamp(24px, 3vw, 40px); }
+.lead { margin-top: clamp(12px, 1.4vw, 20px); }
 .view .lead + .entries { margin-top: clamp(56px, 7.4vw, 104px); }
 
 /* A view with a figure in its right columns. Views whose pages are still to be filled (Field Notes, Incubator,
@@ -66,12 +66,12 @@
 .soon__note > .link { margin-top: 0.6em; }
 @media (min-width: 1024px) {
   .view--fig { min-height: calc(var(--view-top) + var(--fig) + var(--section)); }
-  .view--fig .wrap > * { max-width: calc(6.6 * var(--fs-display)); }
+  .view--fig .wrap > * { max-width: max(calc(6.6 * var(--fs-display)), var(--measure)); }
   .view--fig .wrap > :is(.entries, .soon__note) { max-width: var(--measure); }
   .rings {
     position: absolute; top: var(--view-top); width: var(--fig); margin: 0;
-    /* clear of the headline, and a fifth of it past the right edge */
-    left: max(calc(var(--edge) + 7.2 * var(--fs-display)), calc(100% - 0.8 * var(--fig)));
+    /* clear of the words, and a fifth of it past the right edge */
+    left: max(calc(var(--edge) + var(--measure) + 48px), calc(100% - 0.8 * var(--fig)));
   }
 }
 
