@@ -15,7 +15,9 @@ Click **Code**, then **Download ZIP**. Unzip it and open `index.html` in a brows
 | The words on any page | `index.html` |
 | People and places on the globe | the list in `index.html` that starts with `gaia-places`. Search for `To add a person` to see how. |
 | Field Notes: add a note | `NOTES` at the top of `js/notes.js`. An example is there. Pictures go in a folder `field-notes`. |
-| Field Notes in the five languages | `js/notes-words.js` |
+| Circle: add a session | `SESSIONS`, at the same place, in the same way |
+| Incubator: add a project to the Gaia Repository | `PROJECTS`, at the same place, in the same way |
+| The words of these three lists in the five languages | `js/notes-words.js` |
 | Dates of live classes (that page is hidden for now) | `SESSIONS` at the top of `js/calendar.js` |
 | Link to Instagram (YouTube and LinkedIn are hidden for now) | the bottom of `index.html` |
 | Bring back a hidden page (Gaia, Courses, Live classes, Side quests) | `index.html`: search for `hidden for now` |

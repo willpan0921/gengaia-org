@@ -1,6 +1,6 @@
 /* ==========================================================================
    GenGaia: css/notes.css
-   Field Notes: the title and the description, the search, the order and the languages,
+   Field Notes, and the two lists like it (Our sessions on Circle, the Gaia Repository on Incubator): the title and the description, the search, the order and the languages,
    the list of notes, and the page of one note. Built by js/notes.js.
    Start and end (not left and right) are used here, because Arabic runs from right to left.
    ========================================================================== */
@@ -15,6 +15,11 @@
 .notes__head { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
 .notes__intro p + p { margin-top: 0.85em; }
 .notes__intro p:first-child { font-weight: 600; }
+
+/* A list at the foot of a page: it begins under a line across the page. */
+.catalogue { min-height: 0; margin-top: clamp(72px, 8vw, 120px); padding-top: clamp(56px, 6.4vw, 96px); border-top: 1.5px solid var(--teal); }
+.catalogue .notes__intro p:first-child { font-weight: 400; }
+.catalogue .notes__tools { margin-top: clamp(36px, 4vw, 56px); }
 
 /* The tools: search, order, languages. Square, like the buttons of the site. */
 .notes__tools { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: clamp(48px, 5.4vw, 80px); padding-bottom: 28px; border-bottom: 1px solid var(--line); }
@@ -82,7 +87,7 @@
 }
 @media (min-width: 900px) {
   .notes__head { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
-  .notes__head > h1 { grid-column: 1 / span 5; }
+  .notes__head > .notes__title { grid-column: 1 / span 5; }
   .notes__intro { grid-column: 6 / -1; }
   .note-page__text { margin-inline-start: calc((100% + var(--gutter)) * 5 / 12); }
 }

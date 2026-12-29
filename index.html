@@ -15,7 +15,7 @@
      css/base.css      colors, type, the grid, the header, buttons, the night sky behind the globe, the circle drawings
      css/home.css      the home page: the intro, the curve under the globe, About, what we do, what we believe, join
      css/pages.css     the other pages, the calendar, the two forms, the footer
-     css/notes.css     Field Notes
+     css/notes.css     Field Notes, Our sessions (Circle) and the Gaia Repository (Incubator)
      css/globe.css     the Gaia globe
      css/layers.css    the four circles of the logo and the point they share, on the right of the intro
      css/motion.css    the few things that move, and high-contrast mode
@@ -24,7 +24,7 @@
      js/calendar.js    Live classes: the calendar. Add classes at the top of that file.
      js/layers.js      the four circles of the logo and the point they share, on the right of the intro
      js/globe.js       the Gaia globe
-     js/notes.js       Field Notes: the notes are written at the top of this file. js/notes-words.js has the page in five languages.
+     js/notes.js       Field Notes, the sessions and the projects: they are written at the top of this file. js/notes-words.js has their words in five languages.
      brand/            the logo
      fonts/            the two typefaces, with their licenses
 
@@ -45,7 +45,8 @@
     var id = '';
     try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { /* a broken hash means home */ }
     /* Every other address (#about, #join, #network ...) is a place on home. */
-    var view = views.indexOf(id) > -1 ? id : /^note-\d+$/.test(id) ? 'field-notes' : 'home';   // #note-1 is a note on Field Notes
+    var view = views.indexOf(id) > -1 ? id : /^note-\d+$/.test(id) ? 'field-notes' :            // #note-1 is a note on Field Notes
+      /^(sessions|session-\d+)$/.test(id) ? 'circle' : /^(repository|project-\d+)$/.test(id) ? 'incubator' : 'home';
     root.className += ' js';
     root.setAttribute('data-view', view);
   })();
@@ -59,8 +60,8 @@
      with an old copy of a file. -->
 <link rel="stylesheet" href="css/base.css?v=2">
 <link rel="stylesheet" href="css/home.css?v=9">
-<link rel="stylesheet" href="css/pages.css?v=7">
-<link rel="stylesheet" href="css/notes.css">
+<link rel="stylesheet" href="css/pages.css?v=8">
+<link rel="stylesheet" href="css/notes.css?v=2">
 <link rel="stylesheet" href="css/globe.css">
 <link rel="stylesheet" href="css/layers.css?v=2">
 <link rel="stylesheet" href="css/motion.css">
@@ -76,8 +77,8 @@
 <script defer src="js/layers.js" blocking="render"></script>
 <script defer src="js/globe.js?v=2" blocking="render"></script>
 <script defer src="js/forms.js?v=2"></script>
-<script defer src="js/notes-words.js" blocking="render"></script>
-<script defer src="js/notes.js" blocking="render"></script>
+<script defer src="js/notes-words.js?v=2" blocking="render"></script>
+<script defer src="js/notes.js?v=2" blocking="render"></script>
 </head>
 
 <body>
@@ -649,7 +650,7 @@
     <div class="wrap notes">
       <div class="notes__index">
         <div class="notes__head">
-          <h1 class="display" id="field-notes-title" tabindex="-1">Field Notes</h1>
+          <h1 class="display notes__title" id="field-notes-title" tabindex="-1">Field Notes</h1>
           <div class="notes__intro">
             <p>Field Notes is a column edited by William Pan, the founder of GenGaia. Through a philosophical lens, it explores how humanistic systems entangle with the world around us, from technology and the environment to war and peace, geopolitics, and international relations.</p>
             <p>Field notes are what people write when they stop and pay attention to their surroundings, to observe, measure, record, and reflect. People have kept them for almost as long as they’ve had writing. More than 4,500 years ago, an Egyptian crew leader named Merer logged his team’s trips hauling stone for the Great Pyramid. In Babylon, scribes recorded the stars, the weather, the river, and the price of barley side by side. On the island of Lesbos, the philosopher Aristotle studied the creatures of a lagoon and wrote down what he found. In their own ways, they were all asking the same question. What is out there in the world?</p>
@@ -695,8 +696,14 @@
   <!-- =============================== Incubator =============================== -->
   <section class="view" id="incubator" data-title="Incubator — GenGaia" aria-labelledby="incubator-title">
     <div class="wrap">
-      <h1 class="display" id="incubator-title" tabindex="-1">Incubator</h1>
-      <p class="statement lead">For students in grades 9-12.</p>
+      <div class="notes__index">
+      <div class="page-head">
+        <div>
+          <h1 class="display" id="incubator-title" tabindex="-1">Incubator</h1>
+          <p class="statement lead">For students in grades 9-12.</p>
+        </div>
+        <a class="btn" href="#repository">Check out the Gaia Repository!</a>
+      </div>
 
       <div class="entries spread">
         <div class="entry">
@@ -755,7 +762,7 @@
             <p class="statement">Teams finish with a research paper, a club, a business idea, an advocacy initiative, or another passion project of their&nbsp;own.</p>
           </div>
         </div>
-        <div class="entry" id="projects">
+        <div hidden class="entry" id="projects">   <!-- hidden for now: its sentence stands at the Gaia Repository, below -->
           <h2 class="title entry__title">Our projects</h2>
           <div class="entry__body">
             <p class="statement">This is where we will display the research and passion projects that our students&nbsp;conduct.</p>
@@ -778,6 +785,22 @@
           </div>
         </div>
       </div>
+
+      <!-- Gaia Repository: under a line, a list like the one on Field Notes. Its entries are added at the top of js/notes.js,
+           which also puts the search, the order and the languages in front of it. -->
+      <section class="notes catalogue" id="repository" aria-labelledby="repository-title">
+        <div class="notes__head">
+          <h2 class="display notes__title" id="repository-title" tabindex="-1">Gaia Repository</h2>
+          <div class="notes__intro"><p>This is where we will display the research and passion projects that our students&nbsp;conduct.</p></div>
+        </div>
+        <p class="notes__status" role="status">The first project will appear here.</p>
+        <ul class="notes__list" role="list" hidden></ul>
+      </section>
+      </div>
+      <!-- One entry at a time stands here. -->
+      <div class="notes notes__reader" hidden>
+        <div class="notes__bar"><a class="link" href="#repository" data-word="back">All projects</a></div>
+      </div>
     </div>
     <!-- The four circles as empty outlines: hidden for now. To show them, take out hidden here and write class="view view--fig" on the <section>. -->
     <svg hidden class="fig rings" viewBox="0 0 800 800" aria-hidden="true" focusable="false">
@@ -791,8 +814,14 @@
   <!-- ============================= Circle ============================= -->
   <section class="view" id="circle" data-title="Circle — GenGaia" aria-labelledby="circle-title">
     <div class="wrap">
-      <h1 class="display" id="circle-title" tabindex="-1">Circle</h1>
-      <p class="statement lead">For students in grades K-8.</p>
+      <div class="notes__index">
+      <div class="page-head">
+        <div>
+          <h1 class="display" id="circle-title" tabindex="-1">Circle</h1>
+          <p class="statement lead">For students in grades K-8.</p>
+        </div>
+        <a class="btn" href="#sessions">Check out our sessions</a>
+      </div>
 
       <div class="entries spread">
         <div class="entry">
@@ -857,6 +886,22 @@
             <a class="link" href="#join">Join the mailing list</a>
           </div>
         </div>
+      </div>
+
+      <!-- Our sessions: under a line, a list like the one on Field Notes. Its entries are added at the top of js/notes.js,
+           which also puts the search, the order and the languages in front of it. -->
+      <section class="notes catalogue" id="sessions" aria-labelledby="sessions-title">
+        <div class="notes__head">
+          <h2 class="display notes__title" id="sessions-title" tabindex="-1">Our sessions</h2>
+          <div class="notes__intro"><p>This is where we will display the sessions of The&nbsp;Circle.</p></div>
+        </div>
+        <p class="notes__status" role="status">The first session will appear here.</p>
+        <ul class="notes__list" role="list" hidden></ul>
+      </section>
+      </div>
+      <!-- One entry at a time stands here. -->
+      <div class="notes notes__reader" hidden>
+        <div class="notes__bar"><a class="link" href="#sessions" data-word="back">All sessions</a></div>
       </div>
     </div>
     <!-- The four circles as empty outlines: hidden for now. To show them, take out hidden here and write class="view view--fig" on the <section>. -->
