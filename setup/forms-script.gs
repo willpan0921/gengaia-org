@@ -13,8 +13,9 @@
  *   a question from the Contact page ->  one email to GenGaia, and one new row on the tab "Questions"
  *                                        (the row keeps the question itself only if the email could not be sent)
  *   a comment on a note, a session or a project  ->  one new row on the tab "Comments", and one email to GenGaia
- *        Nobody sees it on the website until you tick its box in the column "Show on the website".
+ *        It is on the website at once: its box in the column "Show on the website" is ticked for you.
  *        Take the tick away, or delete the row, and it is gone from the website.
+ *        A comment with a link, an email address, a phone number or a swear word waits without a tick. Tick it to show it.
  *
  * README.md of the website ("The two forms") says step by step how to put it online.
  * In short: run setUp once, then Deploy > New deployment > Web app > Execute as "Me" > Who has access "Anyone".
@@ -159,11 +160,20 @@ function question(form) {
   return sent ? { ok: true } : { ok: false, why: 'full' };
 }
 
+/* A comment with one of these is not shown at once. It waits for you: a link, an email address, a phone number, a swear word. */
+var WAITS = [
+  /https?:|www\.|\b[\w-]+\.(com|org|net|info|io|co|ru|cn|xyz|shop|online|site|link|me|gg|ly)\b/i,
+  /\S@\S/,
+  /(\d[\s().-]{0,2}){9,}/,
+  /\b(fuck\w*|motherfuck\w*|shit\w*|bullshit|bitch\w*|cunt\w*|nigg\w*|fag|faggot\w*|retard\w*|whore\w*|slut\w*|kys|kill yourself)\b/i
+];
+
 /* The entries of the website that can have comments: note-2, session-1, project-1 ... */
 var ENTRY = /^(note|session|project)-\d{1,4}$/;
 
 function comment(form) {
-  var name = one(form.name, 40), message = many(form.message, 1500), on = one(form.on, 20), lock = LockService.getScriptLock(), sheet;
+  var name = one(form.name, 40), message = many(form.message, 1500), on = one(form.on, 20), lock = LockService.getScriptLock(), sheet, box, now = new Date();
+  var waits = WAITS.some(function (sign) { return sign.test(name + ' ' + message); });
   if (!ENTRY.test(on)) return { ok: false, why: 'not understood' };
   if (!name) return { ok: false, why: 'name' };
   if (!message) return { ok: false, why: 'message' };
@@ -171,18 +181,21 @@ function comment(form) {
   try {
     if (!count('comments', MAX_COMMENTS_A_DAY)) return { ok: false, why: 'full' };
     sheet = tab(COMMENTS);
-    sheet.appendRow([new Date(), text(on), text(name), text(message), false]);
-    sheet.getRange(sheet.getLastRow(), 5).insertCheckboxes();
+    sheet.appendRow([now, text(on), text(name), text(message), false]);
+    box = sheet.getRange(sheet.getLastRow(), 5);
+    box.insertCheckboxes();                           // a new box is always empty: the tick comes after it
+    if (!waits) box.setValue(true);
     if (count('notices', MAX_NOTICES_A_DAY)) {
       try {
         MailApp.sendEmail({ to: TO, name: 'GenGaia website', subject: 'New comment on ' + on,
-          body: name + ' wrote under https://gengaia.org/#' + on + ':\n\n' + message + '\n\nTo show it on the website, tick its box on the tab "Comments" of the spreadsheet GenGaia mailing list.' });
+          body: name + ' wrote under https://gengaia.org/#' + on + ':\n\n' + message + '\n\n' + (waits ? 'It is NOT on the website yet, because it has a link, an address, a number or a swear word in it. To show it, tick its box' : 'It is on the website now. To take it off, take away the tick in its box')
+            + ' on the tab "Comments" of the spreadsheet GenGaia mailing list.' });
       } catch (err) { console.error(String(err && err.message)); }        // the comment is on the tab all the same
     }
   } finally {
     lock.releaseLock();
   }
-  return { ok: true };
+  return waits ? { ok: true, waits: true } : { ok: true, comment: { date: day(now), name: name, text: message } };
 }
 
 /** The comments of one entry whose box is ticked, the oldest first. Nothing else of the spreadsheet is ever given out. */
@@ -193,9 +206,11 @@ function shown(on) {
   return sheet.getRange(2, 1, last - 1, 5).getValues().filter(function (row) {
     return row[4] === true && plain(row[1]) === on;
   }).slice(-200).map(function (row) {
-    return { date: Utilities.formatDate(new Date(row[0]), 'UTC', 'yyyy-MM-dd'), name: plain(row[2]), text: plain(row[3]) };
+    return { date: day(row[0]), name: plain(row[2]), text: plain(row[3]) };
   });
 }
+
+function day(date) { return Utilities.formatDate(new Date(date), 'UTC', 'yyyy-MM-dd'); }
 
 /** The tab with this name. A missing tab is an error: the form is refused and the website says so. */
 function tab(name) {

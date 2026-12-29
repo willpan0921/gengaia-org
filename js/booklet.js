@@ -286,7 +286,7 @@
   }
 
   /* ---------- 3. Comments ---------- */
-  /* A comment goes to GenGaia first (setup/forms-script.gs, the tab "Comments"). It is shown here once its box is ticked. */
+  /* A comment goes into the spreadsheet (setup/forms-script.gs, the tab "Comments") and is shown here at once. It stays as long as its box there is ticked. */
   function comments(note, address, series) {
     const forms = window.GENGAIA_FORMS || {}, el = make('section', 'comments'), h = make('h2', 'title comments__title'), box = make('div', 'comments__box');
     const list = make('ul', 'comments__list'), state = make('p', 'comments__state'), form = make('form', 'form'), rule = make('p', 'comments__rule');
@@ -312,10 +312,17 @@
     form.append(unseen, send, status);
     box.append(state, list, form, rule); el.append(h, box);
     if (forms.start) forms.start(form);
+    const mine = [];                                   // sent from this page just now
+    form.addEventListener('arrived', function (e) { mine.push(e.detail); draw(); });
+    message.field.addEventListener('keydown', function (e) {      // Enter sends, Shift + Enter is a new line. Not while a Chinese word is being chosen, and not on a phone
+      if (e.key !== 'Enter' || e.shiftKey || e.isComposing || e.keyCode === 229 || !forms.endpoint || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+      e.preventDefault(); if (!e.repeat) send.click();
+    });
 
     function draw() {
       list.textContent = '';
-      (got || []).forEach(function (c) {
+      const all = got || [];
+      all.concat(mine.filter(function (m) { return !all.some(function (c) { return c.name === m.name && c.text === m.text; }); })).forEach(function (c) {
         const li = make('li', 'comment'), top = make('p', 'comment__top'), d = String(c.date).split('-').map(Number), body = make('p', 'comment__text', c.text);
         top.append(make('strong', '', c.name), make('span', '', new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(d[0], d[1] - 1, d[2]))));
         body.dir = 'auto';
@@ -340,7 +347,7 @@
         h.textContent = w.comments; name.label.textContent = w.commentName; message.label.textContent = w.commentText;
         name.field.setAttribute('data-missing', w.commentNameMissing); message.field.setAttribute('data-missing', w.commentTextMissing);
         send.textContent = w.commentSend; rule.textContent = w.commentRule;
-        status.setAttribute('data-sending', w.commentSending); status.setAttribute('data-done', w.commentDone); status.setAttribute('data-failed', w.commentFailed);
+        status.setAttribute('data-sending', w.commentSending); status.setAttribute('data-done', w.commentDone); status.setAttribute('data-waits', w.commentWaits); status.setAttribute('data-failed', w.commentFailed);
         status.setAttribute('data-mail', w.commentMail);
         draw();
       }

@@ -75,7 +75,7 @@ To write to a whole list at once, each list has a Google Group. No program can m
 
 ### Comments
 
-Every note, session and project has a comment form. A comment is written on the tab **Comments** of the spreadsheet **GenGaia mailing list**, and an email says that it came. Nobody sees it on the website until you tick its box in the column **Show on the website**. To take a comment off the website, take the tick away or delete the row. Read each one first: leave out insults, advertising, last names, addresses, and anything private about a person.
+Every note, session and project has a comment form. A comment is on the website as soon as it is sent. It is also a row on the tab **Comments** of the spreadsheet **GenGaia mailing list**, and an email says that it came (at most 15 emails a day). **To take a comment off the website**, take away the tick in the column **Show on the website**, or delete the row. A comment with a link, an email address, a phone number or a swear word is not shown: it waits without a tick until you tick it. Look at the comments often, and take off insults, advertising, last names, addresses, and anything private about a person.
 
 "Cite this" needs no setting up. It is made from the title, the writer, the date and the number of the entry.
 

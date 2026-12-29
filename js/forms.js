@@ -8,7 +8,7 @@
    ENDPOINT, just below, is the address of a small Google Apps Script web app that belongs to
    GenGaia (README.md, "The two forms", says how to set it up). It writes a sign-up into the
    spreadsheets (whoever registers for The Circle or The Incubator goes on the mailing list too),
-   and it sends a question as an email to gengaia.org@gmail.com. A comment waits in the spreadsheet until it is allowed.
+   and it sends a question as an email to gengaia.org@gmail.com. A comment goes into the spreadsheet and is on the page at once.
    While ENDPOINT is empty, or in a browser too old to reach it, a form opens the reader's own
    email app instead, with the message already written and addressed.
 
@@ -143,7 +143,11 @@
         return answer.json();
       }).then(function (answer) {
         if (over) return;
-        if (answer && answer.ok === true) { form.reset(); end(words('done')); return; }
+        if (answer && answer.ok === true) {
+          form.reset(); end(answer.waits && words('waits') || words('done'));
+          if (answer.comment && window.CustomEvent) form.dispatchEvent(new CustomEvent('arrived', { detail: answer.comment }));      // js/booklet.js shows it
+          return;
+        }
         if (answer && answer.why === 'email' && form.elements.email) {     // the web app does not take this address
           end('');
           mark(form.elements.email, form.elements.email.getAttribute('data-wrong') || '');
