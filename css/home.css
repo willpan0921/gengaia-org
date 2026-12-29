@@ -84,10 +84,26 @@ html:not(.js) .view + .view { border-top: 1px solid var(--teal); }
 .limb__ground { fill: var(--white); }
 
 /* ---- About ---- */
-/* What we are, our mission, the four circles, our founding story, our impact, what comes next.
+/* Who we are, our mission, our two branches.
    The space above is a margin, not padding: the address #about then stops at the heading itself. */
 .about { margin-top: clamp(36px, 5vw, 72px); }
 .about .entries { margin-top: clamp(48px, 6vw, 88px); }
+
+.about .entry__body > h4 { margin-block: 0; }
+.about .entry__body > .link + h4 { margin-top: 2em; }   /* the second branch */
+.about .entry__body > h4 + p { margin-top: 0.25em; }
+
+/* ---- The goals we support ---- */
+/* Six UN goals: the UN's picture, and its number and name beside it. */
+.goals { padding-top: var(--section); }
+.goals__list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px var(--gutter); margin-top: clamp(40px, 5vw, 72px); }
+.goal { display: flex; align-items: center; column-gap: 20px; }
+.goal__icon { flex: none; width: clamp(96px, 10vw, 128px); height: auto; }
+.goal__number { display: block; font-size: var(--fs-small); }
+.goal__name { display: block; text-wrap: balance; }
+.goals__note { max-width: var(--measure); margin-top: clamp(32px, 3.4vw, 48px); font-size: var(--fs-small); }
+@media (min-width: 640px) { .goals__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .goals__list { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 40px; } }
 
 /* ---- What we do ---- */
 /* Ruled rows. Each row is one link to a page, with an arrow at its end. */
@@ -167,6 +183,8 @@ html:not(.js) .view + .view { border-top: 1px solid var(--teal); }
 /* ---- Join ---- */
 .join { padding-block: var(--section); }
 .join__actions { display: grid; row-gap: 20px; justify-items: start; margin-top: clamp(14px, 1.6vw, 24px); }
+.join__register { max-width: var(--measure); margin-top: 28px; }
+.join__register > .link { margin-top: 0.6em; }
 .join__note { max-width: calc(26 * var(--fs-body)); font-size: var(--fs-small); }   /* as wide as the fields */
 
 @media (min-width: 900px) {

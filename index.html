@@ -27,7 +27,8 @@
      fonts/            the two typefaces, with their licenses
 
      HIDDEN FOR NOW (not deleted): the pages Gaia (the journal), Courses, Live classes and Side quests, and the footer links to
-     YouTube and LinkedIn. Search for "hidden for now". To bring a page back, take the word hidden out of its tab,
+     YouTube and LinkedIn. Also parts of the home page: the older rows of About,
+     "What we do" and "What we believe". Search for "hidden for now". To bring a page back, take the word hidden out of its tab,
      its row under "What we do" and its <section>, and add its id to "views" in the script below.
      ========================================================================== -->
 
@@ -55,8 +56,8 @@
      them, add ?v=2 after its name here (css/base.css?v=2, next time ?v=3), so that no reader gets the new page
      with an old copy of a file. -->
 <link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/home.css?v=3">
-<link rel="stylesheet" href="css/pages.css?v=2">
+<link rel="stylesheet" href="css/home.css?v=4">
+<link rel="stylesheet" href="css/pages.css?v=3">
 <link rel="stylesheet" href="css/globe.css">
 <link rel="stylesheet" href="css/layers.css">
 <link rel="stylesheet" href="css/motion.css">
@@ -101,7 +102,7 @@
 <main id="main">
 
   <!-- ================================ Home ================================ -->
-  <!-- The home page is the About page. Order: the intro with the four circles, the globe, About, what we do, what we believe, join. -->
+  <!-- The home page is the About page. Order: the intro with the four circles, the globe, About, the goals we support, join and register. -->
   <section class="view" id="home" data-title="GenGaia — Making Peace with Ourselves and Our Planet">
 
     <!-- 1 The intro: the words on the left, the four circles of the logo on the right.
@@ -378,7 +379,7 @@
 
     </div>   <!-- the end of the sky -->
 
-    <!-- 3 About: what we are, our mission, the four circles, our founding story, our impact, what comes next.
+    <!-- 3 About: who we are, our mission, our two branches.
          Each part hangs from a hairline that starts at a small dot (entries--ruled, in css/pages.css). -->
     <section class="about" id="about" aria-labelledby="about-title">
       <div class="wrap">
@@ -389,14 +390,38 @@
         </div>
 
         <div class="entries entries--ruled">
-          <div class="entry">
+          <div class="entry" id="who">
+            <h3 class="title entry__title">Who we are</h3>
+            <div class="entry__body">
+              <p>GenGaia is a student-led organization that develops young people’s curiosity about the world and helps them turn their passions into projects that make an impact. We look at the world through a philosophical lens, asking why things are the way they are and how they could be better. From there, a project can be about anything, from art to technology to geopolitics to climate. We want to help vulnerable communities that otherwise wouldn’t have access to these resources learn how to make an impact in the world, and then make&nbsp;it.</p>
+            </div>
+          </div>
+          <div class="entry" id="mission">
+            <h3 class="title entry__title">Mission statement</h3>
+            <div class="entry__body">
+              <p>In our ever-changing world of climate change, rapid technological innovation, and emerging conflicts and wars, understanding the human systems behind it all is more important than ever. At GenGaia, we teach students to see war and peace, technology, and the environment through a philosophical lens, then help them turn that understanding into projects of their own. Together, we hope to foster a global community of young people who understand the world to impact the world, and help the next generation to become global citizens to help more&nbsp;people.</p>
+            </div>
+          </div>
+          <div class="entry" id="branches">
+            <h3 class="title entry__title">Our two branches</h3>
+            <div class="entry__body">
+              <h4 class="label">The Circle (Grades K-8)</h4>
+              <p>The Circle is a guided discussion group where younger students explore big questions and current events together to learn and develop curiosity about the world around them. They might ask “Who are we?” or “What is the meaning of life?” Along the way, they learn to think for themselves, listen to each other, and see the bigger picture of the world around&nbsp;them.</p>
+              <a class="link" href="#thought-circle">More about The Circle</a>
+              <h4 class="label">The Incubator (Grades 9-12)</h4>
+              <p>The Incubator is a free online program that works like a startup incubator for passion projects. Students bring a team or get matched with peers around the world. Mentors guide them on both the subject and the process, from finding a research question to contacting professors to registering a club. Students finish with something real, like a research paper, a club, or a community&nbsp;project.</p>
+              <a class="link" href="#incubator">More about The Incubator</a>
+            </div>
+          </div>
+          <!-- The older rows of About: hidden for now. -->
+          <div hidden class="entry">
             <h3 class="title entry__title">What we are</h3>
             <div class="entry__body">
               <p>GenGaia is a youth organization. We work for two kinds of peace: peace among people, and peace with the planet.</p>
               <p>We use philosophy to look at the world: what is happening in it now, and the society we will live&nbsp;in. Our three subjects are technology, the environment, and&nbsp;peace.</p>
             </div>
           </div>
-          <div class="entry" id="mission">
+          <div hidden class="entry" id="mission-before">
             <h3 class="title entry__title">Our mission</h3>
             <div class="entry__body">
               <p>You have to understand the world before you can change it. Philosophy and the humanities help with that. They matter more than ever for young people now, with politics, technology, and climate change all&nbsp;around&nbsp;us.</p>
@@ -404,7 +429,7 @@
               <p>So we bring philosophy to the challenges the whole world shares: war, technology, and the environment. Our aim is to help build a generation of citizens of the globe.</p>
             </div>
           </div>
-          <div class="entry" id="circles">
+          <div hidden class="entry" id="circles">
             <h3 class="title entry__title">Our four circles</h3>
             <div class="entry__body">
               <p>The circles in our logo are four levels of existence, from one person to the whole planet. They show how everything that exists is connected, across different scales.</p>
@@ -413,7 +438,7 @@
               <p>The logo is a picture of the part and the&nbsp;whole.</p>
             </div>
           </div>
-          <div class="entry" id="story">
+          <div hidden class="entry" id="story">
             <h3 class="title entry__title">Our founding story</h3>
             <div class="entry__body">
               <p>William Pan started GenGaia.</p>
@@ -421,7 +446,7 @@
               <p>They are among the people shown on our globe.</p>
             </div>
           </div>
-          <div class="entry" id="impact">
+          <div hidden class="entry" id="impact">
             <h3 class="title entry__title">Our impact</h3>
             <div class="entry__body">
               <p>GenGaia is still young. So far we have reached <span data-count="people">31</span> people in <span data-count="places">20</span> countries and regions. Our globe shows where&nbsp;they&nbsp;are.</p>
@@ -429,14 +454,14 @@
               <p class="js-none">The list of places and people is on this page, under “GenGaia, so far”.</p>
             </div>
           </div>
-          <div class="entry" id="partners">
+          <div hidden class="entry" id="partners">
             <h3 class="title entry__title">Our partners</h3>
             <div class="entry__body">
               <p>Partnership for Success, in Los Angeles. We are piloting a Philosophy Circle program&nbsp;there.</p>
               <a class="link" href="#thought-circle">See Thought Circle</a>
             </div>
           </div>
-          <div class="entry">
+          <div hidden class="entry">
             <h3 class="title entry__title">What comes next</h3>
             <div class="entry__body">
               <p>GenGaia hopes to become an international nonprofit. To&nbsp;hear what comes next, join the mailing&nbsp;list.</p>
@@ -447,9 +472,47 @@
       </div>
     </section>
 
-    <!-- 4 What we do: ruled rows. Each row is one link to its view, with an arrow at its end
+    <!-- 4 The goals we support: six of the UN goals, each with the UN's own picture (brand/sdg/). Do not recolor or crop them.
+         The small note under them must stay: the UN does not endorse GenGaia. -->
+    <section class="goals" id="goals" aria-labelledby="goals-title">
+      <div class="wrap">
+        <div class="head head--stack">
+          <h2 class="display" id="goals-title" tabindex="-1">The goals we support</h2>
+          <p class="statement">Our work supports six of the UN Sustainable Development Goals.</p>
+        </div>
+        <ul class="goals__list">
+          <li class="goal">
+            <img class="goal__icon" src="brand/sdg/goal-04.png" width="400" height="400" alt="" loading="lazy">
+            <p><span class="goal__number">SDG 4</span> <span class="label goal__name">Quality Education</span></p>
+          </li>
+          <li class="goal">
+            <img class="goal__icon" src="brand/sdg/goal-10.png" width="400" height="400" alt="" loading="lazy">
+            <p><span class="goal__number">SDG 10</span> <span class="label goal__name">Reduced Inequalities</span></p>
+          </li>
+          <li class="goal">
+            <img class="goal__icon" src="brand/sdg/goal-11.png" width="400" height="400" alt="" loading="lazy">
+            <p><span class="goal__number">SDG 11</span> <span class="label goal__name">Sustainable Cities and Communities</span></p>
+          </li>
+          <li class="goal">
+            <img class="goal__icon" src="brand/sdg/goal-13.png" width="400" height="400" alt="" loading="lazy">
+            <p><span class="goal__number">SDG 13</span> <span class="label goal__name">Climate Action</span></p>
+          </li>
+          <li class="goal">
+            <img class="goal__icon" src="brand/sdg/goal-16.png" width="400" height="400" alt="" loading="lazy">
+            <p><span class="goal__number">SDG 16</span> <span class="label goal__name">Peace, Justice and Strong Institutions</span></p>
+          </li>
+          <li class="goal">
+            <img class="goal__icon" src="brand/sdg/goal-17.png" width="400" height="400" alt="" loading="lazy">
+            <p><span class="goal__number">SDG 17</span> <span class="label goal__name">Partnerships for the Goals</span></p>
+          </li>
+        </ul>
+        <p class="goals__note">The pictures are the United Nations’ own. The content of this page has not been approved by the United Nations and does not reflect the views of the United Nations or its officials or Member States. <a href="https://www.un.org/sustainabledevelopment/">About the goals, on the UN website</a></p>
+      </div>
+    </section>
+
+    <!-- What we do (hidden for now): ruled rows. Each row is one link to its view, with an arrow at its end
          (the arrow is drawn in css/home.css). -->
-    <section class="work" aria-labelledby="work-title">
+    <section hidden class="work" aria-labelledby="work-title">
       <div class="wrap">
         <div class="head head--stack">
           <h2 class="display" id="work-title">What we do</h2>
@@ -489,8 +552,8 @@
       </div>
     </section>
 
-    <!-- 5 What we believe: the one full teal section. The belief, and the founder's line in three beats. -->
-    <section class="belief on-dark" aria-labelledby="belief-title">
+    <!-- What we believe (hidden for now): the one full teal section. The belief, and the founder's line in three beats. -->
+    <section hidden class="belief on-dark" aria-labelledby="belief-title">
       <div class="wrap belief__grid">
         <h2 class="visually-hidden" id="belief-title">What we believe</h2>
         <p class="statement belief__text">Peace is something you learn. It begins when one person takes time to think about what is true, what is fair, and how we should treat each other. Then it grows outward: to the people around us, to people in other countries, and to the planet <span class="whole">we all live on.</span></p>
@@ -520,7 +583,7 @@
       </div>
     </section>
 
-    <!-- 6 Join: the last screen of the home page. The form is sent by js/forms.js.
+    <!-- 5 Join: the last screen of the home page. The form is sent by js/forms.js.
          The sentences that the form says are written on its last line (data-sending, data-done, data-failed,
          data-mail) and on its fields (data-missing, data-wrong). The form is shown once js/forms.js runs;
          until then, and without JavaScript, the sentence with the address under it stands in. -->
@@ -555,6 +618,11 @@
             </form>
             <p class="js-none">To join, write to <a href="mailto:gengaia.org@gmail.com?subject=Mailing%20list">gengaia.org@gmail.com</a>.</p>
             <p class="join__note">We use your email address, and your first name if you give it, only to send you GenGaia news. If you are under 16, ask a parent or guardian first. To leave the list, write to <span class="whole">gengaia.org@gmail.com</span> at any time.</p>
+            <div class="join__register" id="register">
+              <h3 class="label">Register</h3>
+              <p>Would you like to join The Circle or The Incubator? Send us an email to register. If you are under 16, ask a parent or guardian to send it.</p>
+              <a class="link" href="mailto:gengaia.org@gmail.com?subject=Register%20for%20GenGaia&amp;body=I%20would%20like%20to%20register%20for%20(The%20Circle%20or%20The%20Incubator)%3A%20">Register by email</a>
+            </div>
           </div>
         </div>
       </div>

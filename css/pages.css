@@ -48,7 +48,7 @@
 }
 
 /* An inner address of the home page stops a little below the window edge, so the heading has air above it and its focus ring is whole. */
-#about, #mission, #circles, #story, #impact, #partners, #layers { scroll-margin-top: 24px; }
+#about, #who, #mission, #branches, #goals, #register, #circles, #story, #impact, #partners, #layers { scroll-margin-top: 24px; }
 
 .lead { margin-top: clamp(24px, 3vw, 40px); }
 .view .lead + .entries { margin-top: clamp(56px, 7.4vw, 104px); }
